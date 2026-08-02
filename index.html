@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>内观——葛印卡的解脱之道</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Cormorant Garamond','Noto Serif SC','STSong','Georgia',serif; background:#0D1412; color:#EAE3D2; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+.particles { position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+.particle { position:absolute; bottom:-20px; background:radial-gradient(ellipse at center, rgba(196,155,91,.15) 0%, transparent 70%); border-radius:50%; animation:smokeRise linear infinite; }
+.particle-smoke { width:120px; height:60px; filter:blur(8px); opacity:.3; }
+.particle-mid { width:60px; height:30px; filter:blur(4px); opacity:.2; }
+.particle-spark { width:3px; height:3px; background:rgba(196,155,91,.5); border-radius:50%; filter:blur(1px); opacity:.6; }
+@keyframes smokeRise {
+  0% { transform:translateY(0) translateX(0) scale(1); opacity:0; }
+  10% { opacity:var(--po, .3); }
+  60% { opacity:var(--po, .3); }
+  90% { opacity:0; }
+  100% { transform:translateY(-110vh) translateX(var(--dx, 50px)) scale(1.5); opacity:0; }
+}
+.hero { position:relative; height:100vh; min-height:700px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.hero-bg { position:absolute; inset:0; }
+.hero-bg img { width:100%; height:100%; object-fit:cover; animation:heroZoom 6s ease-out forwards; }
+@keyframes heroZoom { 0% { transform:scale(1.08); opacity:.85; } 100% { transform:scale(1); opacity:1; } }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(180deg,rgba(13,20,18,.3) 0%,rgba(13,20,18,.6) 40%,rgba(13,20,18,.95) 100%); }
+.hero-content { position:relative; z-index:3; text-align:center; padding:0 24px; max-width:600px; animation:fadeUp 2s ease-out .5s both; }
+@keyframes fadeUp { 0% { opacity:0; transform:translateY(30px); } 100% { opacity:1; transform:translateY(0); } }
+.hero-sym { font-size:36px; opacity:.25; letter-spacing:12px; display:block; margin-bottom:16px; color:#C49B5B; }
+.hero-title { color:#EAE3D2; font-size:clamp(28px,5vw,48px); font-weight:400; letter-spacing:.1em; margin-bottom:12px; line-height:1.25; text-shadow:0 0 40px rgba(196,155,91,.08),0 4px 20px rgba(0,0,0,.3); }
+.hero-sub { color:rgba(234,227,210,.5); font-size:clamp(13px,2.2vw,15px); margin-bottom:4px; font-family:system-ui,sans-serif; letter-spacing:2px; }
+.hero-author { color:rgba(234,227,210,.3); font-size:clamp(11px,1.8vw,13px); font-family:system-ui,sans-serif; margin-bottom:24px; }
+.hero-divider { width:60px; height:1px; background:linear-gradient(90deg,transparent,#C49B5B,transparent); margin:0 auto 20px; }
+.hero-tagline { font-size:clamp(12px,2vw,14px); color:rgba(196,155,91,.6); letter-spacing:3px; font-family:system-ui,sans-serif; }
+.hero-btn { display:inline-block; margin-top:28px; padding:14px 36px; border:1px solid rgba(196,155,91,.4); border-radius:30px; background:rgba(13,20,18,.6); backdrop-filter:blur(8px); color:#EAE3D2; text-decoration:none; font-size:14px; letter-spacing:2px; font-family:system-ui,sans-serif; transition:all .4s; }
+.hero-btn:hover { border-color:#C49B5B; background:rgba(155,75,56,.3); box-shadow:0 0 30px rgba(196,155,91,.15); transform:translateY(-2px); }
+
+/* === Search === */
+.search-wrap { position:relative; max-width:580px; margin:0 auto 20px; padding:0 16px; z-index:2; }
+.search-row { display:flex; align-items:center; gap:0; }
+.search-lotus { flex-shrink:0; width:28px; height:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:50%; border:1px solid rgba(155,120,80,.15); background:transparent; transition:all .4s cubic-bezier(.4,0,.2,1); }
+.search-lotus:hover { border-color:rgba(196,155,91,.3); box-shadow:0 0 16px rgba(196,155,91,.05); }
+.search-lotus svg { opacity:.5; transition:opacity .3s; }
+.search-lotus:hover svg { opacity:.9; }
+.search-lotus .lp { transform-origin:12px 16px; transition:all .5s cubic-bezier(.34,1.56,.64,1); }
+.search-lotus.open .lp1 { transform:rotate(-30deg); }
+.search-lotus.open .lp2 { transform:rotate(30deg); }
+.search-lotus.open .lp3 { transform:rotate(-15deg) scale(1.1); }
+.search-lotus.open .lp4 { transform:rotate(15deg) scale(1.1); }
+.search-lotus.open .lp5 { transform:scale(1.15); opacity:.7; }
+.search-lotus.open .lp6 { opacity:.6; }
+.search-box-wrap { overflow:hidden; max-width:0; transition:max-width .4s cubic-bezier(.4,0,.2,1),opacity .3s; opacity:0; flex:1; }
+.search-box-wrap.open { max-width:500px; opacity:1; }
+.search-box { width:100%; padding:6px 10px 6px 28px; background:rgba(40,28,18,.4); border:1px solid rgba(155,120,80,.15); border-radius:6px; color:#EAE3D2; font-size:12px; font-family:system-ui,sans-serif; outline:none; transition:border-color .3s,box-shadow .3s; }
+.search-box:focus { border-color:rgba(196,155,91,.3); box-shadow:0 0 12px rgba(196,155,91,.04); }
+.search-box::placeholder { color:rgba(234,227,210,.2); font-size:11px; }
+.search-box-icon { position:absolute; left:8px; top:50%; transform:translateY(-50%); color:rgba(196,155,91,.25); font-size:11px; pointer-events:none; }
+.search-results { max-width:580px; margin:0 auto 20px; padding:0 16px; position:relative; z-index:2; }
+.search-item { display:block; padding:10px 14px; background:rgba(255,255,255,.03); border-radius:6px; margin-bottom:6px; text-decoration:none; border:1px solid rgba(196,155,91,.08); transition:all .2s; }
+.search-item:hover { background:rgba(196,155,91,.06); border-color:rgba(196,155,91,.2); }
+.search-item-title { font-size:13px; color:var(--gold); margin-bottom:2px; }
+.search-item-text { font-size:11px; color:rgba(234,227,210,.4); line-height:1.4; }
+.container { max-width:580px; margin:0 auto; padding:48px 16px; position:relative; z-index:2; }
+.section-label { font-size:10px; color:rgba(196,155,91,.5); letter-spacing:4px; margin-bottom:20px; font-family:system-ui,sans-serif; text-transform:uppercase; }
+.ch-link { display:flex; align-items:center; padding:16px 18px; background:rgba(255,255,255,.04); border-radius:8px; margin-bottom:10px; text-decoration:none; color:rgba(234,227,210,.8); border:1px solid rgba(196,155,91,.12); transition:all .3s; }
+.ch-link:hover { border-color:rgba(196,155,91,.3); background:rgba(255,255,255,.06); transform:translateY(-1px); }
+.ch-num { display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:rgba(196,155,91,.15); color:#C49B5B; font-size:11px; flex-shrink:0; font-family:system-ui,sans-serif; font-weight:500; }
+.ch-info { margin-left:14px; flex:1; }
+.ch-title { display:block; font-size:clamp(15px,2.6vw,17px); margin-bottom:2px; }
+.ch-count { display:block; font-size:11px; color:rgba(234,227,210,.3); font-family:system-ui,sans-serif; }
+.ch-arrow { color:rgba(196,155,91,.3); font-size:18px; font-family:system-ui,sans-serif; transition:transform .3s; }
+.ch-link:hover .ch-arrow { transform:translateX(4px); color:#C49B5B; }
+.ch-group { margin-bottom:6px; }
+.ch-group-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:rgba(255,255,255,.03); border-radius:6px; cursor:pointer; border:1px solid rgba(196,155,91,.08); transition:all .2s; }
+.ch-group-head:hover { background:rgba(196,155,91,.06); border-color:rgba(196,155,91,.2); }
+.ch-group-title { font-size:clamp(14px,2.5vw,16px); color:rgba(234,227,210,.8); }
+.ch-toggle { font-size:18px; color:var(--gold); width:24px; text-align:center; }
+.ch-group-body { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+.ch-group-body.open { max-height:500px; }
+.sub-link { display:flex; align-items:center; padding:10px 16px 10px 28px; text-decoration:none; color:rgba(234,227,210,.5); font-size:clamp(12px,2.2vw,14px); border-left:1px solid rgba(196,155,91,.08); margin-left:16px; transition:all .2s; }
+.sub-link:hover { color:var(--gold); border-left-color:var(--gold); }
+.sub-count { margin-left:auto; font-size:10px; color:rgba(234,227,210,.2); font-family:system-ui,sans-serif; }
+.reviews { margin-top:40px; }
+.review-card { background:rgba(255,255,255,.03); border-radius:6px; padding:14px 16px; margin-bottom:10px; border:1px solid rgba(196,155,91,.1); }
+.review-hidden { display:none; }
+.review-head { font-size:11px; color:rgba(196,155,91,.5); margin-bottom:4px; font-family:system-ui,sans-serif; }
+.review-text { font-size:clamp(13px,2.4vw,14px); color:rgba(234,227,210,.6); line-height:1.7; }
+.more-btn { display:block; width:100%; padding:14px; margin-top:8px; background:transparent; border:1px solid rgba(196,155,91,.25); border-radius:8px; color:rgba(196,155,91,.7); font-size:13px; font-family:system-ui,sans-serif; cursor:pointer; transition:all .35s; letter-spacing:2px; }
+.more-btn:hover { background:rgba(196,155,91,.08); border-color:rgba(196,155,91,.5); color:#C49B5B; letter-spacing:3px; }
+.footer { text-align:center; padding:40px 16px; color:rgba(234,227,210,.2); font-size:clamp(10px,1.6vw,12px); line-height:1.6; position:relative; z-index:2; }
+</style>
+</head>
+<body>
+<div class="particles">
+  <div class="particle particle-smoke" style="left:15%;animation-duration:18s;animation-delay:0s;--dx:30px;--po:.25"></div>
+  <div class="particle particle-smoke" style="left:45%;animation-duration:22s;animation-delay:3s;--dx:-20px;--po:.2"></div>
+  <div class="particle particle-smoke" style="left:75%;animation-duration:20s;animation-delay:6s;--dx:40px;--po:.3"></div>
+  <div class="particle particle-mid" style="left:25%;animation-duration:15s;animation-delay:2s;--dx:-30px;--po:.15"></div>
+  <div class="particle particle-mid" style="left:55%;animation-duration:17s;animation-delay:5s;--dx:25px;--po:.2"></div>
+  <div class="particle particle-mid" style="left:85%;animation-duration:19s;animation-delay:8s;--dx:-15px;--po:.15"></div>
+  <div class="particle particle-mid" style="left:35%;animation-duration:14s;animation-delay:1s;--dx:20px;--po:.25"></div>
+  <div class="particle particle-mid" style="left:65%;animation-duration:16s;animation-delay:4s;--dx:-25px;--po:.2"></div>
+  <div class="particle particle-spark" style="left:10%;animation-duration:12s;animation-delay:0.5s;--dx:15px;--po:.5"></div>
+  <div class="particle particle-spark" style="left:30%;animation-duration:14s;animation-delay:2.5s;--dx:-10px;--po:.4"></div>
+  <div class="particle particle-spark" style="left:50%;animation-duration:11s;animation-delay:4.5s;--dx:20px;--po:.5"></div>
+  <div class="particle particle-spark" style="left:70%;animation-duration:13s;animation-delay:6.5s;--dx:-15px;--po:.4"></div>
+  <div class="particle particle-spark" style="left:90%;animation-duration:10s;animation-delay:8.5s;--dx:10px;--po:.5"></div>
+  <div class="particle particle-spark" style="left:20%;animation-duration:15s;animation-delay:1.5s;--dx:-20px;--po:.3"></div>
+  <div class="particle particle-spark" style="left:60%;animation-duration:12s;animation-delay:3.5s;--dx:15px;--po:.4"></div>
+  <div class="particle particle-spark" style="left:40%;animation-duration:16s;animation-delay:5.5s;--dx:-10px;--po:.3"></div>
+  <div class="particle particle-spark" style="left:80%;animation-duration:13s;animation-delay:7.5s;--dx:25px;--po:.4"></div>
+  <div class="particle particle-spark" style="left:5%;animation-duration:9s;animation-delay:9s;--dx:-5px;--po:.5"></div>
+  <div class="particle particle-spark" style="left:95%;animation-duration:11s;animation-delay:10s;--dx:8px;--po:.3"></div>
+</div>
+<div class="hero">
+  <div class="hero-bg"><img src="img/hero-buddha.webp" alt=""></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-sym">☸</span>
+    <div class="hero-title">内观——葛印卡的解脱之道</div>
+    <div class="hero-sub">〔美〕威廉·哈特</div>
+    <div class="hero-author">海南出版社 · 台湾内观禅修基金会翻译小组译</div>
+    <div class="hero-divider"></div>
+    <div class="hero-tagline">觉知当下 · 离苦得乐 · 向内的心灵朝圣</div>
+    <a class="hero-btn" href="#content">开启精读</a>
+  </div>
+</div>
+<div class="search-wrap">
+  <div class="search-row">
+    <div class="search-lotus" onclick="toggleSearch(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(196,155,91,.6)" stroke-width="1.1">
+        <path class="lp lp1" d="M12 18C12 18 8 14 8 11C8 8.5 9.5 6 12 4" stroke-linecap="round"/>
+        <path class="lp lp2" d="M12 18C12 18 16 14 16 11C16 8.5 14.5 6 12 4" stroke-linecap="round"/>
+        <path class="lp lp3" d="M12 18C12 18 7 13 7 10C7 7.5 9 5 12 3" stroke-linecap="round" opacity=".4"/>
+        <path class="lp lp4" d="M12 18C12 18 17 13 17 10C17 7.5 15 5 12 3" stroke-linecap="round" opacity=".4"/>
+        <path class="lp lp5" d="M12 18C12 18 10 13 10 10C10 7.5 11 5 12 3" stroke-linecap="round" opacity=".3"/>
+        <path class="lp lp6" d="M12 18C12 18 14 13 14 10C14 7.5 13 5 12 3" stroke-linecap="round" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="search-box-wrap">
+      <svg class="search-box-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(196,155,91,.25)" stroke-width="1.2"><path d="M12 2C12 2 7 9 7 13C7 16.866 9.23858 19 12 19C14.7614 19 17 16.866 17 13C17 9 12 2 12 2Z"/><path d="M12 22C12 22 9.5 18 9.5 16C9.5 14.3431 10.6193 13 12 13C13.3807 13 14.5 14.3431 14.5 16C14.5 18 12 22 12 22Z" opacity=".4"/></svg>
+      <input class="search-box" id="search-box" type="text" placeholder="搜索全书…" oninput="doSearch(this.value)">
+    </div>
+  </div>
+</div>
+<div class="search-results" id="search-results"></div>
+
+<div id="content" class="container">
+  <div class="section-label">前言试读 · 目录</div>
+      <div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">前言</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="p1.html"><span class="sub-title">简介 上</span><span class="sub-count">4 段</span></a><a class="sub-link" href="p2.html"><span class="sub-title">简介 中</span><span class="sub-count">4 段</span></a><a class="sub-link" href="p3.html"><span class="sub-title">简介 下</span><span class="sub-count">5 段</span></a><a class="sub-link" href="p4.html"><span class="sub-title">序言与前言</span><span class="sub-count">3 段</span></a><a class="sub-link" href="p5.html"><span class="sub-title">葛印卡演讲 上</span><span class="sub-count">6 段</span></a><a class="sub-link" href="p6.html"><span class="sub-title">葛印卡演讲 下</span><span class="sub-count">7 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第一章 探索</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch1-1.html"><span class="sub-title">第一章 探索（上）</span><span class="sub-count">8 段</span></a><a class="sub-link" href="ch1-2.html"><span class="sub-title">第一章 探索（中）</span><span class="sub-count">8 段</span></a><a class="sub-link" href="ch1-3.html"><span class="sub-title">第一章 探索（下）</span><span class="sub-count">8 段</span></a><a class="sub-link" href="ch1-4.html"><span class="sub-title">第一章 问答与故事</span><span class="sub-count">21 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第二章 起点</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch2-1.html"><span class="sub-title">第二章 起点（上）</span><span class="sub-count">16 段</span></a><a class="sub-link" href="ch2-2.html"><span class="sub-title">第二章 起点（下）</span><span class="sub-count">17 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第三章 苦的直接起因</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch3-1.html"><span class="sub-title">第三章 苦的直接起因（上）</span><span class="sub-count">15 段</span></a><a class="sub-link" href="ch3-2.html"><span class="sub-title">第三章 苦的直接起因（下）</span><span class="sub-count">16 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第四章 问题的根源</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch4-1.html"><span class="sub-title">第四章 问题的根源（上）</span><span class="sub-count">25 段</span></a><a class="sub-link" href="ch4-2.html"><span class="sub-title">第四章 问题的根源（下）</span><span class="sub-count">26 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第五章 戒的训练</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch5-1.html"><span class="sub-title">第五章 戒的训练（上）</span><span class="sub-count">23 段</span></a><a class="sub-link" href="ch5-2.html"><span class="sub-title">第五章 戒的训练（下）</span><span class="sub-count">23 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第六章 定的训练</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch6-1.html"><span class="sub-title">第六章 定的训练（上）</span><span class="sub-count">26 段</span></a><a class="sub-link" href="ch6-2.html"><span class="sub-title">第六章 定的训练（下）</span><span class="sub-count">26 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第七章 慧的训练</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch7-1.html"><span class="sub-title">第七章 慧的训练（上）</span><span class="sub-count">35 段</span></a><a class="sub-link" href="ch7-2.html"><span class="sub-title">第七章 慧的训练（下）</span><span class="sub-count">36 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第八章 觉知与平等心</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch8-1.html"><span class="sub-title">第八章 觉知与平等心（上）</span><span class="sub-count">28 段</span></a><a class="sub-link" href="ch8-2.html"><span class="sub-title">第八章 觉知与平等心（下）</span><span class="sub-count">28 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第九章 目标</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch9-1.html"><span class="sub-title">第九章 目标（上）</span><span class="sub-count">22 段</span></a><a class="sub-link" href="ch9-2.html"><span class="sub-title">第九章 目标（下）</span><span class="sub-count">22 段</span></a></div>
+</div><div class="ch-group">
+  <div class="ch-group-head" onclick="event.preventDefault();var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.ch-toggle').textContent=b.classList.contains('open')?'−':'+'">
+    <span class="ch-group-title">第十章 生活的艺术</span>
+    <span class="ch-toggle">+</span>
+  </div>
+  <div class="ch-group-body"><a class="sub-link" href="ch10-1.html"><span class="sub-title">第十章 生活的艺术（上）</span><span class="sub-count">27 段</span></a><a class="sub-link" href="ch10-2.html"><span class="sub-title">第十章 生活的艺术（下）</span><span class="sub-count">28 段</span></a></div>
+</div>
+  <div class="reviews">
+    <div class="section-label">微信读书 · 热门书评</div>
+    <div class="review-card"><div class="review-head">Mångata · ★★★★★ · 2024-09-12 · 86赞</div><div class="review-text">“未完成的课题会重复出现，直到给出新的回应。”
+我们身上的亚原子，每秒生灭上亿次。看似的恒定不变，实际上只是因果的累积。我们带着业力，通过六根接触，对其评判，形成感受，并拥有心的习性反应。因此有了贪恋与嗔恨。佛陀以此为痛苦之源。
+为了超越，悉达多给出的解决方法便是内观。只是观察自己的情绪，通过觉察和平等心来修行，抵达涅槃。
+诸多观点，与我前几个月开始学习的圣多纳释放法不谋而合。在面对任何方法或者工具时，亲身实践比个人崇拜重要得多。对某个人，某个思想，或是某个教义的全然笃信，实际上是自身的匮乏。但是自我终须消融，本我即为力量本身。
+在今年年初，26岁的春天里，我给自己写到“如果说在27岁，我想成</div></div><div class="review-card"><div class="review-head">還至本處 · ★★★★★ · 2022-09-23 · 34赞</div><div class="review-text">邊看邊哭的一本書，還時常感到被法喜充滿。毫不誇張的說，這是今年看過的最好的書。看完全書，就立刻再買了十本，準備送給我的朋友們。上次類似的舉動是在看完了《恩寵與勇氣》之後。
+
+接下來就是報名內觀十日，如果大陸因為防疫政策暫停的話，考慮專程去一次香港或臺灣參加。
+
+鼎力推薦，頂禮葛印卡師父。</div></div><div class="review-card"><div class="review-head">xuniu9 · ★★★★★ · 2023-08-23 · 32赞</div><div class="review-text">转自最爱的博主——新理小姐
+
+如果只能推荐一本内在成长的书……
+
+我推荐《内观》
+是读了无数遍，依旧常读常新的书
+走马观花的求索过许多方法道理  没有比它更让我受益的
+看过很多翻来覆去讲同一个方法的书  没有比他更浅显易懂   清楚  实践性强的
+如果说很多内在成长的观念和方法是“止痛药”，是“安慰剂”，是“鸡血”，是“鱼”
+
+它是渔
+由戒生定  由定生慧  洞见生活的实相后  
+内在的平静  人生的方向  脚步的笃定
+随之而来——
+
+我自己的摘抄：
+有人觉得保持平等心就无法过多姿多彩的生活，就好像画家有许多色彩可挑选，却只选用灰色；或有人会弹钢琴，但只是选择弹奏c中音，这是对平等心的误解。事</div></div><div class="review-card review-hidden"><div class="review-head">寤寐 · ★★★★★ · 2024-01-01 · 19赞</div><div class="review-text">故事：自己走这条路
+——修行这条路没人能够代替我们走！
+
+       印度北方有一个叫做舍卫城的都市，有一位年轻人每个晚上都会来听佛陀说法，如此过了好多年，年轻人却从未将佛陀的教导付诸实行。
+
+       数年后的某个晚上，年轻人提早到了，发现只有佛陀一个人，便走向佛陀说：“佛陀，我心中常常生起一个疑问！”
+
+       “哦？在法的道路上是不应该有任何疑问的，让我们来理清它们吧，你的问题是什么呢？”
+
+      “佛陀，这么多年来，我一直注意到在您的周围，有许多出家的比丘、比丘尼，还有为数更多的在家居士，或男、或女。其中一些人已经持续地来您这儿好几年了。我可以看出，有些人已经确实达到</div></div><div class="review-card review-hidden"><div class="review-head">柚子胡椒 · ★★★★★ · 2022-06-04 · 15赞</div><div class="review-text">何为内观？就是把注意力向内，关注在自己的呼吸，身体的感受，从而将散乱的心神收回，达到平衡稳定的状态。 </div></div><div class="review-card review-hidden"><div class="review-head">师汀☀️ · ★★★ · 2023-11-08 · 13赞</div><div class="review-text">🦉《内观》🔥🔥涅槃:“贪、嗔、痴”三大苦源的止息之道：🧘 本书信息密度较低，  严谨性过关，可做为初学读物。（有冒犯到朋友信仰的请见谅）
+🎯
+🔹️ 一、“习性反应”是怎么发生的？
+识：认知 - 想：辨别 - 受：感受 - 行：习性反应。
+🔹️ 二、“贪与嗔“的由来概述？
+习性反应重复不断的发生，每重复一次就要更加强烈，最后就形成贪爱和嗔恨。
+🔹️ 三、“贪、嗔、痴”起与止的逻辑路径？
+注意观看格式：起 - 起的解释 - 止
+无明源行 - 若无明升起，习性反应就发生 - 无明灭则行灭；
+行缘识 - 若习性反应发生，心识就生起 - 行灭则识灭；
+识缘名色 - 若心识生起，心和身就生起 - 识灭则名</div></div><div class="review-card review-hidden"><div class="review-head">不萌 · ★★★★★ · 2024-05-19 · 12赞</div><div class="review-text">关于十二因缘法 闻思修 戒定慧 色受想行识 八正道 贪嗔痴 苦集灭道等熟悉的词的讲解角度清晰 阅读感受流畅。佛陀的原始教法，可复制的修行路径一次讲清，法从来无关大小南北，不同信仰都可以读。不相信轮回也没关系，可以在今生获得清净解脱，确实很鼓舞人心。每一章后面都有一个小故事，尤其那个医生处方的故事令人印象深刻。事实上这个系列每一本书我都买了，《内观》《八正道》和《观呼吸》 都读完了 三本的阅读感受都是这样的，清晰平实，善意，再结合一行禅师的《正念的奇迹》也可以有通达的部分。另外这本书的附言提到了《大念处经》，奥帕禅师的解说的书《正念之道》微信读书也有，也可以一起看。说起来读了很多，却根本静不下心</div></div><div class="review-card review-hidden"><div class="review-head">Lynch · ★★★★★ · 2023-10-30 · 8赞</div><div class="review-text">不非得按照顺序读，建议先读读
+p133-134平衡的心是放首位的概念，通过一个寓言有所揭示
+p130-132问答七直接回答了许多与内观直接挂钩的问题
+p114-115内观的核心导论
+然后直接读第七章：慧的训练，毕竟这才是这本书的论述重点，是真正需要用功领会的部分，不过还是得随缘哈，有个合适的时机才能对这些概念有深入的体会。所谓慧的训练，就是内观。
+
+</div></div><div class="review-card review-hidden"><div class="review-head">向阳而生 · ★★★★★ · 2022-07-10 · 8赞</div><div class="review-text">内观，将焦点对准自己的感受，全神贯注地去观察它</div></div><div class="review-card review-hidden"><div class="review-head">马月轻 · ★★★★★ · 2024-01-26 · 7赞</div><div class="review-text">观察身体自身的实相。</div></div><div class="review-card review-hidden"><div class="review-head">刘银博 · ★★★★★ · 2021-09-16 · 6赞</div><div class="review-text">佛陀的修行，人生苦修才能达到顿悟。伟大的伤痛，蕴藏着伟大的成长</div></div><div class="review-card review-hidden"><div class="review-head">wins · ★★★★★ · 2025-08-07 · 5赞</div><div class="review-text">看到写的最清晰的一本书了，大概因为本身是西方修者的体悟，没有打太多机锋。八正道、十二因缘、戒定慧，即讲到了怎么做，也讲到了为什么，而且是按照普通人的视角讲，这本书后面应该还会再看几次。</div></div><div class="review-card review-hidden"><div class="review-head">敞开姐 · ★★★★★ · 2022-10-16 · 4赞</div><div class="review-text">能把六根清净讲得简明易懂的好书。“苦”也讲得很明白，眼耳鼻舌身意一接触万千世界，就会生出感受，这个感受就是“苦”。戒定慧，对全身的感受培养觉知，并能对这些感受保持平常心，就是内观。
+十年前没去体验的十日内观，要不今年去？</div></div><div class="review-card review-hidden"><div class="review-head">安平太 · ★★★★★ · 2024-01-20 · 3赞</div><div class="review-text">这个世界还存在很多未知领域，等待人们去发现，注意，是发现而不是发明，因为识藏中本自具足一切灵明。在这一条探索的道路上，有灵性的人在不断寻求生命的真谛，虽然此进程中若存若亡，因为身边缺乏善知识让人在迷茫之时增长信心解除疑惑。恰是，这一本书中葛印卡老师的内观之法却是浩瀚如烟的智海之中的一盏明灯，他会指引你认识人生的实相，生命的真谛。为了增长你的信心，我可以告诉你我身边好几个人已经通过此法有所成就。只要你以聪明人走最笨人的方法一五一十的去练习，古之大德表述在修行的过程中那些心量的提升，内视的功夫，气脉的升华等等境界都会随之而来，所言不虚。</div></div><div class="review-card review-hidden"><div class="review-head">墨昕 · ★★★★★ · 2026-01-25 · 2赞</div><div class="review-text">书中以“戒、定、慧”三学为核心脉络，层层递进地揭示了“通过觉知破除无明，以平等心终结痛苦”的修行逻辑，为在喧嚣世界中迷失的现代人，提供了一条回归内心安宁的清晰路径。
+哈特在书中明确指出，内观的修持本质，是“觉知”与“平等心”的双轮驱动。觉知是修行的方法，平等心是修行的态度，二者相辅相成，缺一不可。觉知要求修行者“如其本然地观察”——不评判、不分析、不联想，仅仅作为旁观者，如实记录身心现象的变化。无论是吃饭时专注食物的滋味，工作时沉浸当下的事务，还是情绪波动时觉察身体的反应，都是觉知的实践。而平等心则是觉知的保障：面对愉悦的感受不贪求，面对痛苦的感受不排斥，面对中性的感受不麻木。这种不偏不倚的态</div></div><div class="review-card review-hidden"><div class="review-head">风和日丽 · ★★★★★ · 2021-11-17 · 2赞</div><div class="review-text">让我了解了内观与佛学知识。</div></div><div class="review-card review-hidden"><div class="review-head">Helen赵 · ★★★★★ · 2021-10-15 · 2赞</div><div class="review-text">你是你自己的主人 </div></div><div class="review-card review-hidden"><div class="review-head">次第花开 · ★★★★★ · 2023-02-14 · 2赞</div><div class="review-text">看过好几本内观的书，大多只是侧重于“止”，对“观”的介绍比较少也比较笼统。很喜欢这本书，因为它能详细地介绍了：何为内观？怎么内观？……葛印卡老师教授的既平实又实用，让我对内观有了方向也有了信心。
+感恩本书的著者和译者！顶礼葛印卡老师！</div></div><div class="review-card review-hidden"><div class="review-head">微婷 · ★★★★★ · 2024-10-24 · 2赞</div><div class="review-text">这是给我的人生带来巨大改变的书，是值得我一读再读的书。这本书也给我带来了相当大的启发和改变。非常推荐阅读的一本书。</div></div><div class="review-card review-hidden"><div class="review-head">🏄 琳琳 · ★★★★★ · 2023-07-18 · 2赞</div><div class="review-text">参加10日内观后阅读了这本书，帮助我加深了对内观的理解，感谢作者。</div></div><div class="review-card review-hidden"><div class="review-head">叶坤 · ★★★ · 2022-12-28 · 2赞</div><div class="review-text">云何应住？云何降伏其心
+无所住而生其心</div></div><div class="review-card review-hidden"><div class="review-head">梨梨酱👒 · ★★★★★ · 2022-06-21 · 1赞</div><div class="review-text">非常好的一本书，易读易懂。</div></div><div class="review-card review-hidden"><div class="review-head">📖🌱 · ★★★★★ · 2023-12-03 · 0赞</div><div class="review-text">万事万物都是无常，生起的总是灭去，世上无我，不生执取。</div></div><div class="review-card review-hidden"><div class="review-head">开心就好 · ★★★★★ · 2024-06-02 · 0赞</div><div class="review-text">很多好书，由于是外版的，所以国内上架很麻烦，导致我们错过很多好书！这本《内关》葛印卡的的解脱之道，微信读书订阅人数超过了1万人，说明大家对于这本书的饥渴。我有这本书的电子版，是原版的清晰不错。感兴趣的✝\/1 3 3 32 9 3 4 50 2内关是治疗身心痛苦的一剂良药，使你离苦得乐，身心解脱自在。通过观察自身，净化心灵。希望大家不要错过这本好书</div></div><div class="review-card review-hidden"><div class="review-head">一蓑烟雨任平生 · ★★★★★ · 2025-10-25 · 0赞</div><div class="review-text">也是参加完十日内观课程后，来重新看理论，对其自己的理解和老师的理论。
+唯有一句，时机到了！</div></div><div class="review-card review-hidden"><div class="review-head">孙林 · ★★★★★ · 2025-10-21 · 0赞</div><div class="review-text">严重推荐，极为震撼的十日课程，足以改变我的人生方向，人生前四十年所推荐的排名第一的书</div></div><div class="review-card review-hidden"><div class="review-head">付铄涵 · ★★★★★ · 2023-07-28 · 0赞</div><div class="review-text">曾做过十日内观非常受益，所以非常希望更多人获益</div></div><div class="review-card review-hidden"><div class="review-head">Alice格力空调 · ★★★★★ · 2024-06-17 · 0赞</div><div class="review-text">传授的智慧改变了我的生活。</div></div><div class="review-card review-hidden"><div class="review-head">800+ · ★★★★★ · 2024-02-21 · 0赞</div><div class="review-text">看博主鸽子不要香菜来的，应该很好看。</div></div><div class="review-card review-hidden"><div class="review-head">修与木姜子 · ★★★★★ · 2021-12-03 · 0赞</div><div class="review-text">内观是佛陀解救自我、帮助大众解救自我的智慧结晶，具体是戒定慧 </div></div><div class="review-card review-hidden"><div class="review-head">孙林 · ★★★★★ · 2025-03-22 · 0赞</div><div class="review-text">打坐冥想类的书我看过十几本，大多不知所云，很多书实在看看不下去，看完的这本刚好是第十本。
+在这本书之前，我看的越多困惑越多，始终不得其法，唯独这本书买了之后放在桌边大半年一直没读。有次出差在外闹书荒，随手带了这本书，晚上在酒店看的时候，实在是让人拍手称快，兴奋的一晚上没睡好，他关于佛学的一些解释深得我心。
+在这本书之前，我以为需要反复研读的会是《洞见》这本书，读了这本书之后我没必要再看其他的冥想类书籍了，参照他实践再反复研读应该就可以，路已经很清晰，剩下的就是精进与坚持了</div></div><div class="review-card review-hidden"><div class="review-head">W啥都学 · ★★★★★ · 2025-02-25 · 0赞</div><div class="review-text">事实上这世界上本来就没有什么是你能完全拥有的，你觉得你这具身体是你的吗？还是你觉得你自己的思维是你的？你控制不了身体生病，你甚至没发主动让心脏停止两秒？至于你自己的思想，你控制不了。</div></div><div class="review-card review-hidden"><div class="review-head">驻杭凹凸曼 · ★★★ · 2025-01-20 · 0赞</div><div class="review-text">看了以后，书里的所谓佛学大义，在外国人看来可能还会心有触动，然而对于熟谙基本教义的国人之一来说，实在算不得什么高深的道理，特别还是以如此直白的文字、故事托底而出，实在有辱佛学深奥。书中，除开几句浅抵心灵的鸡汤看后有所记忆外，其间更多感到的是杂乱，看似朴素无华，实则就是朴素无华。一般，名不副实。</div></div>
+    <button class="more-btn" onclick="var h=document.querySelectorAll('.review-hidden');h.forEach(function(e){e.style.display='block'});this.style.display='none'">展开全部 33 条书评 →</button>
+  </div>
+</div>
+<div class="footer">配图 SenseNova U1-Fast · 金句音频 Fish Speech S2 梦一 · 书评来自微信读书</div>
+<script src="search-index.json" id="search-data"></script>
+<script>
+var searchIndex = [];
+fetch('search-index.json').then(function(r){return r.json()}).then(function(d){searchIndex=d});
+function doSearch(q) {
+  var el=document.getElementById('search-results');
+  if(!q||q.length<2){el.innerHTML='';return;}
+  var kw=q.toLowerCase();
+  var hits=searchIndex.filter(function(s){return s.title.toLowerCase().indexOf(kw)>=0||s.text.toLowerCase().indexOf(kw)>=0||s.golden.toLowerCase().indexOf(kw)>=0});
+  if(hits.length===0){el.innerHTML='<div style="padding:10px;font-size:12px;color:rgba(234,227,210,.3)">未找到相关内容</div>';return;}
+  el.innerHTML=hits.slice(0,8).map(function(s){return '<a class="search-item" href="'+s.page+'"><div class="search-item-title">'+s.title+'</div><div class="search-item-text">'+s.text.slice(0,100)+'</div></a>'}).join('');
+}
+function toggleSearch(el) {
+  el.classList.toggle('open');
+  var w=el.nextElementSibling;
+  w.classList.toggle('open');
+  if(w.classList.contains('open')){w.querySelector('.search-box').focus()}
+  else{w.querySelector('.search-box').value='';document.getElementById('search-results').innerHTML=''}
+}
+</script>
+</body>
+</html>

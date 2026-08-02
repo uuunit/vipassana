@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>葛印卡演讲 下 — 内观——葛印卡的解脱之道</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root { --bg: #131B18; --card: #1A2421; --text: #E6E1DA; --gold: #C49B5B; --terra: #9B4B38; --border: rgba(196,155,91,.12); }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-text-size-adjust:100%; }
+body { font-family:'Cormorant Garamond','Noto Serif SC','STSong','Georgia',serif; background:var(--bg); color:var(--text); line-height:1.9; font-size:clamp(17px,3.5vw,18px); -webkit-font-smoothing:antialiased; letter-spacing:.03em; }
+
+/* === Progress Bar === */
+.progress { position:fixed; top:0; left:0; width:100%; height:2px; z-index:100; background:transparent; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--terra)); width:0%; transition:width .1s; }
+
+/* === Header === */
+.header { position:sticky; top:0; z-index:50; background:rgba(19,27,24,.92); backdrop-filter:blur(12px); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+.header-left { display:flex; align-items:center; gap:12px; }
+.header a { color:rgba(234,227,210,.5); text-decoration:none; font-size:12px; font-family:system-ui,sans-serif; transition:color .2s; }
+.header a:hover { color:var(--gold); }
+.header-title { color:rgba(234,227,210,.3); font-size:11px; font-family:system-ui,sans-serif; letter-spacing:1px; }
+.header-mode { cursor:pointer; opacity:.4; transition:opacity .3s; }
+.header-mode:hover { opacity:.8; }
+
+/* === Layout === */
+.reading-layout { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:220px 1fr 260px; gap:0; min-height:100vh; }
+@media (max-width:960px) { .reading-layout { grid-template-columns:1fr; } .sidebar-l,.sidebar-r { display:none; } }
+
+/* === Left Sidebar (TOC) === */
+.sidebar-l { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-right:1px solid var(--border); }
+.sidebar-l-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; text-transform:uppercase; }
+.toc-item { display:block; padding:6px 10px; font-size:12px; color:rgba(234,227,210,.4); text-decoration:none; border-radius:4px; transition:all .2s; margin-bottom:2px; line-height:1.4; }
+.toc-item:hover { color:var(--gold); background:rgba(196,155,91,.06); }
+
+/* === Right Sidebar (Glossary) === */
+.sidebar-r { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-left:1px solid var(--border); }
+.sidebar-r-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; text-transform:uppercase; }
+.gloss-item { background:rgba(255,255,255,.02); border-radius:6px; padding:12px; margin-bottom:8px; border:1px solid var(--border); }
+.gloss-item.highlight { background:rgba(196,155,91,.06); border-color:var(--gold); }
+.gloss-seal { display:inline-block; background:var(--terra); color:#fff; font-size:9px; padding:2px 8px; border-radius:3px; margin-bottom:4px; font-family:system-ui,sans-serif; }
+.gloss-pali { font-size:13px; color:var(--gold); margin-bottom:4px; font-style:italic; }
+.gloss-desc { font-size:11px; color:rgba(234,227,210,.6); line-height:1.5; margin-bottom:4px; }
+.gloss-goenka { font-size:10px; color:rgba(196,155,91,.5); line-height:1.4; padding-top:4px; border-top:1px solid var(--border); }
+
+/* === Main Content === */
+.main { padding:32px 24px 60px; max-width:700px; margin:0 auto; width:100%; }
+@media (max-width:960px) { .main { padding:20px 14px 80px; } }
+
+/* Lotus decorative element */
+.lotus-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:24px 0; opacity:.15; }
+.lotus-divider svg { width:20px; height:20px; }
+.lotus-divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+
+/* Reading section */
+.reading-section { margin-bottom:40px; scroll-margin-top:60px; transition:background .3s; padding:12px; border-radius:6px; margin-left:-12px; margin-right:-12px; }
+.reading-section.current { background:rgba(196,155,91,.04); border:1px solid rgba(196,155,91,.08); }
+.para-num { font-size:11px; color:var(--gold); font-family:system-ui,sans-serif; margin-bottom:4px; display:block; opacity:.6; }
+.section-head { font-size:clamp(16px,2.8vw,20px); font-weight:500; color:var(--text); margin-bottom:14px; letter-spacing:.05em; }
+.section-img { margin-bottom:14px; }
+.section-img img { width:100%; border-radius:6px; display:block; border:1px solid var(--border); cursor:pointer; transition:opacity .3s; }
+.section-img img:hover { opacity:.85; }
+
+/* Drop Cap */
+.drop-cap p:first-child:first-letter { font-size:3.2em; float:left; line-height:.8; margin-right:8px; color:var(--gold); font-family:'Cormorant Garamond','Georgia',serif; font-weight:400; }
+
+.quote-text-body { font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.85); line-height:1.9; }
+.quote-text-body p { margin-bottom:10px; text-indent:2em; }
+.quote-text-body p:first-child { text-indent:0; }
+
+/* Glossary Terms */
+.gloss-term { border-bottom:1px dashed var(--gold); cursor:help; position:relative; color:rgba(196,155,91,.8); }
+.gloss-tip { display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:var(--card); border:1px solid var(--gold); border-radius:4px; padding:4px 8px; font-size:10px; color:var(--gold); white-space:nowrap; z-index:10; font-family:system-ui,sans-serif; }
+.gloss-term:hover .gloss-tip { display:block; }
+
+/* Quote Block */
+.quote-block { background:#0D1412; border-left:2px solid var(--gold); padding:16px 18px; margin:16px 0; border-radius:0 6px 6px 0; position:relative; }
+.quote-line { width:30px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-bottom:10px; }
+.quote-text { font-size:clamp(14px,2.6vw,16px); color:var(--text); font-style:italic; line-height:1.7; margin-bottom:10px; }
+.quote-audio { display:flex; align-items:center; gap:8px; }
+.audio-btn { display:flex; align-items:center; gap:6px; background:rgba(196,155,91,.08); border:1px solid rgba(196,155,91,.2); border-radius:20px; padding:6px 14px; color:var(--gold); font-size:11px; font-family:system-ui,sans-serif; cursor:pointer; transition:all .3s; }
+.audio-btn:hover { background:rgba(196,155,91,.15); }
+.bookmark-btn { position:absolute; top:12px; right:12px; cursor:pointer; font-size:16px; opacity:.3; transition:all .3s; }
+.bookmark-btn:hover { opacity:1; }
+.bookmark-btn.active { opacity:1; color:var(--gold); text-shadow:0 0 8px rgba(196,155,91,.4); }
+.quote-line { width:30px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-bottom:10px; }
+.quote-text { font-size:clamp(14px,2.6vw,16px); color:var(--text); font-style:italic; line-height:1.7; margin-bottom:10px; }
+.quote-audio { display:flex; align-items:center; gap:8px; }
+.audio-btn { display:flex; align-items:center; gap:6px; background:rgba(196,155,91,.08); border:1px solid rgba(196,155,91,.2); border-radius:20px; padding:6px 14px; color:var(--gold); font-size:11px; font-family:system-ui,sans-serif; cursor:pointer; transition:all .3s; }
+.audio-btn:hover { background:rgba(196,155,91,.15); }
+
+/* Annotation */
+.annot-section { margin-top:12px; }
+.annot-icon { display:flex; align-items:center; gap:6px; color:var(--gold); font-size:11px; font-family:system-ui,sans-serif; cursor:pointer; opacity:.6; transition:opacity .3s; }
+.annot-icon:hover { opacity:1; }
+.annot-content { margin-top:8px; padding:12px 14px; background:rgba(255,255,255,.02); border-radius:6px; border:1px solid var(--border); font-size:clamp(12px,2.4vw,14px); color:rgba(234,227,210,.6); line-height:1.7; }
+
+/* Skeleton loading */
+.skeleton { background:linear-gradient(90deg,rgba(255,255,255,.03) 25%,rgba(196,155,91,.06) 50%,rgba(255,255,255,.03) 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:4px; }
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* Notes */
+.note-section { margin-top:8px; }
+.note-toggle { font-size:10px; color:rgba(196,155,91,.4); cursor:pointer; font-family:system-ui,sans-serif; transition:color .3s; }
+.note-toggle:hover { color:var(--gold); }
+.note-textarea { display:none; width:100%; margin-top:6px; padding:8px; background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:4px; color:var(--text); font-size:12px; font-family:system-ui,sans-serif; resize:vertical; min-height:40px; outline:none; }
+.note-textarea:focus { border-color:var(--gold); }
+
+/* Related sections */
+.related { margin-top:24px; padding:12px 14px; background:rgba(255,255,255,.02); border-radius:6px; }
+.related-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:8px; font-family:system-ui,sans-serif; }
+.related-item { display:inline-block; font-size:11px; color:rgba(196,155,91,.6); text-decoration:none; margin-right:8px; margin-bottom:4px; padding:3px 8px; border:1px solid rgba(196,155,91,.1); border-radius:4px; transition:all .2s; }
+.related-item:hover { border-color:var(--gold); color:var(--gold); }
+.nav { display:flex; gap:8px; margin-top:32px; }
+.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px 18px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:clamp(13px,2.4vw,15px); border:1px solid var(--border); transition:all .3s; min-height:48px; font-family:system-ui,sans-serif; }
+.nb:hover { border-color:var(--gold); color:var(--gold); background:rgba(196,155,91,.06); }
+.nb-d { visibility:hidden; }
+
+/* Mobile Bottom Bar */
+.mobile-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(19,27,24,.9); backdrop-filter:blur(12px); padding:8px 16px; border-top:1px solid var(--border); justify-content:space-around; }
+@media (max-width:960px) { .mobile-bar { display:flex; } }
+.mb-item { display:flex; flex-direction:column; align-items:center; gap:2px; color:rgba(234,227,210,.4); font-size:9px; font-family:system-ui,sans-serif; cursor:pointer; transition:color .3s; }
+.mb-item:hover { color:var(--gold); }
+.mb-item svg { opacity:.5; }
+
+.footer { text-align:center; padding:24px 16px 40px; color:rgba(234,227,210,.15); font-size:clamp(10px,1.6vw,11px); line-height:1.6; }
+.footer a { color:rgba(196,155,91,.3); text-decoration:none; }
+.key-hint { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:30; background:rgba(19,27,24,.8); backdrop-filter:blur(8px); border:1px solid rgba(196,155,91,.1); border-radius:20px; padding:6px 16px; font-size:10px; color:rgba(234,227,210,.3); font-family:system-ui,sans-serif; opacity:0; transition:opacity .5s; pointer-events:none; }
+.key-hint.show { opacity:1; }
+
+/* Back to top */
+.back-top { position:fixed; bottom:80px; right:16px; z-index:40; width:40px; height:40px; border-radius:50%; background:rgba(196,155,91,.12); border:1px solid rgba(196,155,91,.2); color:#C49B5B; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:all .3s; font-size:18px; }
+.back-top.show { opacity:1; }
+.back-top:hover { background:rgba(196,155,91,.2); }
+
+/* Lightbox */
+.lightbox { display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.92); cursor:zoom-out; }
+.lightbox.show { display:flex; align-items:center; justify-content:center; }
+.lightbox img { max-width:90vw; max-height:90vh; border-radius:6px; }
+.lightbox-close { position:absolute; top:16px; right:20px; color:rgba(255,255,255,.5); font-size:28px; cursor:pointer; }
+
+/* Reading mode */
+.reading-mode .sidebar-l, .reading-mode .sidebar-r { display:none; }
+.reading-mode .main { max-width:780px; margin:0 auto; }
+.reading-mode .header { opacity:.3; }
+.reading-mode .header:hover { opacity:1; }
+
+/* Page transition */
+.page-fade { animation:pageIn .4s ease-out; }
+@keyframes pageIn { 0%{opacity:0;transform:translateY(8px)} 100%{opacity:1;transform:translateY(0)} }
+
+/* Script for progress & annotations */
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+
+<div class="header">
+  <div class="header-left">
+    <a href="index.html">← 目录</a>
+    <span class="header-title">葛印卡演讲 下</span>
+  </div>
+  <svg class="header-mode" onclick="document.body.classList.toggle('reading-mode')" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(234,227,210,.5)" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+</div>
+
+<div class="reading-layout">
+  <div class="sidebar-l">
+    <div class="sidebar-l-label">本页目录</div>
+    <a class="toc-item" href="#s-0-23">葛印卡演讲 · 观察感受而不起反应</a><a class="toc-item" href="#s-0-24">葛印卡演讲 · 在此生亲证天堂地狱</a><a class="toc-item" href="#s-0-25">葛印卡演讲 · 生活的艺术</a><a class="toc-item" href="#s-0-26">葛印卡演讲 · 修行与生活不分离</a><a class="toc-item" href="#s-0-27">葛印卡演讲 · 正确的生活方式</a><a class="toc-item" href="#s-0-28">葛印卡演讲 · 快乐的人会带给别人快乐</a><a class="toc-item" href="#s-0-29">葛印卡演讲 · 邀请亲自体验</a>
+  </div>
+
+  <div class="main">
+    <div class="reading-section" id="s-0-23">
+  <span class="para-num">¶ 0-23</span>
+  <div class="section-img"><img src="img/key-door.webp" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-head">葛印卡演讲 · 观察感受而不起反应</div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-0_23" onclick="toggleBM('0_23')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们若是能客观地观察感受，就能够从痛苦中解脱。因为，我们会发现，感受是无常的，不断生灭，我们便会脱离执著。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-0_23').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示切片</span>
+    </button>
+    <audio id="a-0_23" src="audio/golden_0_23.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body drop-cap"><p>感受是开启实相之门的钥匙。</p><p>修习内观的人，必须了解感受的本质。</p><p>痛苦是随着感受而来的，所以，我们必须了知感受，如何生起，如何消失。</p><p>我们必须学习客观地观察感受，而不对它起反应。</p><p>我们若是能客观地观察感受，就能够从痛苦中解脱。</p><p>因为，我们会发现，感受是无常的，不断生灭，我们便会脱离执著。</p><p>我们执著于感受，是因为我们看不到它的无常本质。</p></div>
+  <div class="annot-section">
+    <div class="annot-content">内观修行的核心操作方法：客观观察感受，不起反应。什么叫&quot;不起反应&quot;？就是当感受到愉悦时，不贪爱；当感受到痛苦时，不厌恶。&quot;感受是无常的&quot;——这是实践的突破口。当你坐在蒲团上腿痛时，不要抗拒，只是观察它，你会发现痛不是固定的，它一直在变化，有时强有时弱，最终会消失。亲眼见证这个过程的体验，远比任何理论更有说服力。一旦你亲身体验到感受的无常性，执著就会自然减轻。你不需要强迫自己&quot;放下&quot;，你只需要观察，放下会自然发生。</div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-0-23" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_0-23',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+<div class="related">
+  <div class="related-label">相关章节</div>
+  <a class="related-item" href="p1.html">课程邀请</a>
+  <a class="related-item" href="p2.html">禅修的真面目</a>
+  <a class="related-item" href="p3.html">游泳学的故事</a>
+</div><div class="reading-section" id="s-0-24">
+  <span class="para-num">¶ 0-24</span>
+  <div class="section-img"><img src="img/heaven-hell.webp" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-head">葛印卡演讲 · 在此生亲证天堂地狱</div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-0_24" onclick="toggleBM('0_24')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「当我们的心不再起反应，不再贪爱、厌恶，不再执著，那么，我们就从痛苦中解脱了。这就是内观的方法。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-0_24').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示切片</span>
+    </button>
+    <audio id="a-0_24" src="audio/golden_0_24.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们要如何观察感受，而不盲目反应呢？在我们观察感受时，不应区分乐受、苦受、不苦不乐受。</p><p>我们不应该区分或贪爱乐受，厌恶苦受，也不应执著于不苦不乐受。</p><p>我们只是客观地观察它，而不认同它，也不让它影响我们平衡的心。</p><p>我们观察感受，并且了解，&#x27;它是无常的&#x27;，&#x27;它一定会变化&#x27;，&#x27;它一定会消失&#x27;，所以，我们不会对它起反应。</p><p>当我们的心不再起反应，不再贪爱、厌恶，不再执著，那么，我们就从痛苦中解脱了。</p><p>这就是内观的方法。</p></div>
+  <div class="annot-section">
+    <div class="annot-content">葛印卡用&quot;天堂和地狱就在此身&quot;的直白说法，打破了宗教中&quot;死后审判&quot;的框架。贪嗔痴生起时，你当下就在地狱；内心纯净时，你当下就在天堂。内观让人在此生、此地就能亲证——不需要等到死后。这个观点极具革命性：它把宗教中的来世概念转化为当下可体验的心理现实。&quot;天堂&quot;和&quot;地狱&quot;不再是遥不可及的彼岸世界，而是你内心状态的直接体验。当你内心充满愤怒和焦虑时，你就活在地狱里；当你内心充满平静和慈悲时，你就活在天堂里。</div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-0-24" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_0-24',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+<div class="related">
+  <div class="related-label">相关章节</div>
+  <a class="related-item" href="p1.html">课程邀请</a>
+  <a class="related-item" href="p2.html">禅修的真面目</a>
+  <a class="related-item" href="p3.html">游泳学的故事</a>
+</div><div class="reading-section" id="s-0-25">
+  <span class="para-num">¶ 0-25</span>
+  <div class="section-img"><img src="img/insight.webp" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-head">葛印卡演讲 · 生活的艺术</div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-0_25" onclick="toggleBM('0_25')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「内观是让我们在此生、在此地，就能亲证天堂和地狱的。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-0_25').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示切片</span>
+    </button>
+    <audio id="a-0_25" src="audio/golden_0_25.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>它是一个观察自我、观察内在实相的方法。</p><p>各位可以亲自来验证，不用等到死后，现在就可以亲自验证。</p><p>这个方法不仅有科学的基础，而且具有普遍性，完全没有宗派之别。</p><p>在某种程度上，每一个宗教都谈到天堂和地狱，但那是看不到的；而内观是让我们在此生、在此地，就能亲证天堂和地狱的。</p><p>当我们内心产生不净烦恼时，我们就在经验地狱的烈焰；而当我们内心变得纯净时，我们就在经验天堂的快乐。</p><p>要体验这些，不一定要等到死后。</p></div>
+  <div class="annot-section">
+    <div class="annot-content">强调内观的普遍性和科学性：不分宗教、不分宗派，任何人都可以验证。&quot;天堂和地狱&quot;不是死后才去的地方，而是你内心状态的直接体验。内观是&quot;生活的艺术&quot;——这个提法非常精妙，它把内观从宗教修行的范畴解放出来，变成一种人人都可以学习的生活技能。就像学游泳一样，你不需要信仰某种宗教才能学会游泳；同样，你也不需要成为佛教徒才能修习内观。</div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-0-25" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_0-25',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+<div class="related">
+  <div class="related-label">相关章节</div>
+  <a class="related-item" href="p1.html">课程邀请</a>
+  <a class="related-item" href="p2.html">禅修的真面目</a>
+  <a class="related-item" href="p3.html">游泳学的故事</a>
+</div><div class="reading-section" id="s-0-26">
+  <span class="para-num">¶ 0-26</span>
+  <div class="section-img"><img src="img/radiance.webp" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-head">葛印卡演讲 · 修行与生活不分离</div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-0_26" onclick="toggleBM('0_26')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「内观是生活的艺术，不仅可以在隐居时修行，也可以过正常的生活，在家人也可以修行，修习内观，并不需要放弃世俗生活。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-0_26').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示切片</span>
+    </button>
+    <audio id="a-0_26" src="audio/golden_0_26.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们可以在此时此地，就亲身体验到痛苦和快乐。</p><p>所以，每个人都可以亲自看到、体验到，而不用等到死后。</p><p>内观是生活的艺术，不仅可以在隐居时修行，也可以过正常的生活，在家人也可以修行，修习内观，并不需要放弃世俗生活。</p><p>过着世俗生活，也可以修行内观。</p><p>当然，出家是比较容易修行的，但是在家人也可以修行。</p><p>在家人也能修习内观，借着内观的修习，我们可以过着快乐、安详的生活。</p><p>内观是一个修行的方法，可以让我们过着安详、和谐的生活。</p></div>
+  <div class="annot-section">
+    <div class="annot-content">破除&quot;修行必须出家&quot;的误解。内观是为在家人设计的修行方法，你不需要成为僧侣，不需要放弃工作和家庭，就可以在日常生活中修习。这使内观在当代社会中具有极强的可操作性。葛印卡本人就是最好的例子：他是企业家，是家族之长，同时是内观老师。他证明了修行和世俗生活可以完美结合。他强调&quot;修行是生活的一部分，生活是修行的一部分&quot;——不要把修行锁在特定的时间和空间里。</div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-0-26" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_0-26',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+<div class="related">
+  <div class="related-label">相关章节</div>
+  <a class="related-item" href="p1.html">课程邀请</a>
+  <a class="related-item" href="p2.html">禅修的真面目</a>
+  <a class="related-item" href="p3.html">游泳学的故事</a>
+</div><div class="reading-section" id="s-0-27">
+  <span class="para-num">¶ 0-27</span>
+  <div class="section-img"><img src="img/radiance.webp" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-head">葛印卡演讲 · 正确的生活方式</div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-0_27" onclick="toggleBM('0_27')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「修行是生活的一部分，生活是修行的一部分。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-0_27').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示切片</span>
+    </button>
+    <audio id="a-0_27" src="audio/golden_0_27.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>在内观课程中，我们学习这个方法，然后，我们回家后，就可以运用这个方法，来过着安详和谐的生活。</p><p>我们不应该把修行限制在特定的范围内，我们应该把修行扩展到生活的每一个层面。</p><p>我们可以在任何时候，任何地方，修行内观，只要我们正确地学会了这个方法。</p><p>学习内观，并不需要放弃世俗的生活，相反的，内观可以帮助我们，过更好的世俗生活。</p><p>这是一个生活的艺术，它教导我们，如何成为一个快乐的人。</p><p>我们可以学习内观，然后运用在日常生活中，在工作和家庭中，都过着安详和谐的生活。</p><p>我们不应该把修行和日常生活分开，修行是生活的一部分，生活是修行的一部分。</p></div>
+  <div class="annot-section">
+    <div class="annot-content">&quot;修行是生活的一部分，生活是修行的一部分&quot;——这句话精炼地表达了内观的生活态度。不把修行锁在特定空间和时间里，而是在万行、万境中持续练习。在商场中，在家庭里，在与人交往时，都可以运用内观的觉知。葛印卡特别指出，&quot;不正确的生活方式会带来痛苦，正确的生活方式会带来快乐&quot;——这是印度古老的智慧，也是内观的基本教义。</div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-0-27" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_0-27',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+<div class="related">
+  <div class="related-label">相关章节</div>
+  <a class="related-item" href="p1.html">课程邀请</a>
+  <a class="related-item" href="p2.html">禅修的真面目</a>
+  <a class="related-item" href="p3.html">游泳学的故事</a>
+</div><div class="reading-section" id="s-0-28">
+  <span class="para-num">¶ 0-28</span>
+  <div class="section-img"><img src="img/radiance.webp" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-head">葛印卡演讲 · 快乐的人会带给别人快乐</div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-0_28" onclick="toggleBM('0_28')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们可以赚钱，同时，也保持内在的安详和快乐。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-0_28').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示切片</span>
+    </button>
+    <audio id="a-0_28" src="audio/golden_0_28.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>在印度，有一个古老的智慧：&#x27;不正确的生活方式，会带来痛苦，正确的生活方式，会带来快乐。</p><p>&#x27; 内观，就是教导我们，如何正确地生活。</p><p>在商场上，也是如此。</p><p>人们常常为了赚钱，而牺牲了快乐。</p><p>其实，赚钱，并没有错，但是，我们不应该以牺牲快乐为代价来赚钱。</p><p>我们可以赚钱，同时，也保持内在的安详和快乐。</p><p>内观，就是帮助我们在世俗生活中，也能保持内在的安详和快乐。</p></div>
+  <div class="annot-section">
+    <div class="annot-content">葛印卡回应了一个普遍问题：追求世俗成功和追求内心平静是否矛盾？答案是：不矛盾。关键是&quot;不牺牲快乐为代价&quot;。内观帮助你在世俗生活中保持内在的平衡，而不是让你逃离世俗。这个观点对当代人特别有吸引力：你不需要放弃事业、财富和家庭，你只需要学会如何在追求这些的同时保持内心的平静。葛印卡不是在否定世俗生活，而是在教导如何更好地生活。</div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-0-28" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_0-28',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+<div class="related">
+  <div class="related-label">相关章节</div>
+  <a class="related-item" href="p1.html">课程邀请</a>
+  <a class="related-item" href="p2.html">禅修的真面目</a>
+  <a class="related-item" href="p3.html">游泳学的故事</a>
+</div><div class="reading-section" id="s-0-29">
+  <span class="para-num">¶ 0-29</span>
+  <div class="section-img"><img src="img/radiance.webp" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-head">葛印卡演讲 · 邀请亲自体验</div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-0_29" onclick="toggleBM('0_29')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「一个快乐的人，会把快乐带给别人；一个安详的人，会把安详带给别人；一个和谐的人，会把和谐带给别人。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-0_29').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示切片</span>
+    </button>
+    <audio id="a-0_29" src="audio/golden_0_29.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>一个修习内观的人，会变得快乐、安详、和谐，而且，也会对他人有益。</p><p>因为，一个快乐的人，会把快乐带给别人；一个安详的人，会把安详带给别人；一个和谐的人，会把和谐带给别人。</p><p>所以，修习内观，不仅对自己有益，对他人也有益。</p><p>内观是生活的艺术，是让我们快乐、安详、和谐的艺术。</p><p>各位可以亲自来试试看，不必相信任何人的话，只要亲自来体验，就能知道这个方法是否有效。</p><p>我欢迎各位，亲自来体验内观的方法。</p><p>谢谢各位。</p></div>
+  <div class="annot-section">
+    <div class="annot-content">全书的结尾和邀请。&quot;不必相信任何人的话，只要亲自来体验，就能知道这个方法是否有效&quot;——这是内观最根本的态度：不要求信仰，只邀请验证。&quot;快乐→安详→和谐&quot;的递进关系，从个人扩展到社会。内观不是自私的修行，一个人变好了，他周围的人也会受益。最后一句&quot;谢谢各位&quot;，展现了葛印卡一贯的谦逊和真诚。整本书从邀请开始，以邀请结束，形成一个完整的循环。</div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-0-29" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_0-29',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+<div class="related">
+  <div class="related-label">相关章节</div>
+  <a class="related-item" href="p1.html">课程邀请</a>
+  <a class="related-item" href="p2.html">禅修的真面目</a>
+  <a class="related-item" href="p3.html">游泳学的故事</a>
+</div>
+    <div class="nav"><a class="nb" href="p5.html">← 上一页</a><span class="nb nb-d"></span></div>
+  </div>
+
+  <div class="sidebar-r">
+    <div class="sidebar-r-label">名词释义</div>
+    <div class="gloss-item" id="gloss-Vipassanā">
+  <div class="gloss-seal">内观</div>
+  <div class="gloss-pali">Vipassanā</div>
+  <div class="gloss-desc">巴利语，意为"洞见"、"如实观察"。指透过观察自身身心实相来净化心灵的方法。</div>
+  <div class="gloss-goenka">葛印卡解说：葛印卡老师教导的内观法，强调通过观察自然的呼吸和身体感受，了知无常、苦、无我的实相。</div>
+</div><div class="gloss-item" id="gloss-Sankhāra">
+  <div class="gloss-seal">习性反应</div>
+  <div class="gloss-pali">Sankhāra</div>
+  <div class="gloss-desc">巴利语，指心理的习性反应模式。当心接触外境时，生起喜欢或厌恶的反应，形成惯性模式。</div>
+  <div class="gloss-goenka">葛印卡解说：葛印卡老师强调，内观的目的就是打破这种无意识的习性反应模式，获得心灵的自由。</div>
+</div><div class="gloss-item" id="gloss-Anicca">
+  <div class="gloss-seal">无常</div>
+  <div class="gloss-pali">Anicca</div>
+  <div class="gloss-desc">巴利语，一切现象都在不断变化、生灭的本质。</div>
+  <div class="gloss-goenka">葛印卡解说：无常是内观修行的核心洞见之一。通过亲身体验身心现象的无常，自然放下执着。</div>
+</div><div class="gloss-item" id="gloss-Anattā">
+  <div class="gloss-seal">无我</div>
+  <div class="gloss-pali">Anattā</div>
+  <div class="gloss-desc">巴利语，没有一个永恒不变、独立存在的自我实体。</div>
+  <div class="gloss-goenka">葛印卡解说：通过观察身心的无常变化，直接体验到"无我"的实相，从而破除我执。</div>
+</div><div class="gloss-item" id="gloss-Dhamma">
+  <div class="gloss-seal">法</div>
+  <div class="gloss-pali">Dhamma</div>
+  <div class="gloss-desc">巴利语，指自然法则、佛陀的教导、真理。</div>
+  <div class="gloss-goenka">葛印卡解说：在葛印卡老师的教导中，Dhamma 是普遍适用的自然法则，无关宗教派别。</div>
+</div><div class="gloss-item" id="gloss-Kamma">
+  <div class="gloss-seal">业</div>
+  <div class="gloss-pali">Kamma</div>
+  <div class="gloss-desc">巴利语，指有意图的行为及其果报。不是宿命论，而是因果法则。</div>
+  <div class="gloss-goenka">葛印卡解说：内观教导我们，当下的觉知可以切断旧的习性反应，不再造作新的业。</div>
+</div><div class="gloss-item" id="gloss-Nibbāna">
+  <div class="gloss-seal">涅槃</div>
+  <div class="gloss-pali">Nibbāna</div>
+  <div class="gloss-desc">巴利语，贪嗔痴的彻底止息，终极解脱。</div>
+  <div class="gloss-goenka">葛印卡解说：葛印卡老师强调，涅槃不是死后才能达到的境界，而是在此生就可以亲证的。</div>
+</div><div class="gloss-item" id="gloss-Vedanā">
+  <div class="gloss-seal">受/感受</div>
+  <div class="gloss-pali">Vedanā</div>
+  <div class="gloss-desc">巴利语，指身体上的感受。是心与物质之间的桥梁。</div>
+  <div class="gloss-goenka">葛印卡解说：感受是内观修行的关键。观察感受而不起反应，就能从痛苦中解脱。</div>
+</div><div class="gloss-item" id="gloss-Anapana">
+  <div class="gloss-seal">观呼吸</div>
+  <div class="gloss-pali">Anapana</div>
+  <div class="gloss-desc">巴利语，观察自然呼吸的修行方法。是内观的基础预备阶段。</div>
+  <div class="gloss-goenka">葛印卡解说：内观课程前三天半练习观呼吸，以培养心的专注力，为观察感受做准备。</div>
+</div><div class="gloss-item" id="gloss-Sīla">
+  <div class="gloss-seal">戒</div>
+  <div class="gloss-pali">Sīla</div>
+  <div class="gloss-desc">巴利语，道德规范、戒律。八正道之一。</div>
+  <div class="gloss-goenka">葛印卡解说：戒是修行的基础，包括不杀生、不偷盗、不邪淫、不妄语、不饮酒。</div>
+</div><div class="gloss-item" id="gloss-Samādhi">
+  <div class="gloss-seal">定</div>
+  <div class="gloss-pali">Samādhi</div>
+  <div class="gloss-desc">巴利语，心的专注、集中。八正道之一。</div>
+  <div class="gloss-goenka">葛印卡解说：通过观呼吸培养心的专注力，使心成为观察自身实相的有力工具。</div>
+</div><div class="gloss-item" id="gloss-Paññā">
+  <div class="gloss-seal">慧</div>
+  <div class="gloss-pali">Paññā</div>
+  <div class="gloss-desc">巴利语，智慧、洞见。八正道之一。</div>
+  <div class="gloss-goenka">葛印卡解说：通过内观修习，亲身体验无常、苦、无我的实相，这就是智慧。</div>
+</div><div class="gloss-item" id="gloss-Rūpa">
+  <div class="gloss-seal">色/物质</div>
+  <div class="gloss-pali">Rūpa</div>
+  <div class="gloss-desc">巴利语，物质现象、身体。</div>
+  <div class="gloss-goenka">葛印卡解说：色法由四大元素（地、水、火、风）及其衍生物质组成，不断生灭变化。</div>
+</div><div class="gloss-item" id="gloss-Nāma">
+  <div class="gloss-seal">名/心</div>
+  <div class="gloss-pali">Nāma</div>
+  <div class="gloss-desc">巴利语，心理现象、心法。</div>
+  <div class="gloss-goenka">葛印卡解说：心法包括识、想、受、行四种运作过程，与色法共同构成身心现象。</div>
+</div>
+    <div style="padding:12px;font-size:10px;color:rgba(234,227,210,.2);line-height:1.5;font-family:system-ui,sans-serif;">点击正文中带下划线的术语，查看详细释义</div>
+  </div>
+</div>
+
+<div class="mobile-bar">
+  <div class="mb-item" onclick="document.querySelector('.sidebar-l').classList.toggle('show')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span>目录</span>
+  </div>
+  <div class="mb-item" onclick="document.querySelector('.sidebar-r').classList.toggle('show')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <span>注释</span>
+  </div>
+  <div class="mb-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+    <span>语音</span>
+  </div>
+  <div class="mb-item" onclick="cycleFontSize()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    <span>字号</span>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="">
+</div>
+
+<div class="key-hint" id="key-hint">&#x2190; &#x2192; 键盘翻页</div>
+<div class="footer"><a href="index.html">返回目录</a></div>
+<div class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</div>
+
+<script>
+var _S=function(){
+var h=document.documentElement.scrollHeight-window.innerHeight;
+document.getElementById('progress-fill').style.width=(window.scrollY/h)*100+'%';
+document.getElementById('back-top').classList.toggle('show',window.scrollY>300);
+var s=document.querySelectorAll('.reading-section'),t=document.querySelectorAll('.toc-item'),c='';
+s.forEach(function(x){x.classList.toggle('current',x.getBoundingClientRect().top<200&&x.getBoundingClientRect().bottom>0);if(x.getBoundingClientRect().top<200)c=x.id});
+t.forEach(function(x){x.style.color=x.getAttribute('href')==='#'+c?'#C49B5B':'rgba(234,227,210,.4)'});
+// Save scroll position
+localStorage.setItem('vipassana_sp_'+window.location.href.split('/').pop(),window.scrollY);
+};
+window.addEventListener('scroll',_S);_S();
+// Restore scroll position
+(function(){var k='vipassana_sp_'+window.location.href.split('/').pop();var p=localStorage.getItem(k);if(p)setTimeout(function(){window.scrollTo(0,parseInt(p))},100);})();
+document.body.classList.add('page-fade');
+// Keyboard hint
+setTimeout(function(){document.getElementById('key-hint').classList.add('show');setTimeout(function(){document.getElementById('key-hint').classList.remove('show')},4000);},1000);
+document.addEventListener('keydown',function(e){
+var l=document.querySelectorAll('.nb');
+if(e.key==='ArrowRight'&&l[1]&&l[1].href)window.location.href=l[1].href;
+if(e.key==='ArrowLeft'&&l[0]&&l[0].href&&!l[0].classList.contains('nb-d'))window.location.href=l[0].href;
+});
+var _z=['14px','16px','18px','20px'],_i=1;
+function cycleFontSize(){_i=(_i+1)%_z.length;document.querySelector('.main').style.fontSize=_z[_i];localStorage.setItem('vipassana_fs',_z[_i]);}
+var _s=localStorage.getItem('vipassana_fs');if(_s){_i=_z.indexOf(_s);if(_i<0)_i=1;document.querySelector('.main').style.fontSize=_s;}
+var _m=document.querySelector('.header-mode');_m&&_m.addEventListener('click',function(){document.body.classList.toggle('reading-mode');localStorage.setItem('vipassana_rm',document.body.classList.contains('reading-mode'));});
+if(localStorage.getItem('vipassana_rm')==='true')document.body.classList.add('reading-mode');
+localStorage.setItem('vipassana_lp',window.location.href.split('/').pop());
+function showGloss(t){var e=document.getElementById('gloss-'+t);if(e){e.classList.add('highlight');e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){e.classList.remove('highlight')},3000);}}
+function openLightbox(s){document.getElementById('lightbox-img').src=s;document.getElementById('lightbox').classList.add('show');}
+// Bookmark toggle
+function toggleBM(id){var e=document.getElementById('bm-'+id);e.classList.toggle('active');var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');var i=b.indexOf(id);if(i>=0)b.splice(i,1);else b.push(id);localStorage.setItem('vipassana_bm',JSON.stringify(b));e.innerHTML=e.classList.contains('active')?'&#9733;':'&#9734;';}
+// Restore bookmarks
+(function(){var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');b.forEach(function(id){var e=document.getElementById('bm-'+id);if(e){e.classList.add('active');e.innerHTML='&#9733;';}});})();
+// Restore notes
+(function(){var n=document.querySelectorAll('[id^=note-]');n.forEach(function(e){var v=localStorage.getItem('vipassana_note_'+e.id.replace('note-',''));if(v)e.value=v;});})();
+// Service Worker
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/vipassana/sw.js');
+// Prefetch next page
+var nl=document.querySelectorAll('.nb');if(nl[1]&&nl[1].href){var l=document.createElement('link');l.rel='prefetch';l.href=nl[1].href;document.head.appendChild(l);}
+</script>
+</body>
+</html>

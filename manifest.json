@@ -1,0 +1,10 @@
+{
+  "name": "内观——葛印卡的解脱之道",
+  "short_name": "内观",
+  "description": "葛印卡内观禅修精读",
+  "start_url": "/vipassana/",
+  "display": "standalone",
+  "background_color": "#0D1412",
+  "theme_color": "#0D1412",
+  "icons": [{"src": "img/cover.jpg", "sizes": "512x512", "type": "image/jpeg"}]
+}
