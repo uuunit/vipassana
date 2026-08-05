@@ -1,108 +1,282 @@
 #!/usr/bin/env python3
-"""Build chapter 1 HTML pages"""
-import json, os, html as htmlmod, re
+"""Generate chapter 1 pages with full features: golden sentences, audio, annotations, glossary, bookmark, notes"""
+import json, os, html as htmlmod
 
 PROJ = "/Users/camac/www/vipassana"
 
-# Load chapter 1 data
 with open(f"{PROJ}/ch1_annotated.json") as f:
     ch1 = json.load(f)
-
-# Load original text for quote extraction
 with open(f"{PROJ}/ch1.json") as f:
     ch1_raw = json.load(f)
 raw_map = {s['id']: s['text'] for s in ch1_raw}
 
-# Chapter 1 page config - split 45 segments into pages
+# All pages list for navigation
+ALL_PAGES = [
+    ('p6.html', '第六日开示'),
+    ('ch1-1.html', '探索 · 苦的真相'),
+    ('ch1-2.html', '探索 · 向内观察'),
+    ('ch1-3.html', '探索 · 解脱之道'),
+    ('ch1-4.html', '探索 · 问答与故事'),
+    ('ch2-1.html', '第二章 起点（上）'),
+]
+
 PAGES = [
-    ("ch1-1", "探索 · 苦的真相", [s for s in ch1 if s['id'] in ['1-1','1-2','1-3','1-4','1-5','1-6','1-7','1-8']]),
-    ("ch1-2", "探索 · 向内观察", [s for s in ch1 if s['id'] in ['1-9','1-10','1-11','1-12','1-13','1-14','1-15','1-16']]),
-    ("ch1-3", "探索 · 解脱之道", [s for s in ch1 if s['id'] in ['1-17','1-18','1-19','1-20','1-21','1-22','1-23','1-24']]),
-    ("ch1-4", "探索 · 问答与故事", [s for s in ch1 if s['id'] in ['1-25','1-26','1-27','1-28','1-29','1-30','1-31','1-32','1-33','1-34','1-35','1-36','1-37','1-38','1-39','1-40','1-41','1-42','1-43','1-44','1-45']]),
+    ("ch1-1", "探索 · 苦的真相", [s for s in ch1 if int(s['id'].split('-')[1]) <= 8]),
+    ("ch1-2", "探索 · 向内观察", [s for s in ch1 if 9 <= int(s['id'].split('-')[1]) <= 16]),
+    ("ch1-3", "探索 · 解脱之道", [s for s in ch1 if 17 <= int(s['id'].split('-')[1]) <= 24]),
+    ("ch1-4", "探索 · 问答与故事", [s for s in ch1 if int(s['id'].split('-')[1]) >= 25]),
 ]
 
 def esc(s):
     return htmlmod.escape(s or "")
 
-def sec_img(sid):
-    i = int(sid.split('-')[1])
-    if i <= 8: return 'ch1-suffering.jpg'
-    elif i <= 16: return 'ch1-journey.jpg'
-    elif i <= 24: return 'ch1-teaching.jpg'
-    else: return 'ch1-awakening.jpg'
+# Glossary data
+GLOSSARY = {
+    'Vipassanā': ('内观', '如实观察身心实相的方法', '葛印卡老师教导的内观法，强调通过观察自然的呼吸和身体感受，了知无常、苦、无我的实相。'),
+    'Sankhāra': ('习性反应', '心的习性反应模式', '内观的目的就是打破这种无意识的习性反应模式，获得心灵的自由。'),
+    'Anicca': ('无常', '一切现象不断生灭变化', '通过亲身体验身心现象的无常，自然放下执着。'),
+    'Anattā': ('无我', '没有永恒不变的自我', '通过观察身心的无常变化，直接体验到"无我"的实相，从而破除我执。'),
+    'Dhamma': ('法', '自然法则、佛陀的教导', 'Dhamma 是普遍适用的自然法则，无关宗教派别。'),
+    'Kamma': ('业', '有意图的行为及其果报', '当下的觉知可以切断旧的习性反应，不再造作新的业。'),
+    'Nibbāna': ('涅槃', '贪嗔痴的彻底止息', '涅槃不是死后才能达到的境界，而是在此生就可以亲证的。'),
+    'Vedanā': ('受/感受', '身体上的感受', '感受是内观修行的关键。观察感受而不起反应，就能从痛苦中解脱。'),
+    'Anapana': ('观呼吸', '观察自然呼吸的方法', '内观课程前三天半练习观呼吸，以培养心的专注力。'),
+    'Sīla': ('戒', '道德规范', '戒是修行的基础。'),
+    'Samādhi': ('定', '心的专注集中', '通过观呼吸培养心的专注力。'),
+    'Paññā': ('慧', '智慧、洞见', '通过内观修习，亲身体验无常、苦、无我的实相。'),
+    'Rūpa': ('色/物质', '物质现象', '色法由四大元素及其衍生物质组成，不断生灭变化。'),
+    'Nāma': ('名/心', '心理现象', '心法包括识、想、受、行四种运作过程。'),
+}
 
-CONTENT_CSS = '''
+# Image mapping
+IMGS = ['ch1-suffering.jpg','ch1-journey.jpg','ch1-teaching.jpg','ch1-awakening.jpg','ch1.jpg']
+
+# Complete CSS
+CSS = '''
 * { margin:0; padding:0; box-sizing:border-box; -webkit-text-size-adjust:100%; }
 body { font-family:'Cormorant Garamond','Noto Serif SC','STSong','Georgia',serif; background:#131B18; color:#E6E1DA; line-height:1.9; font-size:clamp(17px,3.5vw,18px); -webkit-font-smoothing:antialiased; letter-spacing:.03em; }
+.progress { position:fixed; top:0; left:0; width:100%; height:2px; z-index:100; }
+.progress-fill { height:100%; background:linear-gradient(90deg,#C49B5B,#9B4B38); width:0%; transition:width .1s; }
 .header { position:sticky; top:0; z-index:50; background:rgba(19,27,24,.92); backdrop-filter:blur(12px); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(196,155,91,.12); }
 .header a { color:rgba(234,227,210,.5); text-decoration:none; font-size:12px; font-family:system-ui,sans-serif; }
 .header a:hover { color:#C49B5B; }
 .header-title { color:rgba(234,227,210,.3); font-size:11px; font-family:system-ui,sans-serif; }
-.container { max-width:680px; margin:0 auto; padding:16px 14px 40px; }
-.section { margin-bottom:32px; padding:12px; border-radius:6px; transition:background .3s; }
-.section:hover { background:rgba(196,155,91,.02); }
-.para-num { font-size:10px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; opacity:.6; }
-.section-img { margin-bottom:12px; }
-.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); }
-.section-head { font-size:clamp(15px,2.6vw,18px); font-weight:500; color:#E6E1DA; margin-bottom:10px; }
-.quote { border-left:2px solid rgba(196,155,91,.3); padding:8px 12px; margin-bottom:10px; font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.8); line-height:1.85; }
-.quote p { margin-bottom:6px; }
-.quote p:last-child { margin-bottom:0; }
-.annot { font-size:clamp(13px,2.5vw,15px); color:rgba(234,227,210,.6); line-height:1.8; }
-.annot-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:4px; font-family:system-ui,sans-serif; }
-.golden { background:rgba(13,20,18,.6); border-left:2px solid #C49B5B; padding:10px 14px; margin-bottom:10px; border-radius:0 4px 4px 0; }
-.golden-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:3px; font-family:system-ui,sans-serif; }
-.golden-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; }
-.nav { display:flex; gap:8px; margin-top:24px; }
-.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:14px; border:1px solid rgba(196,155,91,.12); min-height:48px; font-family:system-ui,sans-serif; }
-.nb:hover { border-color:#C49B5B; color:#C49B5B; }
+.reading-layout { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:220px 1fr 260px; gap:0; min-height:100vh; }
+@media (max-width:960px) { .reading-layout { grid-template-columns:1fr; } .sidebar-l,.sidebar-r { display:none; } }
+.sidebar-l { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-right:1px solid rgba(196,155,91,.12); }
+.sidebar-l-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.toc-item { display:block; padding:6px 10px; font-size:12px; color:rgba(234,227,210,.4); text-decoration:none; border-radius:4px; transition:all .2s; margin-bottom:2px; }
+.toc-item:hover { color:#C49B5B; background:rgba(196,155,91,.06); }
+.sidebar-r { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-left:1px solid rgba(196,155,91,.12); }
+.sidebar-r-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.gloss-item { background:rgba(255,255,255,.02); border-radius:6px; padding:12px; margin-bottom:8px; border:1px solid rgba(196,155,91,.12); }
+.gloss-item.highlight { background:rgba(196,155,91,.06); border-color:#C49B5B; }
+.gloss-seal { display:inline-block; background:#9B4B38; color:#fff; font-size:9px; padding:2px 8px; border-radius:3px; margin-bottom:4px; font-family:system-ui,sans-serif; }
+.gloss-pali { font-size:13px; color:#C49B5B; margin-bottom:4px; font-style:italic; }
+.gloss-desc { font-size:11px; color:rgba(234,227,210,.6); line-height:1.5; margin-bottom:4px; }
+.gloss-goenka { font-size:10px; color:rgba(196,155,91,.5); line-height:1.4; padding-top:4px; border-top:1px solid rgba(196,155,91,.12); }
+.main { padding:32px 24px 60px; max-width:700px; margin:0 auto; width:100%; }
+@media (max-width:960px) { .main { padding:20px 14px 80px; } }
+.reading-section { margin-bottom:40px; scroll-margin-top:60px; transition:background .3s; padding:12px; border-radius:6px; margin-left:-12px; margin-right:-12px; }
+.reading-section.current { background:rgba(196,155,91,.04); border:1px solid rgba(196,155,91,.08); }
+.para-num { font-size:11px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; display:block; opacity:.6; }
+.section-img { margin-bottom:14px; }
+.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); cursor:pointer; transition:opacity .3s; }
+.section-img img:hover { opacity:.85; }
+.drop-cap p:first-child:first-letter { font-size:3.2em; float:left; line-height:.8; margin-right:8px; color:#C49B5B; font-family:'Cormorant Garamond','Georgia',serif; font-weight:400; }
+.quote-text-body { font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.85); line-height:1.9; }
+.quote-text-body p { margin-bottom:10px; text-indent:2em; }
+.quote-text-body p:first-child { text-indent:0; }
+.gloss-term { border-bottom:1px dashed #C49B5B; cursor:help; position:relative; color:rgba(196,155,91,.8); }
+.gloss-tip { display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#1A2421; border:1px solid #C49B5B; border-radius:4px; padding:4px 8px; font-size:10px; color:#C49B5B; white-space:nowrap; z-index:10; font-family:system-ui,sans-serif; }
+.gloss-term:hover .gloss-tip { display:block; }
+.quote-block { background:#0D1412; border-left:2px solid #C49B5B; padding:16px 18px; margin:16px 0; border-radius:0 6px 6px 0; position:relative; }
+.quote-line { width:30px; height:1px; background:linear-gradient(90deg,#C49B5B,transparent); margin-bottom:10px; }
+.quote-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; margin-bottom:10px; }
+.quote-audio { display:flex; align-items:center; gap:8px; }
+.audio-btn { display:flex; align-items:center; gap:6px; background:rgba(196,155,91,.08); border:1px solid rgba(196,155,91,.2); border-radius:20px; padding:6px 14px; color:#C49B5B; font-size:11px; font-family:system-ui,sans-serif; cursor:pointer; transition:all .3s; }
+.audio-btn:hover { background:rgba(196,155,91,.15); }
+.bookmark-btn { position:absolute; top:12px; right:12px; cursor:pointer; font-size:16px; opacity:.3; transition:all .3s; }
+.bookmark-btn:hover { opacity:1; }
+.bookmark-btn.active { opacity:1; color:#C49B5B; text-shadow:0 0 8px rgba(196,155,91,.4); }
+.annot-section { margin-top:12px; }
+.annot-content { padding:12px 14px; background:rgba(255,255,255,.02); border-radius:6px; border:1px solid rgba(196,155,91,.12); font-size:clamp(12px,2.4vw,14px); color:rgba(234,227,210,.6); line-height:1.7; }
+.note-section { margin-top:8px; }
+.note-toggle { font-size:10px; color:rgba(196,155,91,.4); cursor:pointer; font-family:system-ui,sans-serif; }
+.note-toggle:hover { color:#C49B5B; }
+.note-textarea { display:none; width:100%; margin-top:6px; padding:8px; background:rgba(255,255,255,.03); border:1px solid rgba(196,155,91,.12); border-radius:4px; color:#E6E1DA; font-size:12px; font-family:system-ui,sans-serif; resize:vertical; min-height:40px; outline:none; }
+.note-textarea:focus { border-color:#C49B5B; }
+.lotus-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:24px 0; opacity:.15; }
+.lotus-divider svg { width:20px; height:20px; }
+.lotus-divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,#C49B5B,transparent); }
+.nav { display:flex; gap:8px; margin-top:32px; }
+.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px 18px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:clamp(13px,2.4vw,15px); border:1px solid rgba(196,155,91,.12); transition:all .3s; min-height:48px; font-family:system-ui,sans-serif; }
+.nb:hover { border-color:#C49B5B; color:#C49B5B; background:rgba(196,155,91,.06); }
 .nb-d { visibility:hidden; }
-.footer { text-align:center; padding:20px; color:rgba(234,227,210,.15); font-size:11px; }
+.mobile-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(19,27,24,.9); backdrop-filter:blur(12px); padding:8px 16px; border-top:1px solid rgba(196,155,91,.12); justify-content:space-around; }
+@media (max-width:960px) { .mobile-bar { display:flex; } }
+.mb-item { display:flex; flex-direction:column; align-items:center; gap:2px; color:rgba(234,227,210,.4); font-size:9px; font-family:system-ui,sans-serif; cursor:pointer; }
+.mb-item:hover { color:#C49B5B; }
+.footer { text-align:center; padding:24px 16px 40px; color:rgba(234,227,210,.15); font-size:clamp(10px,1.6vw,11px); }
+.footer a { color:rgba(196,155,91,.3); text-decoration:none; }
+.key-hint { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:30; background:rgba(19,27,24,.8); backdrop-filter:blur(8px); border:1px solid rgba(196,155,91,.1); border-radius:20px; padding:6px 16px; font-size:10px; color:rgba(234,227,210,.3); font-family:system-ui,sans-serif; opacity:0; transition:opacity .5s; pointer-events:none; }
+.key-hint.show { opacity:1; }
+.back-top { position:fixed; bottom:80px; right:16px; z-index:40; width:40px; height:40px; border-radius:50%; background:rgba(196,155,91,.12); border:1px solid rgba(196,155,91,.2); color:#C49B5B; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:all .3s; font-size:18px; }
+.back-top.show { opacity:1; }
+.back-top:hover { background:rgba(196,155,91,.2); }
+.lightbox { display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.92); cursor:zoom-out; }
+.lightbox.show { display:flex; align-items:center; justify-content:center; }
+.lightbox img { max-width:90vw; max-height:90vh; border-radius:6px; }
+.lightbox-close { position:absolute; top:16px; right:20px; color:rgba(255,255,255,.5); font-size:28px; cursor:pointer; }
+.reading-mode .sidebar-l, .reading-mode .sidebar-r { display:none; }
+.reading-mode .main { max-width:780px; margin:0 auto; }
 '''
 
-def gen_page(fn, title, sections):
+JS = '''
+var _S=function(){var h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('progress-fill').style.width=(window.scrollY/h)*100+'%';document.getElementById('back-top').classList.toggle('show',window.scrollY>300);var s=document.querySelectorAll('.reading-section'),t=document.querySelectorAll('.toc-item'),c='';s.forEach(function(x){x.classList.toggle('current',x.getBoundingClientRect().top<200&&x.getBoundingClientRect().bottom>0);if(x.getBoundingClientRect().top<200)c=x.id});t.forEach(function(x){x.style.color=x.getAttribute('href')==='#'+c?'#C49B5B':'rgba(234,227,210,.4)'});localStorage.setItem('vipassana_sp_'+window.location.href.split('/').pop(),window.scrollY);};window.addEventListener('scroll',_S);_S();
+(function(){var k='vipassana_sp_'+window.location.href.split('/').pop();var p=localStorage.getItem(k);if(p)setTimeout(function(){window.scrollTo(0,parseInt(p))},100);})();
+document.body.classList.add('page-fade');
+setTimeout(function(){document.getElementById('key-hint').classList.add('show');setTimeout(function(){document.getElementById('key-hint').classList.remove('show')},4000);},1000);
+document.addEventListener('keydown',function(e){var l=document.querySelectorAll('.nb');if(e.key==='ArrowRight'&&l[1]&&l[1].href)window.location.href=l[1].href;if(e.key==='ArrowLeft'&&l[0]&&l[0].href&&!l[0].classList.contains('nb-d'))window.location.href=l[0].href;});
+var _z=['14px','16px','18px','20px'],_i=1;function cycleFontSize(){_i=(_i+1)%_z.length;document.querySelector('.main').style.fontSize=_z[_i];localStorage.setItem('vipassana_fs',_z[_i]);}var _s=localStorage.getItem('vipassana_fs');if(_s){_i=_z.indexOf(_s);if(_i<0)_i=1;document.querySelector('.main').style.fontSize=_s;}
+var _m=document.querySelector('.header-mode');_m&&_m.addEventListener('click',function(){document.body.classList.toggle('reading-mode');localStorage.setItem('vipassana_rm',document.body.classList.contains('reading-mode'));});if(localStorage.getItem('vipassana_rm')==='true')document.body.classList.add('reading-mode');
+function showGloss(t){var e=document.getElementById('gloss-'+t);if(e){e.classList.add('highlight');e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){e.classList.remove('highlight')},3000);}}
+function openLightbox(s){document.getElementById('lightbox-img').src=s;document.getElementById('lightbox').classList.add('show');}
+function toggleBM(id){var e=document.getElementById('bm-'+id);e.classList.toggle('active');var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');var i=b.indexOf(id);if(i>=0)b.splice(i,1);else b.push(id);localStorage.setItem('vipassana_bm',JSON.stringify(b));e.innerHTML=e.classList.contains('active')?'\\u2605':'\\u2606';}
+(function(){var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');b.forEach(function(id){var e=document.getElementById('bm-'+id);if(e){e.classList.add('active');e.innerHTML='\\u2605';}});})();
+(function(){var n=document.querySelectorAll('[id^=note-]');n.forEach(function(e){var v=localStorage.getItem('vipassana_note_'+e.id.replace('note-',''));if(v)e.value=v;});})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/vipassana/sw.js');
+var nl=document.querySelectorAll('.nb');if(nl[1]&&nl[1].href){var l=document.createElement('link');l.rel='prefetch';l.href=nl[1].href;document.head.appendChild(l);}
+'''
+
+# Generate pages
+for fn, title, sections in PAGES:
     total = len(PAGES)
     idx = next(i for i, (f,_,_) in enumerate(PAGES) if f == fn)
-    prev_link = f'<a class="nb" href="{PAGES[idx-1][0]}.html">← 上一页</a>' if idx > 0 else '<span class="nb nb-d"></span>'
-    next_link = f'<a class="nb" href="{PAGES[idx+1][0]}.html">下一页 →</a>' if idx < total - 1 else '<span class="nb nb-d"></span>'
+    prev = f'<a class="nb" href="{PAGES[idx-1][0]}.html">← 上一页</a>' if idx > 0 else '<span class="nb nb-d"></span>'
+    nextp = f'<a class="nb" href="{PAGES[idx+1][0]}.html">下一页 →</a>' if idx < total - 1 else '<span class="nb nb-d"></span>'
     
+    # Build TOC
+    toc_items = ''.join(f'<a class="toc-item" href="#s-{s["id"]}">{esc(s["id"])}</a>' for s in sections)
+    
+    # Build glossary sidebar
+    glossary_html = ''
+    for term, (cn, desc, goenka) in GLOSSARY.items():
+        glossary_html += f'''<div class="gloss-item" id="gloss-{term}">
+  <div class="gloss-seal">{cn}</div>
+  <div class="gloss-pali">{term}</div>
+  <div class="gloss-desc">{desc}</div>
+  <div class="gloss-goenka">葛印卡解说：{goenka}</div>
+</div>'''
+    
+    # Build cards
     cards = []
-    for s in sections:
+    for s_idx, s in enumerate(sections):
         sid = s['id']
-        text = raw_map.get(sid, [])
-        im = sec_img(sid)
         g = s.get('golden','').strip()
-        g_html = f'''<div class="golden"><div class="golden-label">金句</div><div class="golden-text">「{esc(g)}」</div></div>''' if g else ''
+        a = s.get('annotation','').strip()
+        text = raw_map.get(sid, [])
+        safe_id = sid.replace('-', '_')
+        audio_path = f'audio/golden_{safe_id}.mp3'
+        has_audio = os.path.exists(f'{PROJ}/{audio_path}')
+        
+        img = IMGS[s_idx % len(IMGS)]
+        is_first = (s_idx == 0)
+        
+        # Golden sentence with audio
+        g_html = ''
+        if g and has_audio:
+            g_html = f'''<div class="quote-block">
+  <span class="bookmark-btn" id="bm-{safe_id}" onclick="toggleBM('{safe_id}')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「{esc(g)}」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-{safe_id}').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-{safe_id}" src="{audio_path}" preload="none"></audio>
+  </div>
+</div>'''
+        elif g:
+            g_html = f'''<div class="quote-block"><div class="quote-line"></div><div class="quote-text">「{esc(g)}」</div></div>'''
+        
+        # Annotation
+        a_html = ''
+        if a:
+            a_html = f'<div class="annot-section"><div class="annot-content">{esc(a)}</div></div>'
+        
+        # Text with glossary term highlighting
         q = ''.join(f'<p>{esc(l)}</p>' for l in text)
-        cards.append(f'''<div class="section">
-  <div class="para-num">¶ {esc(sid)}</div>
-  <div class="section-img"><img src="img/{im}" alt="" loading="lazy"></div>
+        for term, (cn, _, _) in GLOSSARY.items():
+            q = q.replace(f'{term}', f'<span class="gloss-term" onclick="showGloss(\'{term}\')">{term}<span class="gloss-tip">{cn}</span></span>')
+        
+        drop = ' drop-cap' if is_first else ''
+        
+        cards.append(f'''<div class="reading-section" id="s-{sid}">
+  <span class="para-num">&#182; {sid}</span>
+  <div class="section-img"><img src="img/{img}" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
   {g_html}
-  <div class="quote">{q}</div>
-  <div class="annot"><div class="annot-label">注释</div>{esc(s["annotation"])}</div>
+  <div class="quote-text-body{drop}">{q}</div>
+  {a_html}
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-{sid}" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_{sid}',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
 </div>''')
     
-    return f'''<!DOCTYPE html>
+    # Assemble HTML
+    html = f'''<!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{esc(title)} — 内观</title><style>{CONTENT_CSS}</style></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{esc(title)} — 内观——葛印卡的解脱之道</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<style>{CSS}</style>
+</head>
 <body>
+<div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
 <div class="header">
-  <a href="index.html">← 目录</a>
-  <span class="header-title">{esc(title)}</span>
+  <div class="header-left">
+    <a href="index.html">&larr; 目录</a>
+    <span class="header-title">{esc(title)}</span>
+  </div>
+  <svg class="header-mode" onclick="document.body.classList.toggle('reading-mode')" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(234,227,210,.5)" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 </div>
-<div class="container">
-  {''.join(cards)}
-  <div class="nav">{prev_link}{next_link}</div>
+<div class="reading-layout">
+  <div class="sidebar-l">
+    <div class="sidebar-l-label">本页目录</div>
+    {toc_items}
+  </div>
+  <div class="main">
+    {''.join(cards)}
+    <div class="nav">{prev}{nextp}</div>
+  </div>
+  <div class="sidebar-r">
+    <div class="sidebar-r-label">名词释义</div>
+    {glossary_html}
+    <div style="padding:12px;font-size:10px;color:rgba(234,227,210,.2);line-height:1.5;font-family:system-ui,sans-serif;">点击正文中带下划线的术语，查看详细释义</div>
+  </div>
 </div>
-<div class="footer"><a href="index.html" style="color:rgba(196,155,91,.3);text-decoration:none;">返回目录</a></div>
+<div class="mobile-bar">
+  <div class="mb-item" onclick="document.querySelector('.sidebar-l').classList.toggle('show')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>目录</span></div>
+  <div class="mb-item" onclick="document.querySelector('.sidebar-r').classList.toggle('show')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>术语</span></div>
+  <div class="mb-item" onclick="cycleFontSize()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>字号</span></div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><span class="lightbox-close">&times;</span><img id="lightbox-img" src=""></div>
+<div class="key-hint" id="key-hint">&#x2190; &#x2192; 键盘翻页</div>
+<div class="footer"><a href="index.html">返回目录</a></div>
+<div class="back-top" id="back-top" onclick="window.scrollTo({{top:0,behavior:'smooth'}})">&#8593;</div>
+<script>{JS}</script>
 </body>
 </html>'''
-
-# Generate all chapter 1 pages
-for fn, title, sections in PAGES:
-    html = gen_page(fn, title, sections)
-    with open(f"{PROJ}/{fn}.html", "w") as f:
+    
+    with open(f'{PROJ}/{fn}.html', 'w') as f:
         f.write(html)
-    print(f'✓ {fn}.html ({len(html)} bytes)')
+    print(f'  {fn}.html ({len(html)} bytes)')
 
-print("Done!")
+print(f'\n✅ 第1章 {len(PAGES)} 页已完成')

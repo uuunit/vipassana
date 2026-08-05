@@ -1,90 +1,414 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>探索 · 向内观察 — 内观</title><style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>探索 · 向内观察 — 内观——葛印卡的解脱之道</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-text-size-adjust:100%; }
 body { font-family:'Cormorant Garamond','Noto Serif SC','STSong','Georgia',serif; background:#131B18; color:#E6E1DA; line-height:1.9; font-size:clamp(17px,3.5vw,18px); -webkit-font-smoothing:antialiased; letter-spacing:.03em; }
+.progress { position:fixed; top:0; left:0; width:100%; height:2px; z-index:100; }
+.progress-fill { height:100%; background:linear-gradient(90deg,#C49B5B,#9B4B38); width:0%; transition:width .1s; }
 .header { position:sticky; top:0; z-index:50; background:rgba(19,27,24,.92); backdrop-filter:blur(12px); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(196,155,91,.12); }
 .header a { color:rgba(234,227,210,.5); text-decoration:none; font-size:12px; font-family:system-ui,sans-serif; }
 .header a:hover { color:#C49B5B; }
 .header-title { color:rgba(234,227,210,.3); font-size:11px; font-family:system-ui,sans-serif; }
-.container { max-width:680px; margin:0 auto; padding:16px 14px 40px; }
-.section { margin-bottom:32px; padding:12px; border-radius:6px; transition:background .3s; }
-.section:hover { background:rgba(196,155,91,.02); }
-.para-num { font-size:10px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; opacity:.6; }
-.section-img { margin-bottom:12px; }
-.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); }
-.section-head { font-size:clamp(15px,2.6vw,18px); font-weight:500; color:#E6E1DA; margin-bottom:10px; }
-.quote { border-left:2px solid rgba(196,155,91,.3); padding:8px 12px; margin-bottom:10px; font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.8); line-height:1.85; }
-.quote p { margin-bottom:6px; }
-.quote p:last-child { margin-bottom:0; }
-.annot { font-size:clamp(13px,2.5vw,15px); color:rgba(234,227,210,.6); line-height:1.8; }
-.annot-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:4px; font-family:system-ui,sans-serif; }
-.golden { background:rgba(13,20,18,.6); border-left:2px solid #C49B5B; padding:10px 14px; margin-bottom:10px; border-radius:0 4px 4px 0; }
-.golden-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:3px; font-family:system-ui,sans-serif; }
-.golden-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; }
-.nav { display:flex; gap:8px; margin-top:24px; }
-.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:14px; border:1px solid rgba(196,155,91,.12); min-height:48px; font-family:system-ui,sans-serif; }
-.nb:hover { border-color:#C49B5B; color:#C49B5B; }
+.reading-layout { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:220px 1fr 260px; gap:0; min-height:100vh; }
+@media (max-width:960px) { .reading-layout { grid-template-columns:1fr; } .sidebar-l,.sidebar-r { display:none; } }
+.sidebar-l { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-right:1px solid rgba(196,155,91,.12); }
+.sidebar-l-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.toc-item { display:block; padding:6px 10px; font-size:12px; color:rgba(234,227,210,.4); text-decoration:none; border-radius:4px; transition:all .2s; margin-bottom:2px; }
+.toc-item:hover { color:#C49B5B; background:rgba(196,155,91,.06); }
+.sidebar-r { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-left:1px solid rgba(196,155,91,.12); }
+.sidebar-r-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.gloss-item { background:rgba(255,255,255,.02); border-radius:6px; padding:12px; margin-bottom:8px; border:1px solid rgba(196,155,91,.12); }
+.gloss-item.highlight { background:rgba(196,155,91,.06); border-color:#C49B5B; }
+.gloss-seal { display:inline-block; background:#9B4B38; color:#fff; font-size:9px; padding:2px 8px; border-radius:3px; margin-bottom:4px; font-family:system-ui,sans-serif; }
+.gloss-pali { font-size:13px; color:#C49B5B; margin-bottom:4px; font-style:italic; }
+.gloss-desc { font-size:11px; color:rgba(234,227,210,.6); line-height:1.5; margin-bottom:4px; }
+.gloss-goenka { font-size:10px; color:rgba(196,155,91,.5); line-height:1.4; padding-top:4px; border-top:1px solid rgba(196,155,91,.12); }
+.main { padding:32px 24px 60px; max-width:700px; margin:0 auto; width:100%; }
+@media (max-width:960px) { .main { padding:20px 14px 80px; } }
+.reading-section { margin-bottom:40px; scroll-margin-top:60px; transition:background .3s; padding:12px; border-radius:6px; margin-left:-12px; margin-right:-12px; }
+.reading-section.current { background:rgba(196,155,91,.04); border:1px solid rgba(196,155,91,.08); }
+.para-num { font-size:11px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; display:block; opacity:.6; }
+.section-img { margin-bottom:14px; }
+.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); cursor:pointer; transition:opacity .3s; }
+.section-img img:hover { opacity:.85; }
+.drop-cap p:first-child:first-letter { font-size:3.2em; float:left; line-height:.8; margin-right:8px; color:#C49B5B; font-family:'Cormorant Garamond','Georgia',serif; font-weight:400; }
+.quote-text-body { font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.85); line-height:1.9; }
+.quote-text-body p { margin-bottom:10px; text-indent:2em; }
+.quote-text-body p:first-child { text-indent:0; }
+.gloss-term { border-bottom:1px dashed #C49B5B; cursor:help; position:relative; color:rgba(196,155,91,.8); }
+.gloss-tip { display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#1A2421; border:1px solid #C49B5B; border-radius:4px; padding:4px 8px; font-size:10px; color:#C49B5B; white-space:nowrap; z-index:10; font-family:system-ui,sans-serif; }
+.gloss-term:hover .gloss-tip { display:block; }
+.quote-block { background:#0D1412; border-left:2px solid #C49B5B; padding:16px 18px; margin:16px 0; border-radius:0 6px 6px 0; position:relative; }
+.quote-line { width:30px; height:1px; background:linear-gradient(90deg,#C49B5B,transparent); margin-bottom:10px; }
+.quote-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; margin-bottom:10px; }
+.quote-audio { display:flex; align-items:center; gap:8px; }
+.audio-btn { display:flex; align-items:center; gap:6px; background:rgba(196,155,91,.08); border:1px solid rgba(196,155,91,.2); border-radius:20px; padding:6px 14px; color:#C49B5B; font-size:11px; font-family:system-ui,sans-serif; cursor:pointer; transition:all .3s; }
+.audio-btn:hover { background:rgba(196,155,91,.15); }
+.bookmark-btn { position:absolute; top:12px; right:12px; cursor:pointer; font-size:16px; opacity:.3; transition:all .3s; }
+.bookmark-btn:hover { opacity:1; }
+.bookmark-btn.active { opacity:1; color:#C49B5B; text-shadow:0 0 8px rgba(196,155,91,.4); }
+.annot-section { margin-top:12px; }
+.annot-content { padding:12px 14px; background:rgba(255,255,255,.02); border-radius:6px; border:1px solid rgba(196,155,91,.12); font-size:clamp(12px,2.4vw,14px); color:rgba(234,227,210,.6); line-height:1.7; }
+.note-section { margin-top:8px; }
+.note-toggle { font-size:10px; color:rgba(196,155,91,.4); cursor:pointer; font-family:system-ui,sans-serif; }
+.note-toggle:hover { color:#C49B5B; }
+.note-textarea { display:none; width:100%; margin-top:6px; padding:8px; background:rgba(255,255,255,.03); border:1px solid rgba(196,155,91,.12); border-radius:4px; color:#E6E1DA; font-size:12px; font-family:system-ui,sans-serif; resize:vertical; min-height:40px; outline:none; }
+.note-textarea:focus { border-color:#C49B5B; }
+.lotus-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:24px 0; opacity:.15; }
+.lotus-divider svg { width:20px; height:20px; }
+.lotus-divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,#C49B5B,transparent); }
+.nav { display:flex; gap:8px; margin-top:32px; }
+.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px 18px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:clamp(13px,2.4vw,15px); border:1px solid rgba(196,155,91,.12); transition:all .3s; min-height:48px; font-family:system-ui,sans-serif; }
+.nb:hover { border-color:#C49B5B; color:#C49B5B; background:rgba(196,155,91,.06); }
 .nb-d { visibility:hidden; }
-.footer { text-align:center; padding:20px; color:rgba(234,227,210,.15); font-size:11px; }
-</style></head>
+.mobile-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(19,27,24,.9); backdrop-filter:blur(12px); padding:8px 16px; border-top:1px solid rgba(196,155,91,.12); justify-content:space-around; }
+@media (max-width:960px) { .mobile-bar { display:flex; } }
+.mb-item { display:flex; flex-direction:column; align-items:center; gap:2px; color:rgba(234,227,210,.4); font-size:9px; font-family:system-ui,sans-serif; cursor:pointer; }
+.mb-item:hover { color:#C49B5B; }
+.footer { text-align:center; padding:24px 16px 40px; color:rgba(234,227,210,.15); font-size:clamp(10px,1.6vw,11px); }
+.footer a { color:rgba(196,155,91,.3); text-decoration:none; }
+.key-hint { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:30; background:rgba(19,27,24,.8); backdrop-filter:blur(8px); border:1px solid rgba(196,155,91,.1); border-radius:20px; padding:6px 16px; font-size:10px; color:rgba(234,227,210,.3); font-family:system-ui,sans-serif; opacity:0; transition:opacity .5s; pointer-events:none; }
+.key-hint.show { opacity:1; }
+.back-top { position:fixed; bottom:80px; right:16px; z-index:40; width:40px; height:40px; border-radius:50%; background:rgba(196,155,91,.12); border:1px solid rgba(196,155,91,.2); color:#C49B5B; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:all .3s; font-size:18px; }
+.back-top.show { opacity:1; }
+.back-top:hover { background:rgba(196,155,91,.2); }
+.lightbox { display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.92); cursor:zoom-out; }
+.lightbox.show { display:flex; align-items:center; justify-content:center; }
+.lightbox img { max-width:90vw; max-height:90vh; border-radius:6px; }
+.lightbox-close { position:absolute; top:16px; right:20px; color:rgba(255,255,255,.5); font-size:28px; cursor:pointer; }
+.reading-mode .sidebar-l, .reading-mode .sidebar-r { display:none; }
+.reading-mode .main { max-width:780px; margin:0 auto; }
+</style>
+</head>
 <body>
+<div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
 <div class="header">
-  <a href="index.html">← 目录</a>
-  <span class="header-title">探索 · 向内观察</span>
+  <div class="header-left">
+    <a href="index.html">&larr; 目录</a>
+    <span class="header-title">探索 · 向内观察</span>
+  </div>
+  <svg class="header-mode" onclick="document.body.classList.toggle('reading-mode')" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(234,227,210,.5)" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 </div>
-<div class="container">
-  <div class="section">
-  <div class="para-num">¶ 1-9</div>
-  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「你们每个人，应当以自己为岛屿，以自己为皈依，不以任何他物为皈依处；以真理为岛屿，以真理为皈依，不以任何他物为皈依处。」</div></div>
-  <div class="quote"><p>佛陀一再强调，他只教导他亲证的真理。</p><p>他也鼓励众生培养这种智慧，做自己的依靠： 你们每个人，应当以自己为岛屿，以自己为皈依，不以任何他物为皈依处；以真理为岛屿，以真理为皈依，不以任何他物为皈依处。</p><p>生命中唯一真正的皈依、唯一可以立足的根基、唯一能够给我们适当的引导和保护的，就是真理、法、自然的法则，由自己亲历亲证的真理。</p><p>因此佛陀在教导中，一直都重视对真理的直接体验。</p><p>佛陀将其亲身验证的真理，尽可能解释清楚，让众生能作为依据，各自努力以了悟真理。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>【背景】这是佛陀临终前留给弟子的最后教诲之一（出自《大般涅槃经》）。「自依止、法依止」（attadīpā viharatha, dhammadīpā）——让自己成为自己的明灯，让真理成为你的明灯。这段话被无数后人引用，是佛教非教条主义精神的最经典表达。【概念分析】「以自己为岛屿」——这句话在巴利文中是「attadīpa」，其中dīpa既有「岛屿」又有「明灯」的双关含义。佛陀的意思不是要你孤立自己，而是要你向内找到那份无法被外界动摇的稳定。现代心理学中，「自我分化」（differentiation of self）的概念与此高度对应：一个自我分化程度高的人，能够在情绪压力下保持清晰的思考，不被他人的情绪所裹挟。佛陀同时强调「以真理为岛屿」——这不是自恋式的自我依赖，而是对客观真理的皈依。这恰恰防止了「以自己为岛屿」堕落为「我的想法就是真理」的自我中心主义。皈依（saraṇa）在佛教中不是一个被动概念，而是主动的「依止」——站在真理的基础上。【实践指导】「以自己为岛屿」常被误解为「靠自己不靠别人」。但真正的含义是：当你感到孤独、焦虑、迷茫时，不要急切地向外寻找依靠——一个权威、一段关系、一个答案。而是先向内看，观察自己的呼吸，感受身体的存在。你本身就是一个完整的岛屿，不需要通过依附于他人来确认自己的存在。当你在情绪风暴中学会「锚定」在自己的呼吸上，你就真正体验到了「以自己为岛屿」。</div>
-</div><div class="section">
-  <div class="para-num">¶ 1-10</div>
-  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我所教导的正法，并没有对内、对外之分。我手中没有任何保留。」</div></div>
-  <div class="quote"><p>佛陀曾说： 我所教导的正法，并没有对内、对外之分。</p><p>我手中没有任何保留。</p><p>佛陀并没有对特定的少数人传授秘法；相反的，他只想用最浅显易懂、最广为接受的方法，来说明自然的法则让更多的人从中获益。</p><p>佛陀对于建立教派或以他为中心的个人崇拜，也同样不感兴趣。</p><p>佛陀一再强调，传法人的个性与法比较起来，实在是微不足道。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>【背景】本段回应了一个常见的质疑：是否有一些秘密的、高深的教法只传授给少数精英弟子？佛陀明确否认了这种「秘传」的说法，强调他的教导是公开的、平等的、完整的。【概念分析】「没有对内、对外之分」——这句话在佛教史上意义重大。在当时的印度，许多宗教传统都有严格的秘密教义（guhya dharma），只传授给经过严格筛选的弟子。佛陀完全打破了这种模式。他不仅不保留任何东西，而且用「最浅显易懂、最广为接受的方法」来教导。这种「无秘密」的态度，使得内观成为了一种可以自我验证、自我操作的实践体系，而非依赖神秘体验的秘传教法。佛陀还特别指出「传法人的个性与法比较起来，实在是微不足道」——这再次以最彻底的方式祛除了个人崇拜。当代知识传播中，这种「内容大于人格」的理念被广泛认可，但在实践中，人们往往更关注「谁说的」而非「说了什么」。【实践指导】对于学习者来说，这意味着：你不需要任何特殊资格或入门仪式来学习内观。你不需要成为「某某的弟子」才能获得真传。「法」（Dhamma）就在那里，如空气般平等地属于每一个人。同时，这段话也提醒那些分享知识的人：不要制造「知识壁垒」来彰显自己的特殊地位。真正有价值的教导，应该是越传播越清晰的。</div>
-</div><div class="section">
-  <div class="para-num">¶ 1-11</div>
-  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「凡是见到法的人，就见到了我；凡是真正见到我的人，就见到了法。」</div></div>
-  <div class="quote"><p>佛陀只想教导人们从痛苦烦恼中解脱，并不想将众生变成盲从的信徒。</p><p>佛陀曾对一个崇拜他的信徒说： 见到我这个终将腐朽的躯壳，对你有什么好处呢？凡是见到法的人，就见到了我；凡是真正见到我的人，就见到了法。</p><p>无论这个人多么神圣，对他的坚定信仰并不足以使我们解脱。</p><p>缺少了对实相的直接体悟，就不可能解脱、得救。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>【背景】佛陀对一个崇拜他的信徒说了这段话。这位信徒迷恋佛陀的外表，认为见到佛陀本人就等于得到了法。佛陀用这句看似悖论的话纠正了他——将「法」置于「人」之上。【概念分析】这句话有一个精妙的结构：它是一个双向的等同关系。「见到法的人就见到了我」——意思是，如果你真正理解了自然的法则，你就理解了佛陀教法的本质，你就「见到」了佛陀之所以为佛陀的东西。「真正见到我的人就见到了法」——意思是，如果你仅仅看到佛陀这个人的肉身，而没有看到他所证悟的真理，那你其实并没有真正「见到」他。佛陀在此做了一个极其重要的区分：人格魅力与真理。在信息爆炸的当代，这种区分尤其重要：我们太容易被「魅力型领袖」所吸引，却忽略了教法本身是否有效。从认知心理学的角度看，这是一种「光环效应」（halo effect）——当一个有魅力的人表达观点时，我们更容易接受他的观点，而不加以审视。【实践指导】这个教导对任何修行者来说都是一个重要的提醒：当你对一位老师产生强烈的崇拜感时，回到这个标准——你崇拜的是他这个人，还是他所揭示的真理？如果老师消失了，你还能独立地走在真理的路上吗？真正的老师不是让你依赖他，而是让你学会独立。</div>
-</div><div class="section">
-  <div class="para-num">¶ 1-12</div>
-  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「若比丘、比丘尼、在家男女，能够坚定不移、自始至终走在法的大道上，以正确的方式努力修持，才是对觉者至高无上的敬意。」</div></div>
-  <div class="quote"><p>因此，真理才是最重要的，而不是讲述真理的人。</p><p>我们崇敬教导真理的人，但是最能表达我们对他崇敬的方法，就是自己努力去体悟真理。</p><p>人们在佛陀即将入灭时，赞扬他的伟大，但佛陀说： 歌功颂德并不是对觉者恰当的赞扬方式，也不是表达敬意的好方法。</p><p>若比丘、比丘尼、在家男女，能够坚定不移、自始至终走在法的大道上，以正确的方式努力修持，才是对觉者至高无上的敬意。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>【背景】佛陀即将入灭（般涅槃），弟子们悲痛欲绝，纷纷赞叹佛陀的伟大。佛陀却说：歌功颂德不是对觉者恰当的赞扬。真正的敬意不是口头的，而是行动的。【概念分析】这段话揭示了佛陀对「敬意」的独特理解。在世俗社会中，表达敬意的方式通常是赞美、供奉、纪念。但佛陀说：这些都只是表面的。唯一真正的敬意，是「走在法的大道上」。这体现了佛法最核心的实践导向——不是「说」什么，而是「做」什么。注意「坚定不移、自始至终」和「以正确的方式努力修持」这两个限定条件：修行不是三天打鱼两天晒网，也不是盲目地蛮干，而是持续、正确、精进地走在正道上。从现代领导力研究的角度看，佛陀在此展示了「服务型领导」（servant leadership）的终极形态：一个领导人最高的成就不是被追随，而是让追随者能够独立行走。【实践指导】如果你尊重某位老师或某个传统，问自己：我如何表达这种尊重？是转发他的名言、购买他的书籍、谈论他的见地，还是真正按照他的教导来改变自己的生活？佛陀的答案非常明确：你的修行本身就是最好的「致敬」。今天，如果你在某个方面感到止步不前，问问自己：我是否在「用正确的方式努力修持」，还是只是在「谈论」修持？</div>
-</div><div class="section">
-  <div class="para-num">¶ 1-13</div>
-  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我们必须学会认清表面的、显而易见的实相，并且穿透表层，觉察较细微的实相，再进一步了解最终的实相，最后终能体证到自痛苦中解脱的真理。」</div></div>
-  <div class="quote"><p>佛陀所教导的是每个人都能够遵循的正道，他称此为“八圣道”，也就是由八个相互关联的部分所构成的修持方法。</p><p>这条道路之所以神圣，是在于任何走上这条正道的人，都一定会成为拥有高尚心灵的圣者，远离痛苦烦恼。</p><p>这是一条洞察实相本质的大道，一条了悟真理的正道。</p><p>为了要解决我们的问题，我们必须能如实地观察。</p><p>我们必须学会认清表面的、显而易见的实相，并且穿透表层，觉察较细微的实相，再进一步了解最终的实相，最后终能体证到自痛苦中解脱的真理。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>【背景】本段引入「八圣道」（Ariyo Aṭṭhaṅgiko Maggo）的概念，并将其描述为一条「洞察实相本质」的道路。佛陀强调了实相的层次性——从表面到细微，再到究竟。【概念分析】「八圣道」是佛陀在初次说法（初转法轮）中宣说的核心教法，包括：正见、正思惟、正语、正业、正命、正精进、正念、正定。但本段的关键不在于罗列八项，而在于揭示了一个重要的方法论原则：实相是有层次的，修行的过程就是不断「穿透表层」的过程。佛陀将实相分为三个层次：1）表面的实相（sammuti sacca）——日常经验中的世界，桌子、椅子、人、我；2）微细的实相——身心的不断变化，感受的起伏；3）究竟的实相（paramattha sacca）——最终超越一切概念和分类的真理。现代科学也遵循类似的穿透路径：从日常经验（桌子是固体）→ 分子层面（原子在振动）→ 量子层面（粒子-波二象性）。佛陀的路线是向内走的，但穿透的逻辑是一样的。【实践指导】不要期待「顿悟」——实相的洞察是渐进的。就像剥洋葱，每一层都更接近核心。当你今天感到愤怒或焦虑时，不要停留在「我很生气」这个表面认知上。试着穿透一层：问自己「这个愤怒在身体上是什么感受？」——胸口发紧、呼吸变浅、肩膀绷紧……再穿透一层：「这些感受是怎样的？是恒常不变的还是在变化？」——你会发现，即使在愤怒中，感受也在不断变化。</div>
-</div><div class="section">
-  <div class="para-num">¶ 1-14</div>
-  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「唯一能够直接体验真理的方法，就是向内观照，观察自己。有生以来，我们早已习惯向外看。」</div></div>
-  <div class="quote"><p>无论我们如何称呼这个解脱的真理——是涅槃（nibbāna）、天堂或其他名称——这都不重要，重要的是去亲身体验。</p><p>唯一能够直接体验真理的方法，就是向内观照，观察自己。</p><p>有生以来，我们早已习惯向外看。</p><p>我们总是对外在的人与事深感兴趣，却很少检验自己，检验我们的身心结构、我们的行为、我们自身的实相。</p><p>因此，我们对自己始终一无所知。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>【背景】本段是一个关键的方法论转折：指出内观（Vipassanā）——「向内观照」——是直接体验真理的唯一方法。「Vipassanā」这个词本身就是「vi」（特殊地、深入地）+「passanā」（看），即「深入地观察」。【概念分析】「向内观照，观察自己」——这几乎是所有修行传统的共同核心，但佛陀将其发展为一个系统、精细、可操作的方法。人类有一个根深蒂固的倾向：向外看。我们观察世界、分析他人、评判社会，却很少把同样的注意力转向自身。神经科学的一个发现与此形成有趣对照：人脑中有一个被称为「默认模式网络」（DMN）的区域，当我们没有专注于外部任务时，它会自动激活，产生「自我参照」（self-referential）的思维——但这不是真正的「向内看」，而是「关于自我的叙事」，是「故事」而非「实相」。真正的内观，是放下关于「我是谁」的故事，直接观察身心的实际运作。佛陀用的词是「bhāveti」——「培养」、「开发」这种观察能力。【实践指导】尝试一个一分钟的实验：放下手机，闭上眼睛，什么都不做。注意你的注意力会习惯性地「向外弹射」——想刚才的消息、想待会儿要做的事。这就是「向外看」的惯性。然后，温柔地把注意力带回你的呼吸上——感受空气进入鼻孔时的微凉，呼出时的微暖。这就是「向内观照」的开始。你不需要「成功」地保持注意力，只需要觉察到「向外」和「向内」的区别。</div>
-</div><div class="section">
-  <div class="para-num">¶ 1-15</div>
-  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「就在这具有心识的六尺之躯，揭示了宇宙，宇宙的生起、寂灭，以及走向寂灭之道。」</div></div>
-  <div class="quote"><p>我们不了解无明（avijja）对我们造成多大的伤害；也不知道，我们一直都被自己内在未觉知的力量所奴役。</p><p>要领悟真理，必须将这内在的黑暗驱走。</p><p>我们必须洞察自身的本质，才能了解存在的本质。</p><p>因此，佛陀所指出的，是一条向内观照、自我觉察的道路。</p><p>佛陀曾说： 就在这具有心识的六尺之躯，揭示了宇宙，宇宙的生起、寂灭，以及走向寂灭之道。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>【背景】本段引入了「无明」（avijjā）——「无知」或「不觉知」——作为痛苦的根源，并引用佛陀的著名偈语，说明整个宇宙的奥秘都可以在这个六尺之躯内被发现。【概念分析】「无明」（avijjā）是十二因缘（paṭicca-samuppāda）的第一环，是一切痛苦的源头。但「无明」不是指缺乏知识（不知道量子物理或不知道明天股价），而是指「不觉知自身实相」。佛陀的偈语「就在这具有心识的六尺之躯，揭示了宇宙」——这句话极富震撼力。它意味着：你不需要登上珠峰、漫游太空或研读万卷书来理解宇宙的奥秘。宇宙的法则——生起、变化、灭去——就在你的身体和心灵中时时刻刻上演着。每一口气的吸入（生起）和呼出（灭去），每一个情绪的生起和消失，每一个念头浮现和消散，都在演示着宇宙最根本的规律：无常（anicca）。现代物理学告诉我们，身体中的原子每秒钟都在以惊人的速度更新，但只有通过内观，我们才能「直接体验」这种微观层面的无常。【实践指导】「内在的黑暗」指的正是我们对自身实相的无知。今天，找一个安静的时刻，闭上眼睛，花几分钟只是观察身体某个部位的感受——比如你的右手。不要「想」它，不要「动」它，只是「感受」它。你可能会感觉到脉搏、温度、或细微的振动——这些就是在你身体内部上演的「宇宙」。当你意识到你对自己身体的所知是多么有限时，你就开始瞥见了「无明」的厚度。</div>
-</div><div class="section">
-  <div class="para-num">¶ 1-16</div>
-  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「透过对自身的观察，我们第一次觉察到那些受制约的习性反应，那些遮蔽了我们的心眼、隐藏了实相、制造痛苦的种种偏见。」</div></div>
-  <div class="quote"><p>整个宇宙及其运作的自然法则，都必须在我们自身体验。</p><p>也唯有在自身内部，才能体验。</p><p>这条正道也是一条清净之道。</p><p>我们探究内在的真理，不是出于知性的好奇，而是为了一个明确的目标。</p><p>透过对自身的观察，我们第一次觉察到那些受制约的习性反应，那些遮蔽了我们的心眼、隐藏了实相、制造痛苦的种种偏见。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>【背景】本段强调内观的「清净」目的：不是出于知性好奇，而是为了明确地觉察和解除那些制造痛苦的习性反应（saṅkhāra）。【概念分析】「受制约的习性反应」——这是佛法心理学中最核心的概念之一。巴利文「saṅkhāra」（行、习性反应）指的是我们遇见某种刺激时，自动产生的心理反应模式。这些模式不是「天生」的，而是通过无数次重复习得的。比如：被人批评→自动产生愤怒；遇到不确定→自动产生焦虑。佛陀发现，这些习性反应存储在身心深处，如同地下水位一般，平时看不见，但一直影响着我们的行为。现代心理学中，巴甫洛夫的经典条件反射、斯金纳的操作性条件反射，以及当代认知行为疗法（CBT）中关于「自动思维」（automatic thoughts）的研究，都印证了佛陀对「习性反应」的深刻洞察。但佛陀的解决方案与CBT不同：CBT是用「理性思维」去替换「非理性思维」，而佛陀的方法是「观察」——不评判、不替代、不压抑，只是「如其本然地看」。【实践指导】这段话将「观察」本身定位为「净化」的手段。注意，佛陀没有说「要去除习性反应」——他说的第一步是「觉察」。在心理治疗中，有一个著名的「观察者效应」：当你开始观察某个行为模式时，它就已经开始改变了。今天，当你在某个情境中感到强烈的情绪反应时，暂停一秒钟，问自己：「这个反应来自哪里？是眼前的这个情境，还是我过去某个类似的经历在我内心留下的惯性？」</div>
+<div class="reading-layout">
+  <div class="sidebar-l">
+    <div class="sidebar-l-label">本页目录</div>
+    <a class="toc-item" href="#s-1-9">1-9</a><a class="toc-item" href="#s-1-10">1-10</a><a class="toc-item" href="#s-1-11">1-11</a><a class="toc-item" href="#s-1-12">1-12</a><a class="toc-item" href="#s-1-13">1-13</a><a class="toc-item" href="#s-1-14">1-14</a><a class="toc-item" href="#s-1-15">1-15</a><a class="toc-item" href="#s-1-16">1-16</a>
+  </div>
+  <div class="main">
+    <div class="reading-section" id="s-1-9">
+  <span class="para-num">&#182; 1-9</span>
+  <div class="section-img"><img src="img/ch1-suffering.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-1_9" onclick="toggleBM('1_9')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「你们每个人，应当以自己为岛屿，以自己为皈依，不以任何他物为皈依处；以真理为岛屿，以真理为皈依，不以任何他物为皈依处。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-1_9').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-1_9" src="audio/golden_1_9.mp3" preload="none"></audio>
+  </div>
 </div>
-  <div class="nav"><a class="nb" href="ch1-1.html">← 上一页</a><a class="nb" href="ch1-3.html">下一页 →</a></div>
+  <div class="quote-text-body drop-cap"><p>佛陀一再强调，他只教导他亲证的真理。</p><p>他也鼓励众生培养这种智慧，做自己的依靠： 你们每个人，应当以自己为岛屿，以自己为皈依，不以任何他物为皈依处；以真理为岛屿，以真理为皈依，不以任何他物为皈依处。</p><p>生命中唯一真正的皈依、唯一可以立足的根基、唯一能够给我们适当的引导和保护的，就是真理、法、自然的法则，由自己亲历亲证的真理。</p><p>因此佛陀在教导中，一直都重视对真理的直接体验。</p><p>佛陀将其亲身验证的真理，尽可能解释清楚，让众生能作为依据，各自努力以了悟真理。</p></div>
+  <div class="annot-section"><div class="annot-content">【背景】这是佛陀临终前留给弟子的最后教诲之一（出自《大般涅槃经》）。「自依止、法依止」（attadīpā viharatha, dhammadīpā）——让自己成为自己的明灯，让真理成为你的明灯。这段话被无数后人引用，是佛教非教条主义精神的最经典表达。【概念分析】「以自己为岛屿」——这句话在巴利文中是「attadīpa」，其中dīpa既有「岛屿」又有「明灯」的双关含义。佛陀的意思不是要你孤立自己，而是要你向内找到那份无法被外界动摇的稳定。现代心理学中，「自我分化」（differentiation of self）的概念与此高度对应：一个自我分化程度高的人，能够在情绪压力下保持清晰的思考，不被他人的情绪所裹挟。佛陀同时强调「以真理为岛屿」——这不是自恋式的自我依赖，而是对客观真理的皈依。这恰恰防止了「以自己为岛屿」堕落为「我的想法就是真理」的自我中心主义。皈依（saraṇa）在佛教中不是一个被动概念，而是主动的「依止」——站在真理的基础上。【实践指导】「以自己为岛屿」常被误解为「靠自己不靠别人」。但真正的含义是：当你感到孤独、焦虑、迷茫时，不要急切地向外寻找依靠——一个权威、一段关系、一个答案。而是先向内看，观察自己的呼吸，感受身体的存在。你本身就是一个完整的岛屿，不需要通过依附于他人来确认自己的存在。当你在情绪风暴中学会「锚定」在自己的呼吸上，你就真正体验到了「以自己为岛屿」。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-1-9" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_1-9',this.value)"></textarea>
+  </div>
 </div>
-<div class="footer"><a href="index.html" style="color:rgba(196,155,91,.3);text-decoration:none;">返回目录</a></div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-1-10">
+  <span class="para-num">&#182; 1-10</span>
+  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-1_10" onclick="toggleBM('1_10')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我所教导的正法，并没有对内、对外之分。我手中没有任何保留。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-1_10').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-1_10" src="audio/golden_1_10.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>佛陀曾说： 我所教导的正法，并没有对内、对外之分。</p><p>我手中没有任何保留。</p><p>佛陀并没有对特定的少数人传授秘法；相反的，他只想用最浅显易懂、最广为接受的方法，来说明自然的法则让更多的人从中获益。</p><p>佛陀对于建立教派或以他为中心的个人崇拜，也同样不感兴趣。</p><p>佛陀一再强调，传法人的个性与法比较起来，实在是微不足道。</p></div>
+  <div class="annot-section"><div class="annot-content">【背景】本段回应了一个常见的质疑：是否有一些秘密的、高深的教法只传授给少数精英弟子？佛陀明确否认了这种「秘传」的说法，强调他的教导是公开的、平等的、完整的。【概念分析】「没有对内、对外之分」——这句话在佛教史上意义重大。在当时的印度，许多宗教传统都有严格的秘密教义（guhya dharma），只传授给经过严格筛选的弟子。佛陀完全打破了这种模式。他不仅不保留任何东西，而且用「最浅显易懂、最广为接受的方法」来教导。这种「无秘密」的态度，使得内观成为了一种可以自我验证、自我操作的实践体系，而非依赖神秘体验的秘传教法。佛陀还特别指出「传法人的个性与法比较起来，实在是微不足道」——这再次以最彻底的方式祛除了个人崇拜。当代知识传播中，这种「内容大于人格」的理念被广泛认可，但在实践中，人们往往更关注「谁说的」而非「说了什么」。【实践指导】对于学习者来说，这意味着：你不需要任何特殊资格或入门仪式来学习内观。你不需要成为「某某的弟子」才能获得真传。「法」（Dhamma）就在那里，如空气般平等地属于每一个人。同时，这段话也提醒那些分享知识的人：不要制造「知识壁垒」来彰显自己的特殊地位。真正有价值的教导，应该是越传播越清晰的。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-1-10" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_1-10',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-1-11">
+  <span class="para-num">&#182; 1-11</span>
+  <div class="section-img"><img src="img/ch1-teaching.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-1_11" onclick="toggleBM('1_11')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「凡是见到法的人，就见到了我；凡是真正见到我的人，就见到了法。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-1_11').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-1_11" src="audio/golden_1_11.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>佛陀只想教导人们从痛苦烦恼中解脱，并不想将众生变成盲从的信徒。</p><p>佛陀曾对一个崇拜他的信徒说： 见到我这个终将腐朽的躯壳，对你有什么好处呢？凡是见到法的人，就见到了我；凡是真正见到我的人，就见到了法。</p><p>无论这个人多么神圣，对他的坚定信仰并不足以使我们解脱。</p><p>缺少了对实相的直接体悟，就不可能解脱、得救。</p></div>
+  <div class="annot-section"><div class="annot-content">【背景】佛陀对一个崇拜他的信徒说了这段话。这位信徒迷恋佛陀的外表，认为见到佛陀本人就等于得到了法。佛陀用这句看似悖论的话纠正了他——将「法」置于「人」之上。【概念分析】这句话有一个精妙的结构：它是一个双向的等同关系。「见到法的人就见到了我」——意思是，如果你真正理解了自然的法则，你就理解了佛陀教法的本质，你就「见到」了佛陀之所以为佛陀的东西。「真正见到我的人就见到了法」——意思是，如果你仅仅看到佛陀这个人的肉身，而没有看到他所证悟的真理，那你其实并没有真正「见到」他。佛陀在此做了一个极其重要的区分：人格魅力与真理。在信息爆炸的当代，这种区分尤其重要：我们太容易被「魅力型领袖」所吸引，却忽略了教法本身是否有效。从认知心理学的角度看，这是一种「光环效应」（halo effect）——当一个有魅力的人表达观点时，我们更容易接受他的观点，而不加以审视。【实践指导】这个教导对任何修行者来说都是一个重要的提醒：当你对一位老师产生强烈的崇拜感时，回到这个标准——你崇拜的是他这个人，还是他所揭示的真理？如果老师消失了，你还能独立地走在真理的路上吗？真正的老师不是让你依赖他，而是让你学会独立。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-1-11" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_1-11',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-1-12">
+  <span class="para-num">&#182; 1-12</span>
+  <div class="section-img"><img src="img/ch1-awakening.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-1_12" onclick="toggleBM('1_12')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「若比丘、比丘尼、在家男女，能够坚定不移、自始至终走在法的大道上，以正确的方式努力修持，才是对觉者至高无上的敬意。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-1_12').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-1_12" src="audio/golden_1_12.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>因此，真理才是最重要的，而不是讲述真理的人。</p><p>我们崇敬教导真理的人，但是最能表达我们对他崇敬的方法，就是自己努力去体悟真理。</p><p>人们在佛陀即将入灭时，赞扬他的伟大，但佛陀说： 歌功颂德并不是对觉者恰当的赞扬方式，也不是表达敬意的好方法。</p><p>若比丘、比丘尼、在家男女，能够坚定不移、自始至终走在法的大道上，以正确的方式努力修持，才是对觉者至高无上的敬意。</p></div>
+  <div class="annot-section"><div class="annot-content">【背景】佛陀即将入灭（般涅槃），弟子们悲痛欲绝，纷纷赞叹佛陀的伟大。佛陀却说：歌功颂德不是对觉者恰当的赞扬。真正的敬意不是口头的，而是行动的。【概念分析】这段话揭示了佛陀对「敬意」的独特理解。在世俗社会中，表达敬意的方式通常是赞美、供奉、纪念。但佛陀说：这些都只是表面的。唯一真正的敬意，是「走在法的大道上」。这体现了佛法最核心的实践导向——不是「说」什么，而是「做」什么。注意「坚定不移、自始至终」和「以正确的方式努力修持」这两个限定条件：修行不是三天打鱼两天晒网，也不是盲目地蛮干，而是持续、正确、精进地走在正道上。从现代领导力研究的角度看，佛陀在此展示了「服务型领导」（servant leadership）的终极形态：一个领导人最高的成就不是被追随，而是让追随者能够独立行走。【实践指导】如果你尊重某位老师或某个传统，问自己：我如何表达这种尊重？是转发他的名言、购买他的书籍、谈论他的见地，还是真正按照他的教导来改变自己的生活？佛陀的答案非常明确：你的修行本身就是最好的「致敬」。今天，如果你在某个方面感到止步不前，问问自己：我是否在「用正确的方式努力修持」，还是只是在「谈论」修持？</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-1-12" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_1-12',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-1-13">
+  <span class="para-num">&#182; 1-13</span>
+  <div class="section-img"><img src="img/ch1.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-1_13" onclick="toggleBM('1_13')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们必须学会认清表面的、显而易见的实相，并且穿透表层，觉察较细微的实相，再进一步了解最终的实相，最后终能体证到自痛苦中解脱的真理。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-1_13').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-1_13" src="audio/golden_1_13.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>佛陀所教导的是每个人都能够遵循的正道，他称此为“八圣道”，也就是由八个相互关联的部分所构成的修持方法。</p><p>这条道路之所以神圣，是在于任何走上这条正道的人，都一定会成为拥有高尚心灵的圣者，远离痛苦烦恼。</p><p>这是一条洞察实相本质的大道，一条了悟真理的正道。</p><p>为了要解决我们的问题，我们必须能如实地观察。</p><p>我们必须学会认清表面的、显而易见的实相，并且穿透表层，觉察较细微的实相，再进一步了解最终的实相，最后终能体证到自痛苦中解脱的真理。</p></div>
+  <div class="annot-section"><div class="annot-content">【背景】本段引入「八圣道」（Ariyo Aṭṭhaṅgiko Maggo）的概念，并将其描述为一条「洞察实相本质」的道路。佛陀强调了实相的层次性——从表面到细微，再到究竟。【概念分析】「八圣道」是佛陀在初次说法（初转法轮）中宣说的核心教法，包括：正见、正思惟、正语、正业、正命、正精进、正念、正定。但本段的关键不在于罗列八项，而在于揭示了一个重要的方法论原则：实相是有层次的，修行的过程就是不断「穿透表层」的过程。佛陀将实相分为三个层次：1）表面的实相（sammuti sacca）——日常经验中的世界，桌子、椅子、人、我；2）微细的实相——身心的不断变化，感受的起伏；3）究竟的实相（paramattha sacca）——最终超越一切概念和分类的真理。现代科学也遵循类似的穿透路径：从日常经验（桌子是固体）→ 分子层面（原子在振动）→ 量子层面（粒子-波二象性）。佛陀的路线是向内走的，但穿透的逻辑是一样的。【实践指导】不要期待「顿悟」——实相的洞察是渐进的。就像剥洋葱，每一层都更接近核心。当你今天感到愤怒或焦虑时，不要停留在「我很生气」这个表面认知上。试着穿透一层：问自己「这个愤怒在身体上是什么感受？」——胸口发紧、呼吸变浅、肩膀绷紧……再穿透一层：「这些感受是怎样的？是恒常不变的还是在变化？」——你会发现，即使在愤怒中，感受也在不断变化。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-1-13" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_1-13',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-1-14">
+  <span class="para-num">&#182; 1-14</span>
+  <div class="section-img"><img src="img/ch1-suffering.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-1_14" onclick="toggleBM('1_14')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「唯一能够直接体验真理的方法，就是向内观照，观察自己。有生以来，我们早已习惯向外看。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-1_14').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-1_14" src="audio/golden_1_14.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>无论我们如何称呼这个解脱的真理——是涅槃（nibbāna）、天堂或其他名称——这都不重要，重要的是去亲身体验。</p><p>唯一能够直接体验真理的方法，就是向内观照，观察自己。</p><p>有生以来，我们早已习惯向外看。</p><p>我们总是对外在的人与事深感兴趣，却很少检验自己，检验我们的身心结构、我们的行为、我们自身的实相。</p><p>因此，我们对自己始终一无所知。</p></div>
+  <div class="annot-section"><div class="annot-content">【背景】本段是一个关键的方法论转折：指出内观（Vipassanā）——「向内观照」——是直接体验真理的唯一方法。「Vipassanā」这个词本身就是「vi」（特殊地、深入地）+「passanā」（看），即「深入地观察」。【概念分析】「向内观照，观察自己」——这几乎是所有修行传统的共同核心，但佛陀将其发展为一个系统、精细、可操作的方法。人类有一个根深蒂固的倾向：向外看。我们观察世界、分析他人、评判社会，却很少把同样的注意力转向自身。神经科学的一个发现与此形成有趣对照：人脑中有一个被称为「默认模式网络」（DMN）的区域，当我们没有专注于外部任务时，它会自动激活，产生「自我参照」（self-referential）的思维——但这不是真正的「向内看」，而是「关于自我的叙事」，是「故事」而非「实相」。真正的内观，是放下关于「我是谁」的故事，直接观察身心的实际运作。佛陀用的词是「bhāveti」——「培养」、「开发」这种观察能力。【实践指导】尝试一个一分钟的实验：放下手机，闭上眼睛，什么都不做。注意你的注意力会习惯性地「向外弹射」——想刚才的消息、想待会儿要做的事。这就是「向外看」的惯性。然后，温柔地把注意力带回你的呼吸上——感受空气进入鼻孔时的微凉，呼出时的微暖。这就是「向内观照」的开始。你不需要「成功」地保持注意力，只需要觉察到「向外」和「向内」的区别。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-1-14" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_1-14',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-1-15">
+  <span class="para-num">&#182; 1-15</span>
+  <div class="section-img"><img src="img/ch1-journey.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-1_15" onclick="toggleBM('1_15')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「就在这具有心识的六尺之躯，揭示了宇宙，宇宙的生起、寂灭，以及走向寂灭之道。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-1_15').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-1_15" src="audio/golden_1_15.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们不了解无明（avijja）对我们造成多大的伤害；也不知道，我们一直都被自己内在未觉知的力量所奴役。</p><p>要领悟真理，必须将这内在的黑暗驱走。</p><p>我们必须洞察自身的本质，才能了解存在的本质。</p><p>因此，佛陀所指出的，是一条向内观照、自我觉察的道路。</p><p>佛陀曾说： 就在这具有心识的六尺之躯，揭示了宇宙，宇宙的生起、寂灭，以及走向寂灭之道。</p></div>
+  <div class="annot-section"><div class="annot-content">【背景】本段引入了「无明」（avijjā）——「无知」或「不觉知」——作为痛苦的根源，并引用佛陀的著名偈语，说明整个宇宙的奥秘都可以在这个六尺之躯内被发现。【概念分析】「无明」（avijjā）是十二因缘（paṭicca-samuppāda）的第一环，是一切痛苦的源头。但「无明」不是指缺乏知识（不知道量子物理或不知道明天股价），而是指「不觉知自身实相」。佛陀的偈语「就在这具有心识的六尺之躯，揭示了宇宙」——这句话极富震撼力。它意味着：你不需要登上珠峰、漫游太空或研读万卷书来理解宇宙的奥秘。宇宙的法则——生起、变化、灭去——就在你的身体和心灵中时时刻刻上演着。每一口气的吸入（生起）和呼出（灭去），每一个情绪的生起和消失，每一个念头浮现和消散，都在演示着宇宙最根本的规律：无常（anicca）。现代物理学告诉我们，身体中的原子每秒钟都在以惊人的速度更新，但只有通过内观，我们才能「直接体验」这种微观层面的无常。【实践指导】「内在的黑暗」指的正是我们对自身实相的无知。今天，找一个安静的时刻，闭上眼睛，花几分钟只是观察身体某个部位的感受——比如你的右手。不要「想」它，不要「动」它，只是「感受」它。你可能会感觉到脉搏、温度、或细微的振动——这些就是在你身体内部上演的「宇宙」。当你意识到你对自己身体的所知是多么有限时，你就开始瞥见了「无明」的厚度。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-1-15" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_1-15',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-1-16">
+  <span class="para-num">&#182; 1-16</span>
+  <div class="section-img"><img src="img/ch1-teaching.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-1_16" onclick="toggleBM('1_16')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「透过对自身的观察，我们第一次觉察到那些受制约的习性反应，那些遮蔽了我们的心眼、隐藏了实相、制造痛苦的种种偏见。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-1_16').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-1_16" src="audio/golden_1_16.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>整个宇宙及其运作的自然法则，都必须在我们自身体验。</p><p>也唯有在自身内部，才能体验。</p><p>这条正道也是一条清净之道。</p><p>我们探究内在的真理，不是出于知性的好奇，而是为了一个明确的目标。</p><p>透过对自身的观察，我们第一次觉察到那些受制约的习性反应，那些遮蔽了我们的心眼、隐藏了实相、制造痛苦的种种偏见。</p></div>
+  <div class="annot-section"><div class="annot-content">【背景】本段强调内观的「清净」目的：不是出于知性好奇，而是为了明确地觉察和解除那些制造痛苦的习性反应（saṅkhāra）。【概念分析】「受制约的习性反应」——这是佛法心理学中最核心的概念之一。巴利文「saṅkhāra」（行、习性反应）指的是我们遇见某种刺激时，自动产生的心理反应模式。这些模式不是「天生」的，而是通过无数次重复习得的。比如：被人批评→自动产生愤怒；遇到不确定→自动产生焦虑。佛陀发现，这些习性反应存储在身心深处，如同地下水位一般，平时看不见，但一直影响着我们的行为。现代心理学中，巴甫洛夫的经典条件反射、斯金纳的操作性条件反射，以及当代认知行为疗法（CBT）中关于「自动思维」（automatic thoughts）的研究，都印证了佛陀对「习性反应」的深刻洞察。但佛陀的解决方案与CBT不同：CBT是用「理性思维」去替换「非理性思维」，而佛陀的方法是「观察」——不评判、不替代、不压抑，只是「如其本然地看」。【实践指导】这段话将「观察」本身定位为「净化」的手段。注意，佛陀没有说「要去除习性反应」——他说的第一步是「觉察」。在心理治疗中，有一个著名的「观察者效应」：当你开始观察某个行为模式时，它就已经开始改变了。今天，当你在某个情境中感到强烈的情绪反应时，暂停一秒钟，问自己：「这个反应来自哪里？是眼前的这个情境，还是我过去某个类似的经历在我内心留下的惯性？」</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-1-16" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_1-16',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+    <div class="nav"><a class="nb" href="ch1-1.html">← 上一页</a><a class="nb" href="ch1-3.html">下一页 →</a></div>
+  </div>
+  <div class="sidebar-r">
+    <div class="sidebar-r-label">名词释义</div>
+    <div class="gloss-item" id="gloss-Vipassanā">
+  <div class="gloss-seal">内观</div>
+  <div class="gloss-pali">Vipassanā</div>
+  <div class="gloss-desc">如实观察身心实相的方法</div>
+  <div class="gloss-goenka">葛印卡解说：葛印卡老师教导的内观法，强调通过观察自然的呼吸和身体感受，了知无常、苦、无我的实相。</div>
+</div><div class="gloss-item" id="gloss-Sankhāra">
+  <div class="gloss-seal">习性反应</div>
+  <div class="gloss-pali">Sankhāra</div>
+  <div class="gloss-desc">心的习性反应模式</div>
+  <div class="gloss-goenka">葛印卡解说：内观的目的就是打破这种无意识的习性反应模式，获得心灵的自由。</div>
+</div><div class="gloss-item" id="gloss-Anicca">
+  <div class="gloss-seal">无常</div>
+  <div class="gloss-pali">Anicca</div>
+  <div class="gloss-desc">一切现象不断生灭变化</div>
+  <div class="gloss-goenka">葛印卡解说：通过亲身体验身心现象的无常，自然放下执着。</div>
+</div><div class="gloss-item" id="gloss-Anattā">
+  <div class="gloss-seal">无我</div>
+  <div class="gloss-pali">Anattā</div>
+  <div class="gloss-desc">没有永恒不变的自我</div>
+  <div class="gloss-goenka">葛印卡解说：通过观察身心的无常变化，直接体验到"无我"的实相，从而破除我执。</div>
+</div><div class="gloss-item" id="gloss-Dhamma">
+  <div class="gloss-seal">法</div>
+  <div class="gloss-pali">Dhamma</div>
+  <div class="gloss-desc">自然法则、佛陀的教导</div>
+  <div class="gloss-goenka">葛印卡解说：Dhamma 是普遍适用的自然法则，无关宗教派别。</div>
+</div><div class="gloss-item" id="gloss-Kamma">
+  <div class="gloss-seal">业</div>
+  <div class="gloss-pali">Kamma</div>
+  <div class="gloss-desc">有意图的行为及其果报</div>
+  <div class="gloss-goenka">葛印卡解说：当下的觉知可以切断旧的习性反应，不再造作新的业。</div>
+</div><div class="gloss-item" id="gloss-Nibbāna">
+  <div class="gloss-seal">涅槃</div>
+  <div class="gloss-pali">Nibbāna</div>
+  <div class="gloss-desc">贪嗔痴的彻底止息</div>
+  <div class="gloss-goenka">葛印卡解说：涅槃不是死后才能达到的境界，而是在此生就可以亲证的。</div>
+</div><div class="gloss-item" id="gloss-Vedanā">
+  <div class="gloss-seal">受/感受</div>
+  <div class="gloss-pali">Vedanā</div>
+  <div class="gloss-desc">身体上的感受</div>
+  <div class="gloss-goenka">葛印卡解说：感受是内观修行的关键。观察感受而不起反应，就能从痛苦中解脱。</div>
+</div><div class="gloss-item" id="gloss-Anapana">
+  <div class="gloss-seal">观呼吸</div>
+  <div class="gloss-pali">Anapana</div>
+  <div class="gloss-desc">观察自然呼吸的方法</div>
+  <div class="gloss-goenka">葛印卡解说：内观课程前三天半练习观呼吸，以培养心的专注力。</div>
+</div><div class="gloss-item" id="gloss-Sīla">
+  <div class="gloss-seal">戒</div>
+  <div class="gloss-pali">Sīla</div>
+  <div class="gloss-desc">道德规范</div>
+  <div class="gloss-goenka">葛印卡解说：戒是修行的基础。</div>
+</div><div class="gloss-item" id="gloss-Samādhi">
+  <div class="gloss-seal">定</div>
+  <div class="gloss-pali">Samādhi</div>
+  <div class="gloss-desc">心的专注集中</div>
+  <div class="gloss-goenka">葛印卡解说：通过观呼吸培养心的专注力。</div>
+</div><div class="gloss-item" id="gloss-Paññā">
+  <div class="gloss-seal">慧</div>
+  <div class="gloss-pali">Paññā</div>
+  <div class="gloss-desc">智慧、洞见</div>
+  <div class="gloss-goenka">葛印卡解说：通过内观修习，亲身体验无常、苦、无我的实相。</div>
+</div><div class="gloss-item" id="gloss-Rūpa">
+  <div class="gloss-seal">色/物质</div>
+  <div class="gloss-pali">Rūpa</div>
+  <div class="gloss-desc">物质现象</div>
+  <div class="gloss-goenka">葛印卡解说：色法由四大元素及其衍生物质组成，不断生灭变化。</div>
+</div><div class="gloss-item" id="gloss-Nāma">
+  <div class="gloss-seal">名/心</div>
+  <div class="gloss-pali">Nāma</div>
+  <div class="gloss-desc">心理现象</div>
+  <div class="gloss-goenka">葛印卡解说：心法包括识、想、受、行四种运作过程。</div>
+</div>
+    <div style="padding:12px;font-size:10px;color:rgba(234,227,210,.2);line-height:1.5;font-family:system-ui,sans-serif;">点击正文中带下划线的术语，查看详细释义</div>
+  </div>
+</div>
+<div class="mobile-bar">
+  <div class="mb-item" onclick="document.querySelector('.sidebar-l').classList.toggle('show')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>目录</span></div>
+  <div class="mb-item" onclick="document.querySelector('.sidebar-r').classList.toggle('show')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>术语</span></div>
+  <div class="mb-item" onclick="cycleFontSize()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>字号</span></div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><span class="lightbox-close">&times;</span><img id="lightbox-img" src=""></div>
+<div class="key-hint" id="key-hint">&#x2190; &#x2192; 键盘翻页</div>
+<div class="footer"><a href="index.html">返回目录</a></div>
+<div class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</div>
+<script>
+var _S=function(){var h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('progress-fill').style.width=(window.scrollY/h)*100+'%';document.getElementById('back-top').classList.toggle('show',window.scrollY>300);var s=document.querySelectorAll('.reading-section'),t=document.querySelectorAll('.toc-item'),c='';s.forEach(function(x){x.classList.toggle('current',x.getBoundingClientRect().top<200&&x.getBoundingClientRect().bottom>0);if(x.getBoundingClientRect().top<200)c=x.id});t.forEach(function(x){x.style.color=x.getAttribute('href')==='#'+c?'#C49B5B':'rgba(234,227,210,.4)'});localStorage.setItem('vipassana_sp_'+window.location.href.split('/').pop(),window.scrollY);};window.addEventListener('scroll',_S);_S();
+(function(){var k='vipassana_sp_'+window.location.href.split('/').pop();var p=localStorage.getItem(k);if(p)setTimeout(function(){window.scrollTo(0,parseInt(p))},100);})();
+document.body.classList.add('page-fade');
+setTimeout(function(){document.getElementById('key-hint').classList.add('show');setTimeout(function(){document.getElementById('key-hint').classList.remove('show')},4000);},1000);
+document.addEventListener('keydown',function(e){var l=document.querySelectorAll('.nb');if(e.key==='ArrowRight'&&l[1]&&l[1].href)window.location.href=l[1].href;if(e.key==='ArrowLeft'&&l[0]&&l[0].href&&!l[0].classList.contains('nb-d'))window.location.href=l[0].href;});
+var _z=['14px','16px','18px','20px'],_i=1;function cycleFontSize(){_i=(_i+1)%_z.length;document.querySelector('.main').style.fontSize=_z[_i];localStorage.setItem('vipassana_fs',_z[_i]);}var _s=localStorage.getItem('vipassana_fs');if(_s){_i=_z.indexOf(_s);if(_i<0)_i=1;document.querySelector('.main').style.fontSize=_s;}
+var _m=document.querySelector('.header-mode');_m&&_m.addEventListener('click',function(){document.body.classList.toggle('reading-mode');localStorage.setItem('vipassana_rm',document.body.classList.contains('reading-mode'));});if(localStorage.getItem('vipassana_rm')==='true')document.body.classList.add('reading-mode');
+function showGloss(t){var e=document.getElementById('gloss-'+t);if(e){e.classList.add('highlight');e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){e.classList.remove('highlight')},3000);}}
+function openLightbox(s){document.getElementById('lightbox-img').src=s;document.getElementById('lightbox').classList.add('show');}
+function toggleBM(id){var e=document.getElementById('bm-'+id);e.classList.toggle('active');var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');var i=b.indexOf(id);if(i>=0)b.splice(i,1);else b.push(id);localStorage.setItem('vipassana_bm',JSON.stringify(b));e.innerHTML=e.classList.contains('active')?'\u2605':'\u2606';}
+(function(){var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');b.forEach(function(id){var e=document.getElementById('bm-'+id);if(e){e.classList.add('active');e.innerHTML='\u2605';}});})();
+(function(){var n=document.querySelectorAll('[id^=note-]');n.forEach(function(e){var v=localStorage.getItem('vipassana_note_'+e.id.replace('note-',''));if(v)e.value=v;});})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/vipassana/sw.js');
+var nl=document.querySelectorAll('.nb');if(nl[1]&&nl[1].href){var l=document.createElement('link');l.rel='prefetch';l.href=nl[1].href;document.head.appendChild(l);}
+</script>
 </body>
 </html>
