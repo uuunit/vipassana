@@ -1,257 +1,1156 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>第7章 慧的训练（下） — 内观</title><style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>第7章 慧的训练（下） — 内观——葛印卡的解脱之道</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-text-size-adjust:100%; }
 body { font-family:'Cormorant Garamond','Noto Serif SC','STSong','Georgia',serif; background:#131B18; color:#E6E1DA; line-height:1.9; font-size:clamp(17px,3.5vw,18px); -webkit-font-smoothing:antialiased; letter-spacing:.03em; }
+.progress { position:fixed; top:0; left:0; width:100%; height:2px; z-index:100; }
+.progress-fill { height:100%; background:linear-gradient(90deg,#C49B5B,#9B4B38); width:0%; transition:width .1s; }
 .header { position:sticky; top:0; z-index:50; background:rgba(19,27,24,.92); backdrop-filter:blur(12px); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(196,155,91,.12); }
 .header a { color:rgba(234,227,210,.5); text-decoration:none; font-size:12px; font-family:system-ui,sans-serif; }
 .header a:hover { color:#C49B5B; }
 .header-title { color:rgba(234,227,210,.3); font-size:11px; font-family:system-ui,sans-serif; }
-.container { max-width:680px; margin:0 auto; padding:16px 14px 40px; }
-.section { margin-bottom:32px; padding:12px; border-radius:6px; }
-.para-num { font-size:10px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; opacity:.6; }
-.section-img { margin-bottom:12px; }
-.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); }
-.section-head { font-size:clamp(15px,2.6vw,18px); font-weight:500; color:#E6E1DA; margin-bottom:10px; }
-.quote { border-left:2px solid rgba(196,155,91,.3); padding:8px 12px; margin-bottom:10px; font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.8); line-height:1.85; }
-.quote p { margin-bottom:6px; }
-.quote p:last-child { margin-bottom:0; }
-.annot { font-size:clamp(13px,2.5vw,15px); color:rgba(234,227,210,.6); line-height:1.8; }
-.annot-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:4px; font-family:system-ui,sans-serif; }
-.golden { background:rgba(13,20,18,.6); border-left:2px solid #C49B5B; padding:10px 14px; margin-bottom:10px; border-radius:0 4px 4px 0; }
-.golden-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:3px; font-family:system-ui,sans-serif; }
-.golden-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; }
-.nav { display:flex; gap:8px; margin-top:24px; }
-.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:14px; border:1px solid rgba(196,155,91,.12); min-height:48px; font-family:system-ui,sans-serif; }
-.nb:hover { border-color:#C49B5B; color:#C49B5B; }
+.reading-layout { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:220px 1fr 260px; gap:0; min-height:100vh; }
+@media (max-width:960px) { .reading-layout { grid-template-columns:1fr; } .sidebar-l,.sidebar-r { display:none; } }
+.sidebar-l { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-right:1px solid rgba(196,155,91,.12); }
+.sidebar-l-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.toc-item { display:block; padding:6px 10px; font-size:12px; color:rgba(234,227,210,.4); text-decoration:none; border-radius:4px; transition:all .2s; margin-bottom:2px; }
+.toc-item:hover { color:#C49B5B; background:rgba(196,155,91,.06); }
+.sidebar-r { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-left:1px solid rgba(196,155,91,.12); }
+.sidebar-r-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.gloss-item { background:rgba(255,255,255,.02); border-radius:6px; padding:12px; margin-bottom:8px; border:1px solid rgba(196,155,91,.12); }
+.gloss-item.highlight { background:rgba(196,155,91,.06); border-color:#C49B5B; }
+.gloss-seal { display:inline-block; background:#9B4B38; color:#fff; font-size:9px; padding:2px 8px; border-radius:3px; margin-bottom:4px; font-family:system-ui,sans-serif; }
+.gloss-pali { font-size:13px; color:#C49B5B; margin-bottom:4px; font-style:italic; }
+.gloss-desc { font-size:11px; color:rgba(234,227,210,.6); line-height:1.5; margin-bottom:4px; }
+.gloss-goenka { font-size:10px; color:rgba(196,155,91,.5); line-height:1.4; padding-top:4px; border-top:1px solid rgba(196,155,91,.12); }
+.main { padding:32px 24px 60px; max-width:700px; margin:0 auto; width:100%; }
+@media (max-width:960px) { .main { padding:20px 14px 80px; } }
+.reading-section { margin-bottom:40px; scroll-margin-top:60px; transition:background .3s; padding:12px; border-radius:6px; margin-left:-12px; margin-right:-12px; }
+.reading-section.current { background:rgba(196,155,91,.04); border:1px solid rgba(196,155,91,.08); }
+.para-num { font-size:11px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; display:block; opacity:.6; }
+.section-img { margin-bottom:14px; }
+.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); cursor:pointer; transition:opacity .3s; }
+.section-img img:hover { opacity:.85; }
+.drop-cap p:first-child:first-letter { font-size:3.2em; float:left; line-height:.8; margin-right:8px; color:#C49B5B; font-family:'Cormorant Garamond','Georgia',serif; font-weight:400; }
+.quote-text-body { font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.85); line-height:1.9; }
+.quote-text-body p { margin-bottom:10px; text-indent:2em; }
+.quote-text-body p:first-child { text-indent:0; }
+.gloss-term { border-bottom:1px dashed #C49B5B; cursor:help; position:relative; color:rgba(196,155,91,.8); }
+.gloss-tip { display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#1A2421; border:1px solid #C49B5B; border-radius:4px; padding:4px 8px; font-size:10px; color:#C49B5B; white-space:nowrap; z-index:10; font-family:system-ui,sans-serif; }
+.gloss-term:hover .gloss-tip { display:block; }
+.quote-block { background:#0D1412; border-left:2px solid #C49B5B; padding:16px 18px; margin:16px 0; border-radius:0 6px 6px 0; position:relative; }
+.quote-line { width:30px; height:1px; background:linear-gradient(90deg,#C49B5B,transparent); margin-bottom:10px; }
+.quote-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; margin-bottom:10px; }
+.quote-audio { display:flex; align-items:center; gap:8px; }
+.audio-btn { display:flex; align-items:center; gap:6px; background:rgba(196,155,91,.08); border:1px solid rgba(196,155,91,.2); border-radius:20px; padding:6px 14px; color:#C49B5B; font-size:11px; font-family:system-ui,sans-serif; cursor:pointer; transition:all .3s; }
+.audio-btn:hover { background:rgba(196,155,91,.15); }
+.bookmark-btn { position:absolute; top:12px; right:12px; cursor:pointer; font-size:16px; opacity:.3; transition:all .3s; }
+.bookmark-btn:hover { opacity:1; }
+.bookmark-btn.active { opacity:1; color:#C49B5B; text-shadow:0 0 8px rgba(196,155,91,.4); }
+.annot-section { margin-top:12px; }
+.annot-content { padding:12px 14px; background:rgba(255,255,255,.02); border-radius:6px; border:1px solid rgba(196,155,91,.12); font-size:clamp(12px,2.4vw,14px); color:rgba(234,227,210,.6); line-height:1.7; }
+.note-section { margin-top:8px; }
+.note-toggle { font-size:10px; color:rgba(196,155,91,.4); cursor:pointer; font-family:system-ui,sans-serif; }
+.note-toggle:hover { color:#C49B5B; }
+.note-textarea { display:none; width:100%; margin-top:6px; padding:8px; background:rgba(255,255,255,.03); border:1px solid rgba(196,155,91,.12); border-radius:4px; color:#E6E1DA; font-size:12px; font-family:system-ui,sans-serif; resize:vertical; min-height:40px; outline:none; }
+.note-textarea:focus { border-color:#C49B5B; }
+.lotus-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:24px 0; opacity:.15; }
+.lotus-divider svg { width:20px; height:20px; }
+.lotus-divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,#C49B5B,transparent); }
+.nav { display:flex; gap:8px; margin-top:32px; }
+.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px 18px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:clamp(13px,2.4vw,15px); border:1px solid rgba(196,155,91,.12); transition:all .3s; min-height:48px; font-family:system-ui,sans-serif; }
+.nb:hover { border-color:#C49B5B; color:#C49B5B; background:rgba(196,155,91,.06); }
 .nb-d { visibility:hidden; }
-.footer { text-align:center; padding:20px; color:rgba(234,227,210,.15); font-size:11px; }
-</style></head>
+.header-mode { cursor:pointer; opacity:.4; }
+.header-mode:hover { opacity:.8; }
+.mobile-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(19,27,24,.9); backdrop-filter:blur(12px); padding:8px 16px; border-top:1px solid rgba(196,155,91,.12); justify-content:space-around; }
+@media (max-width:960px) { .mobile-bar { display:flex; } }
+.mb-item { display:flex; flex-direction:column; align-items:center; gap:2px; color:rgba(234,227,210,.4); font-size:9px; font-family:system-ui,sans-serif; cursor:pointer; }
+.mb-item:hover { color:#C49B5B; }
+.footer { text-align:center; padding:24px 16px 40px; color:rgba(234,227,210,.15); font-size:clamp(10px,1.6vw,11px); }
+.footer a { color:rgba(196,155,91,.3); text-decoration:none; }
+.key-hint { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:30; background:rgba(19,27,24,.8); backdrop-filter:blur(8px); border:1px solid rgba(196,155,91,.1); border-radius:20px; padding:6px 16px; font-size:10px; color:rgba(234,227,210,.3); font-family:system-ui,sans-serif; opacity:0; transition:opacity .5s; pointer-events:none; }
+.key-hint.show { opacity:1; }
+.back-top { position:fixed; bottom:80px; right:16px; z-index:40; width:40px; height:40px; border-radius:50%; background:rgba(196,155,91,.12); border:1px solid rgba(196,155,91,.2); color:#C49B5B; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:all .3s; font-size:18px; }
+.back-top.show { opacity:1; }
+.back-top:hover { background:rgba(196,155,91,.2); }
+.lightbox { display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.92); cursor:zoom-out; }
+.lightbox.show { display:flex; align-items:center; justify-content:center; }
+.lightbox img { max-width:90vw; max-height:90vh; border-radius:6px; }
+.lightbox-close { position:absolute; top:16px; right:20px; color:rgba(255,255,255,.5); font-size:28px; cursor:pointer; }
+.reading-mode .sidebar-l, .reading-mode .sidebar-r { display:none; }
+.reading-mode .main { max-width:780px; margin:0 auto; }
+
+</style>
+</head>
 <body>
+<div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
 <div class="header">
-  <a href="index.html">← 目录</a>
-  <span class="header-title">第7章 慧的训练（下）</span>
+  <div class="header-left">
+    <a href="index.html">&larr; 目录</a>
+    <span class="header-title">第7章 慧的训练（下）</span>
+  </div>
+  <svg class="header-mode" onclick="document.body.classList.toggle('reading-mode')" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(234,227,210,.5)" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 </div>
-<div class="container">
-  <div class="section">
-  <div class="para-num">¶ 7-36</div>
-  <div class="section-img"><img src="img/ch7-wisdom.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「因此，内观者了解另一个基本的实相：无我（anattā）——没有一个真实、永恒的“我”。」</div></div>
-  <div class="quote"><p>身体的每一个分子，内心的每一个过程，都在不断变迁。</p><p>除了每个当下之外，别无他物。</p><p>没有可以执著的硬核，没有什么可以叫做“我”或“我所有的”，所谓的“我”只是一个不断变动过程的组合体罢了。</p><p>因此，内观者了解另一个基本的实相：无我（anattā）——没有一个真实、永恒的“我”。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述慧的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-37</div>
-  <div class="section-img"><img src="img/ch7-insight.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「任何执著“这是我，这是我的”的努力，终将导致不快乐，因为所执著的东西或是这个“我”迟早都会消逝。」</div></div>
-  <div class="quote"><p>我们如此努力经营的自我，只是一个不断变动的身心过程组合而成的幻象。</p><p>一旦我们深入探索身心，就会了解：没有永远不变的硬核，没有独立于身心过程之外的本体，没有任何东西能不受制于无常的定律。</p><p>只有一个无我的现象，不受控制地改变不停。</p><p>另一个实相也清晰了。</p><p>任何执著“这是我，这是我的”的努力，终将导致不快乐，因为所执著的东西或是这个“我”迟早都会消逝。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-38</div>
-  <div class="section-img"><img src="img/ch7-anicca.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我们了解这一切，不是因为别人如此告诉我们，而是借着观察自己身上的感受，我们亲身体验这些实相。」</div></div>
-  <div class="quote"><p>而执著于任何无常、短暂、幻想以及不可控制的东西都是苦（dukkha）。</p><p>我们了解这一切，不是因为别人如此告诉我们，而是借着观察自己身上的感受，我们亲身体验这些实相。</p><p>平等心 那么我们该如何避免不快乐？如何远离痛苦呢？只要不起习性反应地观察：不要对任何一种体验，生起附着或排斥之心，只是以一颗平等、平衡的心客观地观察每个现象。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-39</div>
-  <div class="section-img"><img src="img/ch7.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「于是，肉体的疼痛变成心理的，而带来更大的痛苦。」</div></div>
-  <div class="quote"><p>这听起来相当容易，做起来却不然。</p><p>假设我们打算坐一小时，却在十分钟后膝盖就疼痛不已，我们会怎么样？我们会立刻对这疼痛产生厌恶，希望它快点走开。</p><p>但是它非但不走开，反而痛得更厉害。</p><p>于是，肉体的疼痛变成心理的，而带来更大的痛苦。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-40</div>
-  <div class="section-img"><img src="img/ch7-thought.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「当我们借由亲身体验，了解这道理之后，痛苦就再也不能击倒我们、控制我们。」</div></div>
-  <div class="quote"><p>如果我们能以片刻的时间只观察肉体上的疼痛；或者，暂时脱离“这是我的痛，是我觉得痛”的错觉；或者像医生检查病人的疼痛一样，客观地检视这感受，我们就可以体验到，“痛”的本身是多变的。</p><p>它不会永远持续下去，每一刻都在变化、消失、再生、再灭。</p><p>当我们借由亲身体验，了解这道理之后，痛苦就再也不能击倒我们、控制我们。</p><p>也许它很快就消逝，或者仍旧徘徊不去，但是都已无关紧要。</p><p>因为我们已经学会了以不执著的心来观察它，不会再因这些痛苦而受罪。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-41</div>
-  <div class="section-img"><img src="img/ch7-view.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「解脱之道 借着培养觉知与维持平等心，我们得以从苦中解脱。」</div></div>
-  <div class="quote"><p>解脱之道 借着培养觉知与维持平等心，我们得以从苦中解脱。</p><p>苦的起因在于对自身实相的无知。</p><p>在这种无知的黑暗中，心对每一种感受生起好恶、贪嗔的反应。</p><p>而每个这样的反应，现在都在制造痛苦，同时也种下未来痛苦的种子。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-42</div>
-  <div class="section-img"><img src="img/ch7-practice.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「因为在自杀的刹那，心中充满了痛苦及嗔恨，无论来生变成什么，心中仍旧充满痛苦，这样的做法是不可能带来快乐的。」</div></div>
-  <div class="quote"><p>过去，由于我们在无明中的作为，使得生命开始转动，身心的变迁也随之开始。</p><p>那么，是不是自杀就能终止呢？不，这样不能解决问题。</p><p>因为在自杀的刹那，心中充满了痛苦及嗔恨，无论来生变成什么，心中仍旧充满痛苦，这样的做法是不可能带来快乐的。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-43</div>
-  <div class="section-img"><img src="img/ch7-anatta.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「只要六根存在，就不可避免地会与相对应的六尘产生接触；只要一有接触，就一定会有“感受”生起。」</div></div>
-  <div class="quote"><p>我们可以挖眼、割舌、削鼻、切耳，但是要如何毁身、灭心呢？更何况毁身、灭心就等于自杀，而自杀是无济于事的。</p><p>那么摧毁一切声音、影像等六根的对象（六尘）不就好了？这是不可能的，因为宇宙间充满无穷尽的事物，我们绝不可能将它们一一消灭。</p><p>只要六根存在，就不可避免地会与相对应的六尘产生接触；只要一有接触，就一定会有“感受”生起。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-44</div>
-  <div class="section-img"><img src="img/ch7-equanimity.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「这些短暂的、无意识的好恶反应，立刻会被扩大、增强为强烈的贪与嗔，最后变成执取，令我们的现在与未来充满痛苦。」</div></div>
-  <div class="quote"><p>这正是苦的因果之链可以被打破的地方。</p><p>“感受”就是那关键性的一环。</p><p>只要“感受”一起，好恶就随之而来。</p><p>这些短暂的、无意识的好恶反应，立刻会被扩大、增强为强烈的贪与嗔，最后变成执取，令我们的现在与未来充满痛苦。</p><p>我们一而再再而三、机械性地重复这个过程，变成一种盲目的习惯。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-45</div>
-  <div class="section-img"><img src="img/ch7-liberation.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「” 当因果之链被打破，痛苦也就止息。」</div></div>
-  <div class="quote"><p>借着“内观”的练习，我们培养出觉知每个感受，并且也培养平等心：我们不生起习性反应，只是冷静地检视感受，不起好恶之心，不带贪爱、嗔恨或执著。</p><p>对每个感受，都不再产生新的习性反应，而是产生智慧与洞见：“它是无常的，一定会生起灭去。</p><p>” 当因果之链被打破，痛苦也就止息。</p><p>不再生起新的贪爱、嗔恨的反应，苦的起因也就消失了。</p><p>苦的起因是心念的行为（业），也就是贪爱、嗔恨的盲目反应。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-46</div>
-  <div class="section-img"><img src="img/ch7-wisdom.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「苦的起因不再出现，我们也就自然停止为自己造苦了。」</div></div>
-  <div class="quote"><p>心能对各种感受念念分明，并且保持平等心，就不会再起贪爱、嗔恨的反应。</p><p>苦的起因不再出现，我们也就自然停止为自己造苦了。</p><p>佛陀曾说： 诸行都是无常。</p><p>若能洞见此理， 即能远离苦厄；此乃净心之道。</p><p>“行”（sankhara）是个很广义的字。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-47</div>
-  <div class="section-img"><img src="img/ch7-insight.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「当我们借着“内观”的修行，以修慧来观察这个真理时，苦就止息了，因为我们已经远离苦的起因。」</div></div>
-  <div class="quote"><p>心的盲目反应称为“行”，而这种习性反应的后果，也叫做“行”；有其因，必有其果。</p><p>我们在生命中所遭遇的一切，其实都是自己的内心反应所招致的结果。</p><p>因此，最广义地说，“行”是指在这习性反应的世界上，一切被创造、被组合、被形成的东西。</p><p>因此，“诸行无常”是说：无论是身体上的感受，或是心理的变化，宇宙间的万事万物都是变幻无常的。</p><p>当我们借着“内观”的修行，以修慧来观察这个真理时，苦就止息了，因为我们已经远离苦的起因。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-48</div>
-  <div class="section-img"><img src="img/ch7-anicca.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「通常感受一生起，好恶就随之而来。」</div></div>
-  <div class="quote"><p>也就是说，我们已经放弃了贪爱、嗔恨的习惯。</p><p>这就是解脱之道。</p><p>关键点就在于学会如何不起习性反应，如何不去制造新的“行”。</p><p>通常感受一生起，好恶就随之而来。</p><p>如果我们缺乏觉知，在这瞬间，习性反应就会在心中一再重现、一再增强，而成为贪爱或嗔恨，最后化为一股强烈的情绪，支配我们的意识。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述感受（Vedanā）的重要性。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-49</div>
-  <div class="section-img"><img src="img/ch7.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我们为自己制造痛苦，只因为一时的盲目反应，让自己的现在和未来都痛苦不堪。」</div></div>
-  <div class="quote"><p>我们被那情绪所控制，无法做出任何正确的判断。</p><p>结果就做出有害的言行，伤害自己和他人。</p><p>我们为自己制造痛苦，只因为一时的盲目反应，让自己的现在和未来都痛苦不堪。</p><p>但是如果在习性反应开始的那一刻，我们能对自己的感受念念分明，我们就可以做主，不让任何习性反应发生或增强。</p><p>我们只去观察感受，而不起喜欢或讨厌的反应。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-50</div>
-  <div class="section-img"><img src="img/ch7-thought.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「当我们能觉知到身体上的感受，同时又能保持平等心，在那一刻，心就得到自在解脱。」</div></div>
-  <div class="quote"><p>如此一来，感受就无法发展成贪爱或嗔恨，也就无法成为占据我们内心的强烈情绪；它只是生起继而灭去，心始终保持安稳平静。</p><p>我们不仅现在快乐，并能预期未来也会快乐，因为我们不会对感受起习性反应。</p><p>这种不起习性反应的能力是非常可贵的。</p><p>当我们能觉知到身体上的感受，同时又能保持平等心，在那一刻，心就得到自在解脱。</p><p>刚开始内观时，这种自在可能只偶尔发生，其他的时候，心还是照着旧习惯对感受起习性反应，导致贪、嗔和苦的循环。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-51</div>
-  <div class="section-img"><img src="img/ch7-view.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「问题与回答 问：为什么我们观照全身时必须依一定的先后次序来移动注意力？答：因为你们正在探索身心的整体实相。」</div></div>
-  <div class="quote"><p>但是经由不断的练习，短暂的片刻，会变成几秒、几分钟，直到最后，起习性反应的老习惯便会被打破，而心能始终念念分明地保持安详。</p><p>这就是止息烦恼的方法，也是我们如何止息自己痛苦的方法。</p><p>问题与回答 问：为什么我们观照全身时必须依一定的先后次序来移动注意力？答：因为你们正在探索身心的整体实相。</p><p>为了达到这个目的，你们必须培养一种能力，以便能感觉身体的每一个部位；不应该有任何部位的感受是空白的。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-52</div>
-  <div class="section-img"><img src="img/ch7-practice.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「而你们也必须发展出能观察所有各种感受的能力。」</div></div>
-  <div class="quote"><p>而你们也必须发展出能观察所有各种感受的能力。</p><p>佛陀描述这个练习方法：“在身体的每一处，只要是体内有生命的部位，每个人都能经验到各种感受。</p><p>”假使你让你的专注力随意从一个部位转移到另一个部位，从一个感受跳到另一个感受，很自然地，你的注意力就只会停留在有较强烈感受的部位，而忽略了身体的某些部位，如此你将不能学到如何观察细微、不明显的感受。</p><p>你的观察力将只是局部的、不完全的、表面的，因此，一定要有次序地移动注意力。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-53</div>
-  <div class="section-img"><img src="img/ch7-anatta.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「在这种情形下，你要马上放弃整个体验，重新来过，先用一段时间来观察呼吸。」</div></div>
-  <div class="quote"><p>答：你可以自己做测试。</p><p>假使你不能确定你所感觉到的感受是真的，你可以给自己两三个指令、自我暗示。</p><p>假如你发现感受可以依照指令而改变的话，那么你就知道，这些感受不是真的。</p><p>在这种情形下，你要马上放弃整个体验，重新来过，先用一段时间来观察呼吸。</p><p>如果你发现你没有办法控制你的感受，你的感受并不会因你的意志而改变，那么就不要再怀疑，而应该相信这种体验是真实的。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-54</div>
-  <div class="section-img"><img src="img/ch7-equanimity.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「问：假如这些感受是真实的，为何在日常生活中，我们感觉不到呢？答：在潜意识的层次上你有感觉到的。」</div></div>
-  <div class="quote"><p>问：假如这些感受是真实的，为何在日常生活中，我们感觉不到呢？答：在潜意识的层次上你有感觉到的。</p><p>虽然在意识的层次没有觉察到，但是在每分每秒中，潜意识能感觉到身体的各种感受，而且生起习性反应。</p><p>这个过程，每天二十四小时都在进行着。</p><p>经由内观的练习，你可以打破意识与潜意识之间的隔阂。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述慧的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-55</div>
-  <div class="section-img"><img src="img/ch7-liberation.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「当你只是观察而不起任何习性反应，很自然地，你的心就会开始穿透疼痛的表面实相，也就是瞬间生起又灭去的振动。」</div></div>
-  <div class="quote"><p>你变得能觉察到在身心结构内所发生的每件事，也能觉察到你所经验到的每件事。</p><p>问：刻意让自己去感觉身体上的疼痛——这听起来好像是自虐狂。</p><p>答：假如你只被要求去体验疼痛，那么那确实是自虐狂，但是现在是要你客观地观察疼痛。</p><p>当你只是观察而不起任何习性反应，很自然地，你的心就会开始穿透疼痛的表面实相，也就是瞬间生起又灭去的振动。</p><p>当你能经验到那个微细的实相，疼痛就不能主宰你了。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-56</div>
-  <div class="section-img"><img src="img/ch7-wisdom.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「你是自己的主人，你就从疼痛中解脱出来了。」</div></div>
-  <div class="quote"><p>你是自己的主人，你就从疼痛中解脱出来了。</p><p>问：但是，疼痛可能是一个信号，告诉我们身体某部位的血液供应已被切断。</p><p>若忽略这种信号，是明智的吗？答：喔，我们早已发现这种练习并不会带来伤害；假使会的话，我们就不会推荐它了。</p><p>成千上万的人都曾经练习过这个修行方法。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-57</div>
-  <div class="section-img"><img src="img/ch7-insight.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「问：要练习内观，是否可以经由观察六种感官（六根）中的任何一种，例如，观察眼睛与影像的接触，或耳朵与声音的接触？答：当然可以。」</div></div>
-  <div class="quote"><p>我从没有听说过有任何人，在适当的练习下，会伤害到自己。</p><p>一般常见的经验是，身体会变得越来越柔软、有弹性。</p><p>当你们学会以平衡的心去面对它时，疼痛就会消退。</p><p>问：要练习内观，是否可以经由观察六种感官（六根）中的任何一种，例如，观察眼睛与影像的接触，或耳朵与声音的接触？答：当然可以。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述慧的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-58</div>
-  <div class="section-img"><img src="img/ch7-anicca.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「但是那种观察仍然要有对感受的觉知。」</div></div>
-  <div class="quote"><p>但是那种观察仍然要有对感受的觉知。</p><p>每当六个感官——眼、耳、鼻、舌、身、意中的任何一个产生接触时，就会产生一种感受。</p><p>假使你没有觉察到感受的存在，你就错过了习性反应开始产生的关键点。</p><p>就大部分情形而言，感官的接触只是间歇性的。</p><p>有时候，你的耳朵会听到声音，有时候听不到。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述感受（Vedanā）的重要性。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-59</div>
-  <div class="section-img"><img src="img/ch7.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「正因为如此，观察感受是经验无常这个事实最容易、最鲜明的方法。」</div></div>
-  <div class="quote"><p>然而，在最深的层次上，每分每秒都有心与身的接触，不断地生起感受。</p><p>正因为如此，观察感受是经验无常这个事实最容易、最鲜明的方法。</p><p>你要企图用其他感官观察之前，应当先熟练此法。</p><p>问：假如我们只是就所发生的每件事，如实地接受与观察，怎么会有进步呢？答：进步的评量是要根据你是否培养平等心而定。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-60</div>
-  <div class="section-img"><img src="img/ch7-thought.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「但是假如你一直保持平等心，你确实在法的路上会有所进步。」</div></div>
-  <div class="quote"><p>除了平等心，你没有其他实在的选择，因为你不能改变感受，也不能制造感受。</p><p>有什么感受，就是什么感受，也许是愉悦的，也许是不愉悦的；也许是这类的，也许是那类的。</p><p>但是假如你一直保持平等心，你确实在法的路上会有所进步。</p><p>你已经打破了生起习性反应的旧习性。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述感受（Vedanā）的重要性。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-61</div>
-  <div class="section-img"><img src="img/ch7-view.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「答：当日常生活中有问题产生的时候，花一点时间，以平衡的心去观察自己的感受。」</div></div>
-  <div class="quote"><p>答：当日常生活中有问题产生的时候，花一点时间，以平衡的心去观察自己的感受。</p><p>心是冷静与平衡的时候，不管做什么决定，都是好的。</p><p>心不平衡的时候，所做的任何决定都只不过是一种习性反应。</p><p>你必须学会把生活中的反应模式，由负面的习性反应改为正面的行动。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-62</div>
-  <div class="section-img"><img src="img/ch7-practice.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「问：今天我感觉身体某一个迟钝部位，当感受出现时，我的心为之一震，那种感觉就像打了一支全垒打。」</div></div>
-  <div class="quote"><p>答：是的，你必须有所行动。</p><p>生活就是要有所行动，你不应该变得懒散不动。</p><p>但是要用一颗平衡的心来采取行动。</p><p>问：今天我感觉身体某一个迟钝部位，当感受出现时，我的心为之一震，那种感觉就像打了一支全垒打。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述感受（Vedanā）的重要性。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-63</div>
-  <div class="section-img"><img src="img/ch7-anatta.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「”但是，回到现实生活中，我怀疑我怎么可能去看棒球或足球比赛，而不产生任何习性反应？答：你会有正面的行动。」</div></div>
-  <div class="quote"><p>”然后我想到：“喔，不，我不该有这样的习性反应。</p><p>”但是，回到现实生活中，我怀疑我怎么可能去看棒球或足球比赛，而不产生任何习性反应？答：你会有正面的行动。</p><p>即使看足球比赛时，你也会有正面的行动。</p><p>但不是起习性反应，你会发现你真正地在享受一场球赛。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-64</div>
-  <div class="section-img"><img src="img/ch7-equanimity.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「伴随习性反应的压力而来的快乐不是真正的快乐。」</div></div>
-  <div class="quote"><p>伴随习性反应的压力而来的快乐不是真正的快乐。</p><p>当习性反应停止，紧张自然就会消失无踪，你就能真正开始享受人生。</p><p>问：所以，我可以手舞足蹈，大叫大喊啰？答：是的，以平等心。</p><p>你以平等心手舞足蹈。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-65</div>
-  <div class="section-img"><img src="img/ch7-liberation.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「问：要是我所喜爱的那一队输了，我该怎么办？答：那你就笑着说：“要快乐！”在每一种情况下都要快乐。」</div></div>
-  <div class="quote"><p>问：要是我所喜爱的那一队输了，我该怎么办？答：那你就笑着说：“要快乐！”在每一种情况下都要快乐。</p><p>问：看来这是重点。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-66</div>
-  <div class="section-img"><img src="img/ch7-wisdom.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「时日一久，他们开始有争吵，于是决定要分家，将所有家产平均分配，以各取一半的方式处理家当。」</div></div>
-  <div class="quote"><p>故事：两只戒指 从前有一位富有的老人，死后留下两个儿子。</p><p>兄弟俩按照印度传统的风俗同住在一个屋檐下好一阵子。</p><p>时日一久，他们开始有争吵，于是决定要分家，将所有家产平均分配，以各取一半的方式处理家当。</p><p>但是兄弟俩都均分好后，他们却发现了一包被父亲仔细收藏的东西。</p><p>打开后发现是两只戒指，一只上面镶有一颗值钱的钻石，另一只则是价值仅约数卢比的普通银戒指。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-67</div>
-  <div class="section-img"><img src="img/ch7-insight.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我是长子，自然应由我保存，而你就拿那只银戒指吧！” 弟弟笑着说：“好的！我很高兴有银戒指，但愿钻戒能使你快乐。」</div></div>
-  <div class="quote"><p>一看到钻戒，哥哥立刻就起了贪念，于是告诉弟弟说：“我判断这枚钻戒不是父亲自己挣来的，想必是祖先留下的传家宝，这是父亲之所以将它另外收藏的原因。</p><p>因为是代代相传的传家之宝，就应该继续传下去。</p><p>我是长子，自然应由我保存，而你就拿那只银戒指吧！” 弟弟笑着说：“好的！我很高兴有银戒指，但愿钻戒能使你快乐。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-68</div>
-  <div class="section-img"><img src="img/ch7-anicca.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「弟弟回家后心想：“父亲保存钻戒的理由是可以理解的，但保存这只不值钱的银戒指又是什么道理呢？”于是他仔细检视这枚银戒指，发现上面刻了几个字：“这也将会改变。」</div></div>
-  <div class="quote"><p>”两人分别将戒指戴上手指，就各自回去了。</p><p>弟弟回家后心想：“父亲保存钻戒的理由是可以理解的，但保存这只不值钱的银戒指又是什么道理呢？”于是他仔细检视这枚银戒指，发现上面刻了几个字：“这也将会改变。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-69</div>
-  <div class="section-img"><img src="img/ch7.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「遇到顺境时，哥哥变得趾高气扬，丧失了心态的平衡；遇到逆境时，则变得极度沮丧，同样没有保持心态的平衡。」</div></div>
-  <div class="quote"><p>’”他将这枚戒指又戴在手指上。</p><p>兄弟俩后来都面临到人生际遇的高低起伏。</p><p>遇到顺境时，哥哥变得趾高气扬，丧失了心态的平衡；遇到逆境时，则变得极度沮丧，同样没有保持心态的平衡。</p><p>他变得容易紧张，得了高血压；晚上失眠，开始服用安眠药、镇静剂、强效药，到最后甚至需要使用电击治疗。</p><p>这就是取走钻戒的哥哥。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-70</div>
-  <div class="section-img"><img src="img/ch7-thought.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「”当好运改变时，他笑着说；“嗯，我早知道它终究会改变，果然改变了，没有什么好担心的。」</div></div>
-  <div class="quote"><p>至于那位戴着银戒指的弟弟，当好运来临时，他尽兴享受，不去刻意躲避。</p><p>他享有好运，但他会看着戒指心想：“这也将会改变。</p><p>”当好运改变时，他笑着说；“嗯，我早知道它终究会改变，果然改变了，没有什么好担心的。</p><p>”当遇到逆境时，他同样看着戒指心想：“这也将会改变。</p><p>”他了解逆境也将会改变，而没有悲哀痛哭。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 7-71</div>
-  <div class="section-img"><img src="img/ch7-view.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「他没有失去心的平衡，因此终其一生过着安详快乐的生活。」</div></div>
-  <div class="quote"><p>果然，逆境改变了，过去了。</p><p>他体会到人生中各种际遇是不会永久不变的，所有事物生起之后，必定灭去。</p><p>他没有失去心的平衡，因此终其一生过着安详快乐的生活。</p><p>这就是分得银戒指的弟弟。</p><p>⊙Dhammapada, XXIV. 5(338). ⊙D. 16, Mahā-Parinibbāna Suttanta. ⊙Dhammapada. XX. 4(276). ⊙见S. XLVI(II). vi. 2, Pariyāya Sutta. ⊙S. XII. vii. 62(2), Dutiya Assutavā Sutta; 又见S. XXXVI(II). i. 10, Phassa Mūlaka Sutta. ⊙Dhammapada, XX. 5(277). ⊙S. XXXVI(II). i. 7, Pathama Gelañña Sutta。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
+<div class="reading-layout">
+  <div class="sidebar-l">
+    <div class="sidebar-l-label">本页目录</div>
+    <a class="toc-item" href="#s-7-36">7-36</a><a class="toc-item" href="#s-7-37">7-37</a><a class="toc-item" href="#s-7-38">7-38</a><a class="toc-item" href="#s-7-39">7-39</a><a class="toc-item" href="#s-7-40">7-40</a><a class="toc-item" href="#s-7-41">7-41</a><a class="toc-item" href="#s-7-42">7-42</a><a class="toc-item" href="#s-7-43">7-43</a><a class="toc-item" href="#s-7-44">7-44</a><a class="toc-item" href="#s-7-45">7-45</a><a class="toc-item" href="#s-7-46">7-46</a><a class="toc-item" href="#s-7-47">7-47</a><a class="toc-item" href="#s-7-48">7-48</a><a class="toc-item" href="#s-7-49">7-49</a><a class="toc-item" href="#s-7-50">7-50</a><a class="toc-item" href="#s-7-51">7-51</a><a class="toc-item" href="#s-7-52">7-52</a><a class="toc-item" href="#s-7-53">7-53</a><a class="toc-item" href="#s-7-54">7-54</a><a class="toc-item" href="#s-7-55">7-55</a><a class="toc-item" href="#s-7-56">7-56</a><a class="toc-item" href="#s-7-57">7-57</a><a class="toc-item" href="#s-7-58">7-58</a><a class="toc-item" href="#s-7-59">7-59</a><a class="toc-item" href="#s-7-60">7-60</a><a class="toc-item" href="#s-7-61">7-61</a><a class="toc-item" href="#s-7-62">7-62</a><a class="toc-item" href="#s-7-63">7-63</a><a class="toc-item" href="#s-7-64">7-64</a><a class="toc-item" href="#s-7-65">7-65</a><a class="toc-item" href="#s-7-66">7-66</a><a class="toc-item" href="#s-7-67">7-67</a><a class="toc-item" href="#s-7-68">7-68</a><a class="toc-item" href="#s-7-69">7-69</a><a class="toc-item" href="#s-7-70">7-70</a><a class="toc-item" href="#s-7-71">7-71</a>
+  </div>
+  <div class="main">
+    <div class="reading-section" id="s-7-36">
+  <span class="para-num">&#182; 7-36</span>
+  <div class="section-img"><img src="img/ch7-wisdom.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_36" onclick="toggleBM('7_36')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「因此，内观者了解另一个基本的实相：无我（anattā）——没有一个真实、永恒的“我”。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_36').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_36" src="audio/golden_7_36.mp3" preload="none"></audio>
+  </div>
 </div>
-  <div class="nav"><a class="nb" href="ch7-1.html">← 上一页</a><a class="nb" href="ch8-1.html">下一页 →</a></div>
+  <div class="quote-text-body drop-cap"><p>身体的每一个分子，内心的每一个过程，都在不断变迁。</p><p>除了每个当下之外，别无他物。</p><p>没有可以执著的硬核，没有什么可以叫做“我”或“我所有的”，所谓的“我”只是一个不断变动过程的组合体罢了。</p><p>因此，内观者了解另一个基本的实相：无我（anattā）——没有一个真实、永恒的“我”。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述慧的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-36" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-36',this.value)"></textarea>
+  </div>
 </div>
-<div class="footer"><a href="index.html" style="color:rgba(196,155,91,.3);text-decoration:none;">返回目录</a></div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-37">
+  <span class="para-num">&#182; 7-37</span>
+  <div class="section-img"><img src="img/ch7-insight.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_37" onclick="toggleBM('7_37')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「任何执著“这是我，这是我的”的努力，终将导致不快乐，因为所执著的东西或是这个“我”迟早都会消逝。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_37').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_37" src="audio/golden_7_37.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们如此努力经营的自我，只是一个不断变动的身心过程组合而成的幻象。</p><p>一旦我们深入探索身心，就会了解：没有永远不变的硬核，没有独立于身心过程之外的本体，没有任何东西能不受制于无常的定律。</p><p>只有一个无我的现象，不受控制地改变不停。</p><p>另一个实相也清晰了。</p><p>任何执著“这是我，这是我的”的努力，终将导致不快乐，因为所执著的东西或是这个“我”迟早都会消逝。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-37" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-37',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-38">
+  <span class="para-num">&#182; 7-38</span>
+  <div class="section-img"><img src="img/ch7-anicca.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_38" onclick="toggleBM('7_38')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们了解这一切，不是因为别人如此告诉我们，而是借着观察自己身上的感受，我们亲身体验这些实相。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_38').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_38" src="audio/golden_7_38.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>而执著于任何无常、短暂、幻想以及不可控制的东西都是苦（dukkha）。</p><p>我们了解这一切，不是因为别人如此告诉我们，而是借着观察自己身上的感受，我们亲身体验这些实相。</p><p>平等心 那么我们该如何避免不快乐？如何远离痛苦呢？只要不起习性反应地观察：不要对任何一种体验，生起附着或排斥之心，只是以一颗平等、平衡的心客观地观察每个现象。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-38" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-38',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-39">
+  <span class="para-num">&#182; 7-39</span>
+  <div class="section-img"><img src="img/ch7.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_39" onclick="toggleBM('7_39')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「于是，肉体的疼痛变成心理的，而带来更大的痛苦。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_39').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_39" src="audio/golden_7_39.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>这听起来相当容易，做起来却不然。</p><p>假设我们打算坐一小时，却在十分钟后膝盖就疼痛不已，我们会怎么样？我们会立刻对这疼痛产生厌恶，希望它快点走开。</p><p>但是它非但不走开，反而痛得更厉害。</p><p>于是，肉体的疼痛变成心理的，而带来更大的痛苦。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-39" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-39',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-40">
+  <span class="para-num">&#182; 7-40</span>
+  <div class="section-img"><img src="img/ch7-thought.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_40" onclick="toggleBM('7_40')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「当我们借由亲身体验，了解这道理之后，痛苦就再也不能击倒我们、控制我们。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_40').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_40" src="audio/golden_7_40.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>如果我们能以片刻的时间只观察肉体上的疼痛；或者，暂时脱离“这是我的痛，是我觉得痛”的错觉；或者像医生检查病人的疼痛一样，客观地检视这感受，我们就可以体验到，“痛”的本身是多变的。</p><p>它不会永远持续下去，每一刻都在变化、消失、再生、再灭。</p><p>当我们借由亲身体验，了解这道理之后，痛苦就再也不能击倒我们、控制我们。</p><p>也许它很快就消逝，或者仍旧徘徊不去，但是都已无关紧要。</p><p>因为我们已经学会了以不执著的心来观察它，不会再因这些痛苦而受罪。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-40" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-40',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-41">
+  <span class="para-num">&#182; 7-41</span>
+  <div class="section-img"><img src="img/ch7-view.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_41" onclick="toggleBM('7_41')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「解脱之道 借着培养觉知与维持平等心，我们得以从苦中解脱。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_41').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_41" src="audio/golden_7_41.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>解脱之道 借着培养觉知与维持平等心，我们得以从苦中解脱。</p><p>苦的起因在于对自身实相的无知。</p><p>在这种无知的黑暗中，心对每一种感受生起好恶、贪嗔的反应。</p><p>而每个这样的反应，现在都在制造痛苦，同时也种下未来痛苦的种子。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-41" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-41',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-42">
+  <span class="para-num">&#182; 7-42</span>
+  <div class="section-img"><img src="img/ch7-practice.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_42" onclick="toggleBM('7_42')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「因为在自杀的刹那，心中充满了痛苦及嗔恨，无论来生变成什么，心中仍旧充满痛苦，这样的做法是不可能带来快乐的。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_42').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_42" src="audio/golden_7_42.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>过去，由于我们在无明中的作为，使得生命开始转动，身心的变迁也随之开始。</p><p>那么，是不是自杀就能终止呢？不，这样不能解决问题。</p><p>因为在自杀的刹那，心中充满了痛苦及嗔恨，无论来生变成什么，心中仍旧充满痛苦，这样的做法是不可能带来快乐的。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-42" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-42',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-43">
+  <span class="para-num">&#182; 7-43</span>
+  <div class="section-img"><img src="img/ch7-anatta.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_43" onclick="toggleBM('7_43')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「只要六根存在，就不可避免地会与相对应的六尘产生接触；只要一有接触，就一定会有“感受”生起。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_43').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_43" src="audio/golden_7_43.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们可以挖眼、割舌、削鼻、切耳，但是要如何毁身、灭心呢？更何况毁身、灭心就等于自杀，而自杀是无济于事的。</p><p>那么摧毁一切声音、影像等六根的对象（六尘）不就好了？这是不可能的，因为宇宙间充满无穷尽的事物，我们绝不可能将它们一一消灭。</p><p>只要六根存在，就不可避免地会与相对应的六尘产生接触；只要一有接触，就一定会有“感受”生起。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-43" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-43',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-44">
+  <span class="para-num">&#182; 7-44</span>
+  <div class="section-img"><img src="img/ch7-equanimity.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_44" onclick="toggleBM('7_44')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「这些短暂的、无意识的好恶反应，立刻会被扩大、增强为强烈的贪与嗔，最后变成执取，令我们的现在与未来充满痛苦。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_44').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_44" src="audio/golden_7_44.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>这正是苦的因果之链可以被打破的地方。</p><p>“感受”就是那关键性的一环。</p><p>只要“感受”一起，好恶就随之而来。</p><p>这些短暂的、无意识的好恶反应，立刻会被扩大、增强为强烈的贪与嗔，最后变成执取，令我们的现在与未来充满痛苦。</p><p>我们一而再再而三、机械性地重复这个过程，变成一种盲目的习惯。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-44" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-44',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-45">
+  <span class="para-num">&#182; 7-45</span>
+  <div class="section-img"><img src="img/ch7-liberation.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_45" onclick="toggleBM('7_45')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「” 当因果之链被打破，痛苦也就止息。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_45').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_45" src="audio/golden_7_45.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>借着“内观”的练习，我们培养出觉知每个感受，并且也培养平等心：我们不生起习性反应，只是冷静地检视感受，不起好恶之心，不带贪爱、嗔恨或执著。</p><p>对每个感受，都不再产生新的习性反应，而是产生智慧与洞见：“它是无常的，一定会生起灭去。</p><p>” 当因果之链被打破，痛苦也就止息。</p><p>不再生起新的贪爱、嗔恨的反应，苦的起因也就消失了。</p><p>苦的起因是心念的行为（业），也就是贪爱、嗔恨的盲目反应。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-45" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-45',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-46">
+  <span class="para-num">&#182; 7-46</span>
+  <div class="section-img"><img src="img/ch7-wisdom.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_46" onclick="toggleBM('7_46')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「苦的起因不再出现，我们也就自然停止为自己造苦了。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_46').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_46" src="audio/golden_7_46.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>心能对各种感受念念分明，并且保持平等心，就不会再起贪爱、嗔恨的反应。</p><p>苦的起因不再出现，我们也就自然停止为自己造苦了。</p><p>佛陀曾说： 诸行都是无常。</p><p>若能洞见此理， 即能远离苦厄；此乃净心之道。</p><p>“行”（sankhara）是个很广义的字。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-46" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-46',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-47">
+  <span class="para-num">&#182; 7-47</span>
+  <div class="section-img"><img src="img/ch7-insight.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_47" onclick="toggleBM('7_47')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「当我们借着“内观”的修行，以修慧来观察这个真理时，苦就止息了，因为我们已经远离苦的起因。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_47').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_47" src="audio/golden_7_47.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>心的盲目反应称为“行”，而这种习性反应的后果，也叫做“行”；有其因，必有其果。</p><p>我们在生命中所遭遇的一切，其实都是自己的内心反应所招致的结果。</p><p>因此，最广义地说，“行”是指在这习性反应的世界上，一切被创造、被组合、被形成的东西。</p><p>因此，“诸行无常”是说：无论是身体上的感受，或是心理的变化，宇宙间的万事万物都是变幻无常的。</p><p>当我们借着“内观”的修行，以修慧来观察这个真理时，苦就止息了，因为我们已经远离苦的起因。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-47" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-47',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-48">
+  <span class="para-num">&#182; 7-48</span>
+  <div class="section-img"><img src="img/ch7-anicca.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_48" onclick="toggleBM('7_48')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「通常感受一生起，好恶就随之而来。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_48').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_48" src="audio/golden_7_48.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>也就是说，我们已经放弃了贪爱、嗔恨的习惯。</p><p>这就是解脱之道。</p><p>关键点就在于学会如何不起习性反应，如何不去制造新的“行”。</p><p>通常感受一生起，好恶就随之而来。</p><p>如果我们缺乏觉知，在这瞬间，习性反应就会在心中一再重现、一再增强，而成为贪爱或嗔恨，最后化为一股强烈的情绪，支配我们的意识。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述感受（Vedanā）的重要性。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-48" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-48',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-49">
+  <span class="para-num">&#182; 7-49</span>
+  <div class="section-img"><img src="img/ch7.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_49" onclick="toggleBM('7_49')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们为自己制造痛苦，只因为一时的盲目反应，让自己的现在和未来都痛苦不堪。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_49').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_49" src="audio/golden_7_49.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们被那情绪所控制，无法做出任何正确的判断。</p><p>结果就做出有害的言行，伤害自己和他人。</p><p>我们为自己制造痛苦，只因为一时的盲目反应，让自己的现在和未来都痛苦不堪。</p><p>但是如果在习性反应开始的那一刻，我们能对自己的感受念念分明，我们就可以做主，不让任何习性反应发生或增强。</p><p>我们只去观察感受，而不起喜欢或讨厌的反应。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-49" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-49',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-50">
+  <span class="para-num">&#182; 7-50</span>
+  <div class="section-img"><img src="img/ch7-thought.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_50" onclick="toggleBM('7_50')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「当我们能觉知到身体上的感受，同时又能保持平等心，在那一刻，心就得到自在解脱。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_50').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_50" src="audio/golden_7_50.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>如此一来，感受就无法发展成贪爱或嗔恨，也就无法成为占据我们内心的强烈情绪；它只是生起继而灭去，心始终保持安稳平静。</p><p>我们不仅现在快乐，并能预期未来也会快乐，因为我们不会对感受起习性反应。</p><p>这种不起习性反应的能力是非常可贵的。</p><p>当我们能觉知到身体上的感受，同时又能保持平等心，在那一刻，心就得到自在解脱。</p><p>刚开始内观时，这种自在可能只偶尔发生，其他的时候，心还是照着旧习惯对感受起习性反应，导致贪、嗔和苦的循环。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-50" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-50',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-51">
+  <span class="para-num">&#182; 7-51</span>
+  <div class="section-img"><img src="img/ch7-view.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_51" onclick="toggleBM('7_51')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「问题与回答 问：为什么我们观照全身时必须依一定的先后次序来移动注意力？答：因为你们正在探索身心的整体实相。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_51').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_51" src="audio/golden_7_51.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>但是经由不断的练习，短暂的片刻，会变成几秒、几分钟，直到最后，起习性反应的老习惯便会被打破，而心能始终念念分明地保持安详。</p><p>这就是止息烦恼的方法，也是我们如何止息自己痛苦的方法。</p><p>问题与回答 问：为什么我们观照全身时必须依一定的先后次序来移动注意力？答：因为你们正在探索身心的整体实相。</p><p>为了达到这个目的，你们必须培养一种能力，以便能感觉身体的每一个部位；不应该有任何部位的感受是空白的。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-51" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-51',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-52">
+  <span class="para-num">&#182; 7-52</span>
+  <div class="section-img"><img src="img/ch7-practice.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_52" onclick="toggleBM('7_52')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「而你们也必须发展出能观察所有各种感受的能力。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_52').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_52" src="audio/golden_7_52.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>而你们也必须发展出能观察所有各种感受的能力。</p><p>佛陀描述这个练习方法：“在身体的每一处，只要是体内有生命的部位，每个人都能经验到各种感受。</p><p>”假使你让你的专注力随意从一个部位转移到另一个部位，从一个感受跳到另一个感受，很自然地，你的注意力就只会停留在有较强烈感受的部位，而忽略了身体的某些部位，如此你将不能学到如何观察细微、不明显的感受。</p><p>你的观察力将只是局部的、不完全的、表面的，因此，一定要有次序地移动注意力。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-52" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-52',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-53">
+  <span class="para-num">&#182; 7-53</span>
+  <div class="section-img"><img src="img/ch7-anatta.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_53" onclick="toggleBM('7_53')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「在这种情形下，你要马上放弃整个体验，重新来过，先用一段时间来观察呼吸。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_53').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_53" src="audio/golden_7_53.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>答：你可以自己做测试。</p><p>假使你不能确定你所感觉到的感受是真的，你可以给自己两三个指令、自我暗示。</p><p>假如你发现感受可以依照指令而改变的话，那么你就知道，这些感受不是真的。</p><p>在这种情形下，你要马上放弃整个体验，重新来过，先用一段时间来观察呼吸。</p><p>如果你发现你没有办法控制你的感受，你的感受并不会因你的意志而改变，那么就不要再怀疑，而应该相信这种体验是真实的。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-53" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-53',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-54">
+  <span class="para-num">&#182; 7-54</span>
+  <div class="section-img"><img src="img/ch7-equanimity.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_54" onclick="toggleBM('7_54')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「问：假如这些感受是真实的，为何在日常生活中，我们感觉不到呢？答：在潜意识的层次上你有感觉到的。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_54').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_54" src="audio/golden_7_54.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>问：假如这些感受是真实的，为何在日常生活中，我们感觉不到呢？答：在潜意识的层次上你有感觉到的。</p><p>虽然在意识的层次没有觉察到，但是在每分每秒中，潜意识能感觉到身体的各种感受，而且生起习性反应。</p><p>这个过程，每天二十四小时都在进行着。</p><p>经由内观的练习，你可以打破意识与潜意识之间的隔阂。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述慧的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-54" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-54',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-55">
+  <span class="para-num">&#182; 7-55</span>
+  <div class="section-img"><img src="img/ch7-liberation.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_55" onclick="toggleBM('7_55')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「当你只是观察而不起任何习性反应，很自然地，你的心就会开始穿透疼痛的表面实相，也就是瞬间生起又灭去的振动。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_55').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_55" src="audio/golden_7_55.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>你变得能觉察到在身心结构内所发生的每件事，也能觉察到你所经验到的每件事。</p><p>问：刻意让自己去感觉身体上的疼痛——这听起来好像是自虐狂。</p><p>答：假如你只被要求去体验疼痛，那么那确实是自虐狂，但是现在是要你客观地观察疼痛。</p><p>当你只是观察而不起任何习性反应，很自然地，你的心就会开始穿透疼痛的表面实相，也就是瞬间生起又灭去的振动。</p><p>当你能经验到那个微细的实相，疼痛就不能主宰你了。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-55" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-55',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-56">
+  <span class="para-num">&#182; 7-56</span>
+  <div class="section-img"><img src="img/ch7-wisdom.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_56" onclick="toggleBM('7_56')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「你是自己的主人，你就从疼痛中解脱出来了。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_56').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_56" src="audio/golden_7_56.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>你是自己的主人，你就从疼痛中解脱出来了。</p><p>问：但是，疼痛可能是一个信号，告诉我们身体某部位的血液供应已被切断。</p><p>若忽略这种信号，是明智的吗？答：喔，我们早已发现这种练习并不会带来伤害；假使会的话，我们就不会推荐它了。</p><p>成千上万的人都曾经练习过这个修行方法。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-56" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-56',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-57">
+  <span class="para-num">&#182; 7-57</span>
+  <div class="section-img"><img src="img/ch7-insight.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_57" onclick="toggleBM('7_57')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「问：要练习内观，是否可以经由观察六种感官（六根）中的任何一种，例如，观察眼睛与影像的接触，或耳朵与声音的接触？答：当然可以。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_57').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_57" src="audio/golden_7_57.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我从没有听说过有任何人，在适当的练习下，会伤害到自己。</p><p>一般常见的经验是，身体会变得越来越柔软、有弹性。</p><p>当你们学会以平衡的心去面对它时，疼痛就会消退。</p><p>问：要练习内观，是否可以经由观察六种感官（六根）中的任何一种，例如，观察眼睛与影像的接触，或耳朵与声音的接触？答：当然可以。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述慧的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-57" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-57',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-58">
+  <span class="para-num">&#182; 7-58</span>
+  <div class="section-img"><img src="img/ch7-anicca.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_58" onclick="toggleBM('7_58')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「但是那种观察仍然要有对感受的觉知。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_58').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_58" src="audio/golden_7_58.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>但是那种观察仍然要有对感受的觉知。</p><p>每当六个感官——眼、耳、鼻、舌、身、意中的任何一个产生接触时，就会产生一种感受。</p><p>假使你没有觉察到感受的存在，你就错过了习性反应开始产生的关键点。</p><p>就大部分情形而言，感官的接触只是间歇性的。</p><p>有时候，你的耳朵会听到声音，有时候听不到。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述感受（Vedanā）的重要性。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-58" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-58',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-59">
+  <span class="para-num">&#182; 7-59</span>
+  <div class="section-img"><img src="img/ch7.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_59" onclick="toggleBM('7_59')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「正因为如此，观察感受是经验无常这个事实最容易、最鲜明的方法。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_59').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_59" src="audio/golden_7_59.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>然而，在最深的层次上，每分每秒都有心与身的接触，不断地生起感受。</p><p>正因为如此，观察感受是经验无常这个事实最容易、最鲜明的方法。</p><p>你要企图用其他感官观察之前，应当先熟练此法。</p><p>问：假如我们只是就所发生的每件事，如实地接受与观察，怎么会有进步呢？答：进步的评量是要根据你是否培养平等心而定。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-59" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-59',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-60">
+  <span class="para-num">&#182; 7-60</span>
+  <div class="section-img"><img src="img/ch7-thought.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_60" onclick="toggleBM('7_60')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「但是假如你一直保持平等心，你确实在法的路上会有所进步。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_60').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_60" src="audio/golden_7_60.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>除了平等心，你没有其他实在的选择，因为你不能改变感受，也不能制造感受。</p><p>有什么感受，就是什么感受，也许是愉悦的，也许是不愉悦的；也许是这类的，也许是那类的。</p><p>但是假如你一直保持平等心，你确实在法的路上会有所进步。</p><p>你已经打破了生起习性反应的旧习性。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述感受（Vedanā）的重要性。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-60" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-60',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-61">
+  <span class="para-num">&#182; 7-61</span>
+  <div class="section-img"><img src="img/ch7-view.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_61" onclick="toggleBM('7_61')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「答：当日常生活中有问题产生的时候，花一点时间，以平衡的心去观察自己的感受。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_61').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_61" src="audio/golden_7_61.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>答：当日常生活中有问题产生的时候，花一点时间，以平衡的心去观察自己的感受。</p><p>心是冷静与平衡的时候，不管做什么决定，都是好的。</p><p>心不平衡的时候，所做的任何决定都只不过是一种习性反应。</p><p>你必须学会把生活中的反应模式，由负面的习性反应改为正面的行动。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-61" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-61',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-62">
+  <span class="para-num">&#182; 7-62</span>
+  <div class="section-img"><img src="img/ch7-practice.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_62" onclick="toggleBM('7_62')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「问：今天我感觉身体某一个迟钝部位，当感受出现时，我的心为之一震，那种感觉就像打了一支全垒打。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_62').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_62" src="audio/golden_7_62.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>答：是的，你必须有所行动。</p><p>生活就是要有所行动，你不应该变得懒散不动。</p><p>但是要用一颗平衡的心来采取行动。</p><p>问：今天我感觉身体某一个迟钝部位，当感受出现时，我的心为之一震，那种感觉就像打了一支全垒打。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述感受（Vedanā）的重要性。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-62" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-62',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-63">
+  <span class="para-num">&#182; 7-63</span>
+  <div class="section-img"><img src="img/ch7-anatta.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_63" onclick="toggleBM('7_63')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「”但是，回到现实生活中，我怀疑我怎么可能去看棒球或足球比赛，而不产生任何习性反应？答：你会有正面的行动。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_63').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_63" src="audio/golden_7_63.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>”然后我想到：“喔，不，我不该有这样的习性反应。</p><p>”但是，回到现实生活中，我怀疑我怎么可能去看棒球或足球比赛，而不产生任何习性反应？答：你会有正面的行动。</p><p>即使看足球比赛时，你也会有正面的行动。</p><p>但不是起习性反应，你会发现你真正地在享受一场球赛。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-63" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-63',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-64">
+  <span class="para-num">&#182; 7-64</span>
+  <div class="section-img"><img src="img/ch7-equanimity.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_64" onclick="toggleBM('7_64')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「伴随习性反应的压力而来的快乐不是真正的快乐。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_64').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_64" src="audio/golden_7_64.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>伴随习性反应的压力而来的快乐不是真正的快乐。</p><p>当习性反应停止，紧张自然就会消失无踪，你就能真正开始享受人生。</p><p>问：所以，我可以手舞足蹈，大叫大喊啰？答：是的，以平等心。</p><p>你以平等心手舞足蹈。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-64" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-64',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-65">
+  <span class="para-num">&#182; 7-65</span>
+  <div class="section-img"><img src="img/ch7-liberation.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_65" onclick="toggleBM('7_65')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「问：要是我所喜爱的那一队输了，我该怎么办？答：那你就笑着说：“要快乐！”在每一种情况下都要快乐。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_65').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_65" src="audio/golden_7_65.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>问：要是我所喜爱的那一队输了，我该怎么办？答：那你就笑着说：“要快乐！”在每一种情况下都要快乐。</p><p>问：看来这是重点。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-65" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-65',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-66">
+  <span class="para-num">&#182; 7-66</span>
+  <div class="section-img"><img src="img/ch7-wisdom.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_66" onclick="toggleBM('7_66')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「时日一久，他们开始有争吵，于是决定要分家，将所有家产平均分配，以各取一半的方式处理家当。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_66').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_66" src="audio/golden_7_66.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>故事：两只戒指 从前有一位富有的老人，死后留下两个儿子。</p><p>兄弟俩按照印度传统的风俗同住在一个屋檐下好一阵子。</p><p>时日一久，他们开始有争吵，于是决定要分家，将所有家产平均分配，以各取一半的方式处理家当。</p><p>但是兄弟俩都均分好后，他们却发现了一包被父亲仔细收藏的东西。</p><p>打开后发现是两只戒指，一只上面镶有一颗值钱的钻石，另一只则是价值仅约数卢比的普通银戒指。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-66" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-66',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-67">
+  <span class="para-num">&#182; 7-67</span>
+  <div class="section-img"><img src="img/ch7-insight.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_67" onclick="toggleBM('7_67')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我是长子，自然应由我保存，而你就拿那只银戒指吧！” 弟弟笑着说：“好的！我很高兴有银戒指，但愿钻戒能使你快乐。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_67').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_67" src="audio/golden_7_67.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>一看到钻戒，哥哥立刻就起了贪念，于是告诉弟弟说：“我判断这枚钻戒不是父亲自己挣来的，想必是祖先留下的传家宝，这是父亲之所以将它另外收藏的原因。</p><p>因为是代代相传的传家之宝，就应该继续传下去。</p><p>我是长子，自然应由我保存，而你就拿那只银戒指吧！” 弟弟笑着说：“好的！我很高兴有银戒指，但愿钻戒能使你快乐。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-67" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-67',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-68">
+  <span class="para-num">&#182; 7-68</span>
+  <div class="section-img"><img src="img/ch7-anicca.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_68" onclick="toggleBM('7_68')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「弟弟回家后心想：“父亲保存钻戒的理由是可以理解的，但保存这只不值钱的银戒指又是什么道理呢？”于是他仔细检视这枚银戒指，发现上面刻了几个字：“这也将会改变。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_68').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_68" src="audio/golden_7_68.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>”两人分别将戒指戴上手指，就各自回去了。</p><p>弟弟回家后心想：“父亲保存钻戒的理由是可以理解的，但保存这只不值钱的银戒指又是什么道理呢？”于是他仔细检视这枚银戒指，发现上面刻了几个字：“这也将会改变。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-68" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-68',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-69">
+  <span class="para-num">&#182; 7-69</span>
+  <div class="section-img"><img src="img/ch7.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_69" onclick="toggleBM('7_69')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「遇到顺境时，哥哥变得趾高气扬，丧失了心态的平衡；遇到逆境时，则变得极度沮丧，同样没有保持心态的平衡。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_69').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_69" src="audio/golden_7_69.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>’”他将这枚戒指又戴在手指上。</p><p>兄弟俩后来都面临到人生际遇的高低起伏。</p><p>遇到顺境时，哥哥变得趾高气扬，丧失了心态的平衡；遇到逆境时，则变得极度沮丧，同样没有保持心态的平衡。</p><p>他变得容易紧张，得了高血压；晚上失眠，开始服用安眠药、镇静剂、强效药，到最后甚至需要使用电击治疗。</p><p>这就是取走钻戒的哥哥。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-69" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-69',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-70">
+  <span class="para-num">&#182; 7-70</span>
+  <div class="section-img"><img src="img/ch7-thought.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_70" onclick="toggleBM('7_70')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「”当好运改变时，他笑着说；“嗯，我早知道它终究会改变，果然改变了，没有什么好担心的。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_70').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_70" src="audio/golden_7_70.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>至于那位戴着银戒指的弟弟，当好运来临时，他尽兴享受，不去刻意躲避。</p><p>他享有好运，但他会看着戒指心想：“这也将会改变。</p><p>”当好运改变时，他笑着说；“嗯，我早知道它终究会改变，果然改变了，没有什么好担心的。</p><p>”当遇到逆境时，他同样看着戒指心想：“这也将会改变。</p><p>”他了解逆境也将会改变，而没有悲哀痛哭。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述慧的训练的核心教导。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-70" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-70',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-7-71">
+  <span class="para-num">&#182; 7-71</span>
+  <div class="section-img"><img src="img/ch7-view.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-7_71" onclick="toggleBM('7_71')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「他没有失去心的平衡，因此终其一生过着安详快乐的生活。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-7_71').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-7_71" src="audio/golden_7_71.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>果然，逆境改变了，过去了。</p><p>他体会到人生中各种际遇是不会永久不变的，所有事物生起之后，必定灭去。</p><p>他没有失去心的平衡，因此终其一生过着安详快乐的生活。</p><p>这就是分得银戒指的弟弟。</p><p>⊙<span class="gloss-term" onclick="showGloss('Dhamma')">Dhamma<span class="gloss-tip">法</span></span>pada, XXIV. 5(338). ⊙D. 16, Mahā-Parinibbāna Suttanta. ⊙<span class="gloss-term" onclick="showGloss('Dhamma')">Dhamma<span class="gloss-tip">法</span></span>pada. XX. 4(276). ⊙见S. XLVI(II). vi. 2, Pariyāya Sutta. ⊙S. XII. vii. 62(2), Dutiya Assutavā Sutta; 又见S. XXXVI(II). i. 10, Phassa Mūlaka Sutta. ⊙<span class="gloss-term" onclick="showGloss('Dhamma')">Dhamma<span class="gloss-tip">法</span></span>pada, XX. 5(277). ⊙S. XXXVI(II). i. 7, Pathama Gelañña Sutta。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。讲述慧的训练——正思维、正见。通过修习内观（Vipassanā），亲身体验无常（Anicca）、无我（Anattā）和苦（Dukkha）的实相。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-7-71" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_7-71',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+    <div class="nav"><a class="nb" href="ch7-1.html">← 上一页</a><a class="nb" href="ch8-1.html">下一页 →</a></div>
+  </div>
+  <div class="sidebar-r">
+    <div class="sidebar-r-label">名词释义</div>
+    <div class="gloss-item" id="gloss-Vipassanā">
+  <div class="gloss-seal">内观</div>
+  <div class="gloss-pali">Vipassanā</div>
+  <div class="gloss-desc">如实观察身心实相的方法</div>
+  <div class="gloss-goenka">葛印卡解说：葛印卡老师教导的内观法，强调通过观察自然的呼吸和身体感受，了知无常、苦、无我的实相。</div>
+</div><div class="gloss-item" id="gloss-Sankhāra">
+  <div class="gloss-seal">习性反应</div>
+  <div class="gloss-pali">Sankhāra</div>
+  <div class="gloss-desc">心的习性反应模式</div>
+  <div class="gloss-goenka">葛印卡解说：内观的目的就是打破这种无意识的习性反应模式，获得心灵的自由。</div>
+</div><div class="gloss-item" id="gloss-Anicca">
+  <div class="gloss-seal">无常</div>
+  <div class="gloss-pali">Anicca</div>
+  <div class="gloss-desc">一切现象不断生灭变化</div>
+  <div class="gloss-goenka">葛印卡解说：通过亲身体验身心现象的无常，自然放下执着。</div>
+</div><div class="gloss-item" id="gloss-Anattā">
+  <div class="gloss-seal">无我</div>
+  <div class="gloss-pali">Anattā</div>
+  <div class="gloss-desc">没有永恒不变的自我</div>
+  <div class="gloss-goenka">葛印卡解说：通过观察身心的无常变化，直接体验到"无我"的实相，从而破除我执。</div>
+</div><div class="gloss-item" id="gloss-Dhamma">
+  <div class="gloss-seal">法</div>
+  <div class="gloss-pali">Dhamma</div>
+  <div class="gloss-desc">自然法则、佛陀的教导</div>
+  <div class="gloss-goenka">葛印卡解说：Dhamma 是普遍适用的自然法则，无关宗教派别。</div>
+</div><div class="gloss-item" id="gloss-Kamma">
+  <div class="gloss-seal">业</div>
+  <div class="gloss-pali">Kamma</div>
+  <div class="gloss-desc">有意图的行为及其果报</div>
+  <div class="gloss-goenka">葛印卡解说：当下的觉知可以切断旧的习性反应，不再造作新的业。</div>
+</div><div class="gloss-item" id="gloss-Nibbāna">
+  <div class="gloss-seal">涅槃</div>
+  <div class="gloss-pali">Nibbāna</div>
+  <div class="gloss-desc">贪嗔痴的彻底止息</div>
+  <div class="gloss-goenka">葛印卡解说：涅槃不是死后才能达到的境界，而是在此生就可以亲证的。</div>
+</div><div class="gloss-item" id="gloss-Vedanā">
+  <div class="gloss-seal">受/感受</div>
+  <div class="gloss-pali">Vedanā</div>
+  <div class="gloss-desc">身体上的感受</div>
+  <div class="gloss-goenka">葛印卡解说：感受是内观修行的关键。观察感受而不起反应，就能从痛苦中解脱。</div>
+</div><div class="gloss-item" id="gloss-Anapana">
+  <div class="gloss-seal">观呼吸</div>
+  <div class="gloss-pali">Anapana</div>
+  <div class="gloss-desc">观察自然呼吸的方法</div>
+  <div class="gloss-goenka">葛印卡解说：内观课程前三天半练习观呼吸，以培养心的专注力。</div>
+</div><div class="gloss-item" id="gloss-Sīla">
+  <div class="gloss-seal">戒</div>
+  <div class="gloss-pali">Sīla</div>
+  <div class="gloss-desc">道德规范</div>
+  <div class="gloss-goenka">葛印卡解说：戒是修行的基础，包括不杀生、不偷盗、不邪淫、不妄语、不饮酒。</div>
+</div><div class="gloss-item" id="gloss-Samādhi">
+  <div class="gloss-seal">定</div>
+  <div class="gloss-pali">Samādhi</div>
+  <div class="gloss-desc">心的专注集中</div>
+  <div class="gloss-goenka">葛印卡解说：通过观呼吸培养心的专注力，使心成为观察自身实相的有力工具。</div>
+</div><div class="gloss-item" id="gloss-Paññā">
+  <div class="gloss-seal">慧</div>
+  <div class="gloss-pali">Paññā</div>
+  <div class="gloss-desc">智慧、洞见</div>
+  <div class="gloss-goenka">葛印卡解说：通过内观修习，亲身体验无常、苦、无我的实相，这就是智慧。</div>
+</div><div class="gloss-item" id="gloss-Rūpa">
+  <div class="gloss-seal">色/物质</div>
+  <div class="gloss-pali">Rūpa</div>
+  <div class="gloss-desc">物质现象</div>
+  <div class="gloss-goenka">葛印卡解说：色法由四大元素及其衍生物质组成，不断生灭变化。</div>
+</div><div class="gloss-item" id="gloss-Nāma">
+  <div class="gloss-seal">名/心</div>
+  <div class="gloss-pali">Nāma</div>
+  <div class="gloss-desc">心理现象</div>
+  <div class="gloss-goenka">葛印卡解说：心法包括识、想、受、行四种运作过程。</div>
+</div>
+    <div style="padding:12px;font-size:10px;color:rgba(234,227,210,.2);line-height:1.5;font-family:system-ui,sans-serif;">点击正文中带下划线的术语，查看详细释义</div>
+  </div>
+</div>
+<div class="mobile-bar">
+  <div class="mb-item" onclick="document.querySelector('.sidebar-l').classList.toggle('show')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span>目录</span>
+  </div>
+  <div class="mb-item" onclick="document.querySelector('.sidebar-r').classList.toggle('show')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <span>术语</span>
+  </div>
+  <div class="mb-item" onclick="cycleFontSize()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    <span>字号</span>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><span class="lightbox-close">&times;</span><img id="lightbox-img" src=""></div>
+<div class="key-hint" id="key-hint">&#x2190; &#x2192; 键盘翻页</div>
+<div class="footer"><a href="index.html">返回目录</a></div>
+<div class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</div>
+<script>
+var _S=function(){var h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('progress-fill').style.width=(window.scrollY/h)*100+'%';document.getElementById('back-top').classList.toggle('show',window.scrollY>300);var s=document.querySelectorAll('.reading-section'),t=document.querySelectorAll('.toc-item'),c='';s.forEach(function(x){x.classList.toggle('current',x.getBoundingClientRect().top<200&&x.getBoundingClientRect().bottom>0);if(x.getBoundingClientRect().top<200)c=x.id});t.forEach(function(x){x.style.color=x.getAttribute('href')==='#'+c?'#C49B5B':'rgba(234,227,210,.4)'});localStorage.setItem('vipassana_sp_'+window.location.href.split('/').pop(),window.scrollY);};window.addEventListener('scroll',_S);_S();
+(function(){var k='vipassana_sp_'+window.location.href.split('/').pop();var p=localStorage.getItem(k);if(p)setTimeout(function(){window.scrollTo(0,parseInt(p))},100);})();
+document.body.classList.add('page-fade');
+setTimeout(function(){document.getElementById('key-hint').classList.add('show');setTimeout(function(){document.getElementById('key-hint').classList.remove('show')},4000);},1000);
+document.addEventListener('keydown',function(e){var l=document.querySelectorAll('.nb');if(e.key==='ArrowRight'&&l[1]&&l[1].href)window.location.href=l[1].href;if(e.key==='ArrowLeft'&&l[0]&&l[0].href&&!l[0].classList.contains('nb-d'))window.location.href=l[0].href;});
+var _z=['14px','16px','18px','20px'],_i=1;function cycleFontSize(){_i=(_i+1)%_z.length;document.querySelector('.main').style.fontSize=_z[_i];localStorage.setItem('vipassana_fs',_z[_i]);}var _s=localStorage.getItem('vipassana_fs');if(_s){_i=_z.indexOf(_s);if(_i<0)_i=1;document.querySelector('.main').style.fontSize=_s;}
+var _m=document.querySelector('.header-mode');_m&&_m.addEventListener('click',function(){document.body.classList.toggle('reading-mode');localStorage.setItem('vipassana_rm',document.body.classList.contains('reading-mode'));});if(localStorage.getItem('vipassana_rm')==='true')document.body.classList.add('reading-mode');
+localStorage.setItem('vipassana_lp',window.location.href.split('/').pop());
+function showGloss(t){var e=document.getElementById('gloss-'+t);if(e){e.classList.add('highlight');e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){e.classList.remove('highlight')},3000);}}
+function openLightbox(s){document.getElementById('lightbox-img').src=s;document.getElementById('lightbox').classList.add('show');}
+function toggleBM(id){var e=document.getElementById('bm-'+id);e.classList.toggle('active');var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');var i=b.indexOf(id);if(i>=0)b.splice(i,1);else b.push(id);localStorage.setItem('vipassana_bm',JSON.stringify(b));e.innerHTML=e.classList.contains('active')?'\u2605':'\u2606';}
+(function(){var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');b.forEach(function(id){var e=document.getElementById('bm-'+id);if(e){e.classList.add('active');e.innerHTML='\u2605';}});})();
+(function(){var n=document.querySelectorAll('[id^=note-]');n.forEach(function(e){var v=localStorage.getItem('vipassana_note_'+e.id.replace('note-',''));if(v)e.value=v;});})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/vipassana/sw.js');
+var nl=document.querySelectorAll('.nb');if(nl[1]&&nl[1].href){var l=document.createElement('link');l.rel='prefetch';l.href=nl[1].href;document.head.appendChild(l);}
+
+</script>
 </body>
 </html>

@@ -1,173 +1,792 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>第9章 目标（上） — 内观</title><style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>第9章 目标（上） — 内观——葛印卡的解脱之道</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-text-size-adjust:100%; }
 body { font-family:'Cormorant Garamond','Noto Serif SC','STSong','Georgia',serif; background:#131B18; color:#E6E1DA; line-height:1.9; font-size:clamp(17px,3.5vw,18px); -webkit-font-smoothing:antialiased; letter-spacing:.03em; }
+.progress { position:fixed; top:0; left:0; width:100%; height:2px; z-index:100; }
+.progress-fill { height:100%; background:linear-gradient(90deg,#C49B5B,#9B4B38); width:0%; transition:width .1s; }
 .header { position:sticky; top:0; z-index:50; background:rgba(19,27,24,.92); backdrop-filter:blur(12px); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(196,155,91,.12); }
 .header a { color:rgba(234,227,210,.5); text-decoration:none; font-size:12px; font-family:system-ui,sans-serif; }
 .header a:hover { color:#C49B5B; }
 .header-title { color:rgba(234,227,210,.3); font-size:11px; font-family:system-ui,sans-serif; }
-.container { max-width:680px; margin:0 auto; padding:16px 14px 40px; }
-.section { margin-bottom:32px; padding:12px; border-radius:6px; }
-.para-num { font-size:10px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; opacity:.6; }
-.section-img { margin-bottom:12px; }
-.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); }
-.section-head { font-size:clamp(15px,2.6vw,18px); font-weight:500; color:#E6E1DA; margin-bottom:10px; }
-.quote { border-left:2px solid rgba(196,155,91,.3); padding:8px 12px; margin-bottom:10px; font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.8); line-height:1.85; }
-.quote p { margin-bottom:6px; }
-.quote p:last-child { margin-bottom:0; }
-.annot { font-size:clamp(13px,2.5vw,15px); color:rgba(234,227,210,.6); line-height:1.8; }
-.annot-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:4px; font-family:system-ui,sans-serif; }
-.golden { background:rgba(13,20,18,.6); border-left:2px solid #C49B5B; padding:10px 14px; margin-bottom:10px; border-radius:0 4px 4px 0; }
-.golden-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:3px; font-family:system-ui,sans-serif; }
-.golden-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; }
-.nav { display:flex; gap:8px; margin-top:24px; }
-.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:14px; border:1px solid rgba(196,155,91,.12); min-height:48px; font-family:system-ui,sans-serif; }
-.nb:hover { border-color:#C49B5B; color:#C49B5B; }
+.reading-layout { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:220px 1fr 260px; gap:0; min-height:100vh; }
+@media (max-width:960px) { .reading-layout { grid-template-columns:1fr; } .sidebar-l,.sidebar-r { display:none; } }
+.sidebar-l { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-right:1px solid rgba(196,155,91,.12); }
+.sidebar-l-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.toc-item { display:block; padding:6px 10px; font-size:12px; color:rgba(234,227,210,.4); text-decoration:none; border-radius:4px; transition:all .2s; margin-bottom:2px; }
+.toc-item:hover { color:#C49B5B; background:rgba(196,155,91,.06); }
+.sidebar-r { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-left:1px solid rgba(196,155,91,.12); }
+.sidebar-r-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.gloss-item { background:rgba(255,255,255,.02); border-radius:6px; padding:12px; margin-bottom:8px; border:1px solid rgba(196,155,91,.12); }
+.gloss-item.highlight { background:rgba(196,155,91,.06); border-color:#C49B5B; }
+.gloss-seal { display:inline-block; background:#9B4B38; color:#fff; font-size:9px; padding:2px 8px; border-radius:3px; margin-bottom:4px; font-family:system-ui,sans-serif; }
+.gloss-pali { font-size:13px; color:#C49B5B; margin-bottom:4px; font-style:italic; }
+.gloss-desc { font-size:11px; color:rgba(234,227,210,.6); line-height:1.5; margin-bottom:4px; }
+.gloss-goenka { font-size:10px; color:rgba(196,155,91,.5); line-height:1.4; padding-top:4px; border-top:1px solid rgba(196,155,91,.12); }
+.main { padding:32px 24px 60px; max-width:700px; margin:0 auto; width:100%; }
+@media (max-width:960px) { .main { padding:20px 14px 80px; } }
+.reading-section { margin-bottom:40px; scroll-margin-top:60px; transition:background .3s; padding:12px; border-radius:6px; margin-left:-12px; margin-right:-12px; }
+.reading-section.current { background:rgba(196,155,91,.04); border:1px solid rgba(196,155,91,.08); }
+.para-num { font-size:11px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; display:block; opacity:.6; }
+.section-img { margin-bottom:14px; }
+.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); cursor:pointer; transition:opacity .3s; }
+.section-img img:hover { opacity:.85; }
+.drop-cap p:first-child:first-letter { font-size:3.2em; float:left; line-height:.8; margin-right:8px; color:#C49B5B; font-family:'Cormorant Garamond','Georgia',serif; font-weight:400; }
+.quote-text-body { font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.85); line-height:1.9; }
+.quote-text-body p { margin-bottom:10px; text-indent:2em; }
+.quote-text-body p:first-child { text-indent:0; }
+.gloss-term { border-bottom:1px dashed #C49B5B; cursor:help; position:relative; color:rgba(196,155,91,.8); }
+.gloss-tip { display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#1A2421; border:1px solid #C49B5B; border-radius:4px; padding:4px 8px; font-size:10px; color:#C49B5B; white-space:nowrap; z-index:10; font-family:system-ui,sans-serif; }
+.gloss-term:hover .gloss-tip { display:block; }
+.quote-block { background:#0D1412; border-left:2px solid #C49B5B; padding:16px 18px; margin:16px 0; border-radius:0 6px 6px 0; position:relative; }
+.quote-line { width:30px; height:1px; background:linear-gradient(90deg,#C49B5B,transparent); margin-bottom:10px; }
+.quote-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; margin-bottom:10px; }
+.quote-audio { display:flex; align-items:center; gap:8px; }
+.audio-btn { display:flex; align-items:center; gap:6px; background:rgba(196,155,91,.08); border:1px solid rgba(196,155,91,.2); border-radius:20px; padding:6px 14px; color:#C49B5B; font-size:11px; font-family:system-ui,sans-serif; cursor:pointer; transition:all .3s; }
+.audio-btn:hover { background:rgba(196,155,91,.15); }
+.bookmark-btn { position:absolute; top:12px; right:12px; cursor:pointer; font-size:16px; opacity:.3; transition:all .3s; }
+.bookmark-btn:hover { opacity:1; }
+.bookmark-btn.active { opacity:1; color:#C49B5B; text-shadow:0 0 8px rgba(196,155,91,.4); }
+.annot-section { margin-top:12px; }
+.annot-content { padding:12px 14px; background:rgba(255,255,255,.02); border-radius:6px; border:1px solid rgba(196,155,91,.12); font-size:clamp(12px,2.4vw,14px); color:rgba(234,227,210,.6); line-height:1.7; }
+.note-section { margin-top:8px; }
+.note-toggle { font-size:10px; color:rgba(196,155,91,.4); cursor:pointer; font-family:system-ui,sans-serif; }
+.note-toggle:hover { color:#C49B5B; }
+.note-textarea { display:none; width:100%; margin-top:6px; padding:8px; background:rgba(255,255,255,.03); border:1px solid rgba(196,155,91,.12); border-radius:4px; color:#E6E1DA; font-size:12px; font-family:system-ui,sans-serif; resize:vertical; min-height:40px; outline:none; }
+.note-textarea:focus { border-color:#C49B5B; }
+.lotus-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:24px 0; opacity:.15; }
+.lotus-divider svg { width:20px; height:20px; }
+.lotus-divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,#C49B5B,transparent); }
+.nav { display:flex; gap:8px; margin-top:32px; }
+.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px 18px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:clamp(13px,2.4vw,15px); border:1px solid rgba(196,155,91,.12); transition:all .3s; min-height:48px; font-family:system-ui,sans-serif; }
+.nb:hover { border-color:#C49B5B; color:#C49B5B; background:rgba(196,155,91,.06); }
 .nb-d { visibility:hidden; }
-.footer { text-align:center; padding:20px; color:rgba(234,227,210,.15); font-size:11px; }
-</style></head>
+.header-mode { cursor:pointer; opacity:.4; }
+.header-mode:hover { opacity:.8; }
+.mobile-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(19,27,24,.9); backdrop-filter:blur(12px); padding:8px 16px; border-top:1px solid rgba(196,155,91,.12); justify-content:space-around; }
+@media (max-width:960px) { .mobile-bar { display:flex; } }
+.mb-item { display:flex; flex-direction:column; align-items:center; gap:2px; color:rgba(234,227,210,.4); font-size:9px; font-family:system-ui,sans-serif; cursor:pointer; }
+.mb-item:hover { color:#C49B5B; }
+.footer { text-align:center; padding:24px 16px 40px; color:rgba(234,227,210,.15); font-size:clamp(10px,1.6vw,11px); }
+.footer a { color:rgba(196,155,91,.3); text-decoration:none; }
+.key-hint { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:30; background:rgba(19,27,24,.8); backdrop-filter:blur(8px); border:1px solid rgba(196,155,91,.1); border-radius:20px; padding:6px 16px; font-size:10px; color:rgba(234,227,210,.3); font-family:system-ui,sans-serif; opacity:0; transition:opacity .5s; pointer-events:none; }
+.key-hint.show { opacity:1; }
+.back-top { position:fixed; bottom:80px; right:16px; z-index:40; width:40px; height:40px; border-radius:50%; background:rgba(196,155,91,.12); border:1px solid rgba(196,155,91,.2); color:#C49B5B; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:all .3s; font-size:18px; }
+.back-top.show { opacity:1; }
+.back-top:hover { background:rgba(196,155,91,.2); }
+.lightbox { display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.92); cursor:zoom-out; }
+.lightbox.show { display:flex; align-items:center; justify-content:center; }
+.lightbox img { max-width:90vw; max-height:90vh; border-radius:6px; }
+.lightbox-close { position:absolute; top:16px; right:20px; color:rgba(255,255,255,.5); font-size:28px; cursor:pointer; }
+.reading-mode .sidebar-l, .reading-mode .sidebar-r { display:none; }
+.reading-mode .main { max-width:780px; margin:0 auto; }
+
+</style>
+</head>
 <body>
+<div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
 <div class="header">
-  <a href="index.html">← 目录</a>
-  <span class="header-title">第9章 目标（上）</span>
+  <div class="header-left">
+    <a href="index.html">&larr; 目录</a>
+    <span class="header-title">第9章 目标（上）</span>
+  </div>
+  <svg class="header-mode" onclick="document.body.classList.toggle('reading-mode')" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(234,227,210,.5)" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 </div>
-<div class="container">
-  <div class="section">
-  <div class="para-num">¶ 9-1</div>
-  <div class="section-img"><img src="img/ch9-summit.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「身与心仅是不断生灭的过程，我们对短暂且没有实体的过程产生执著，就会有痛苦。」</div></div>
-  <div class="quote"><p>目标 有生就有灭。</p><p>体验这个实相是佛法的要旨。</p><p>身与心仅是不断生灭的过程，我们对短暂且没有实体的过程产生执著，就会有痛苦。</p><p>如果我们体验到这些过程的无常性，执著就会消失。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-2</div>
-  <div class="section-img"><img src="img/ch9-nibbana.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「旧习性和执著停止，痛苦也会停止，我们才会获得解脱自在。」</div></div>
-  <div class="quote"><p>这就是内观者的工作：观察自身内在不断变化的感受，以明白无常的性质。</p><p>当感受生起时，不起任何习性反应，只是让它生起又死去，这样的话，旧习性会浮上表面，然后灭去。</p><p>旧习性和执著停止，痛苦也会停止，我们才会获得解脱自在。</p><p>这是一件长期的工作，必须不断用功，每走一步都会获得一步的利益。</p><p>唯有不断努力、耐心、坚持、持续地练习，才可以抵达目标。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-3</div>
-  <div class="section-img"><img src="img/ch9.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「洞察究竟的实相 练习过程有三个阶段：第一，先学会这个修行方法，知道怎么做和为何而做；第二，实际练习；第三，洞察实相，用这个修行方法去贯穿自身实相的底层，而迈向最后目标。」</div></div>
-  <div class="quote"><p>洞察究竟的实相 练习过程有三个阶段：第一，先学会这个修行方法，知道怎么做和为何而做；第二，实际练习；第三，洞察实相，用这个修行方法去贯穿自身实相的底层，而迈向最后目标。</p><p>佛陀并没有否认人类（包括他自己）的形状、颜色、口味、气息、苦乐、念头和情绪的存在，他只是强调这并非究竟的实相。</p><p>在一般的观察，我们只注意到大范围的构造，而这些构造是由更微细的现象构成的；只注意大范围而忽略内在微细的成分，会让我们只看到它们主要的差异点，然后给以区分加上标签形成偏见，而有了好恶——这过程便发展成贪爱和嗔恨。</p><p>为了脱离贪嗔的习性，我们不仅要全盘观照，且要深观以洞察表相之下的现象，而这正是内观者所要做的。</p><p>刚开始从身体各部分、四肢及器官作自我检验，进一步的检查会发现身体有些部分是坚硬的固体、有些是柔软的流体、有些在动、有些静止不动，或许我们会感觉身体的温度与周围环境不同，所有的观察将有益于培养更强的自我觉知。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-4</div>
-  <div class="section-img"><img src="img/ch9-ultimate.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「虽然我们此时已经超越外在的层面，但仍只是在观察明显实相的整体构造而已，因此我们还未从贪爱、嗔恨中解脱出来。」</div></div>
-  <div class="quote"><p>但这些仍只是在观察某个组合体的表相，因此依旧会有喜好、偏见及贪爱嗔恨。</p><p>只要内观者继续练习觉知自身的感受，原先被忽略的微细感受会显露出来。</p><p>首先会感觉在身体不同部位有不同形式的感受，这些感受会生起，持续一会儿，最后会灭去。</p><p>虽然我们此时已经超越外在的层面，但仍只是在观察明显实相的整体构造而已，因此我们还未从贪爱、嗔恨中解脱出来。</p><p>如果我们认真地持续练习，迟早能体会到感受变化的本质，此时通体有一致的微细感受，这些感受很快地生起与灭去。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述慧的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-5</div>
-  <div class="section-img"><img src="img/ch9-happiness.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我们已经历身体内在结构的究竟实相，也就是说，不断地变化、生起和灭去。」</div></div>
-  <div class="quote"><p>我们已经超越整体构造的感受，了解构成的内部现象——它们是由亚原子粒子所构成的！我们直接体验这些粒子的现象本质——不断生起与灭去。</p><p>此时，无论我们观察内在的什么，不管是血液或骨骼，固体、液体或气体，丑陋或美丽，只觉察到一团不能区分的振动。</p><p>我们加以区别及给予标签终于停止下来。</p><p>我们已经历身体内在结构的究竟实相，也就是说，不断地变化、生起和灭去。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述感受（Vedanā）的重要性。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-6</div>
-  <div class="section-img"><img src="img/ch9-goal.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「同样的，内心过程的明显实相也可以穿透较细微的层面。」</div></div>
-  <div class="quote"><p>同样的，内心过程的明显实相也可以穿透较细微的层面。</p><p>比如说，内心依着过去的习惯，生起喜欢、不喜欢的念头，接着内心重复并加深这种喜恶反应，它就发展成贪爱或嗔恨。</p><p>一般人只能察觉到这强烈的反应，以这种表层的认知，人们开始判别愉快与不愉快、好与坏、要与不要。</p><p>与观察表相物质的方法相同，对待强烈的情绪反应亦可使用相同的方法。</p><p>我们开始以观察自身的感受来观察它，它必定会消融。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-7</div>
-  <div class="section-img"><img src="img/ch9-summit.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「在观察身体不同部位的不同坚硬感受之后，我们进一步觉知细微一致的感受，在身体内部不断生起与灭去。」</div></div>
-  <div class="quote"><p>正如同物质只是亚原子粒子的细微波动，强烈的情绪也只是对感受的瞬间好恶、瞬间习性反应的整体形态而已。</p><p>一旦强烈情绪消融成细微的形式，情绪就无法控制我们。</p><p>在观察身体不同部位的不同坚硬感受之后，我们进一步觉知细微一致的感受，在身体内部不断生起与灭去。</p><p>由于感受急速的出现与消失，我们可以体验到一阵阵的波动通过身体，无论注意力停留在身体上哪一部位，我们所体验到的无非是生起与灭去。</p><p>无论心中何种念头生起，我们都能察觉到伴随而来的身体感受，生起之后随即灭去。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述感受（Vedanā）的重要性。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-8</div>
-  <div class="section-img"><img src="img/ch9-nibbana.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我们经由身心表面坚实的消融，体验到身体与心理习性的究竟实相：只有振动生起与灭去。」</div></div>
-  <div class="quote"><p>我们经由身心表面坚实的消融，体验到身体与心理习性的究竟实相：只有振动生起与灭去。</p><p>体验过这种实相的人说： 这世界是火，这世界是烟，这世界正在燃烧，这世界正在振动着。</p><p>要达到消融（bhaṅga）阶段，内观者必须要培养觉知与平等心，如同科学家增加显微镜的倍率，以观察更细微的现象。</p><p>培养觉知与平等心，即有能力观察内在更微细的实相。</p><p>当消融发生时，这种经验非常愉快。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述慧的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-9</div>
-  <div class="section-img"><img src="img/ch9.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「所有的疼痛已经消失，没有感受的部位已经消失，只觉得安详、快乐与喜乐。」</div></div>
-  <div class="quote"><p>所有的疼痛已经消失，没有感受的部位已经消失，只觉得安详、快乐与喜乐。</p><p>佛陀形容它如下： 体证到身心的生灭时，他可享受到喜乐和轻安。</p><p>他将证得和圣者一样的无死。</p><p>当身心表面的坚实感因修行而消融时，喜乐必然生起。</p><p>这样的愉快感，会让我们误认为是最终的目的，但它只是一个中途站。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述感受（Vedanā）的重要性。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-10</div>
-  <div class="section-img"><img src="img/ch9-ultimate.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我们必须再接再厉，才能体验超越身心的究竟真相而达到完全的解脱自在。」</div></div>
-  <div class="quote"><p>我们必须再接再厉，才能体验超越身心的究竟真相而达到完全的解脱自在。</p><p>佛陀的这些话在实际修习中变得很清楚易懂。</p><p>从粗糙到微细，我们开始享受通体流畅之感，然后这种电流突然消失，我们再度体验在某些部分有紧张、不愉快的感受，或许有些部分没有感受。</p><p>心里再度经验紧张的情绪时，如果我们开始厌恶这新情况并渴望电流振动再回来，我们就未了解内观，因为我们已经转入趋乐避苦的游戏中，这就和现实生活中我们一直在玩的游戏相同——无止境的拉与推、吸引与排斥的循环中，如此将只有痛苦。</p><p>但当智慧增长，我们知道在消融经验后，粗重感受再度出现时意味着进步而非退步。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-11</div>
-  <div class="section-img"><img src="img/ch9-happiness.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「我们练习内观并不以体验某种特殊感受为目的，而是要从习性反应中解脱。」</div></div>
-  <div class="quote"><p>我们练习内观并不以体验某种特殊感受为目的，而是要从习性反应中解脱。</p><p>如果我们对感受起习性反应，就增长痛苦。</p><p>反之，如果我们保持平稳，使某些旧习性消失，如此感受变成一种解除痛苦的工具。</p><p>观察不愉快的感受而不起习性反应，我们就能根除嗔恨；观察愉快感受而不起习性反应，我们就能根除贪欲；观察中性的感受而不起习性反应，我们就能根除无知。</p><p>因为感受或经验没有所谓好与坏，对它保持平衡心就是好的，失去平等心就是坏的。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-12</div>
-  <div class="section-img"><img src="img/ch9-goal.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「这个阶段就是“行舍”（saṅkhāra-upekkhā）——对所有习性反应保持平等心，如此就会一步步走向解脱的究竟实相：涅槃。」</div></div>
-  <div class="quote"><p>有了这样的了解，我们就应用每个感受作为根除习性反应的工具。</p><p>这个阶段就是“行舍”（saṅkhāra-upekkhā）——对所有习性反应保持平等心，如此就会一步步走向解脱的究竟实相：涅槃。</p><p>解脱的经验 解脱是可能的。</p><p>人可以从习性反应、痛苦中获得自由。</p><p>佛陀说： 这种经验超越身心世界，不是此界，不是彼界，不是两者，不是日月，我称它无生无灭、无往也无生死。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-13</div>
-  <div class="section-img"><img src="img/ch9-summit.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「若非如此，将无法从有生、有成、有为、有条件中解脱出来。」</div></div>
-  <div class="quote"><p>它不需要支持，不需要培养，不需要根基，这是痛苦的终点。</p><p>佛陀也说： 有一个无生、无成、无为、无条件的存在。</p><p>若非如此，将无法从有生、有成、有为、有条件中解脱出来。</p><p>但因为有一个无生、无成、无为、无条件的存在，才能从有生、有成、有为、有条件中解脱出来。</p><p>涅槃并非只是死后的状态，它是此处此刻可经验到的。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-14</div>
-  <div class="section-img"><img src="img/ch9-nibbana.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「佛陀说： 能息灭痛苦的珍贵真理，必须亲自去实践它。」</div></div>
-  <div class="quote"><p>用否定语措辞形容它并非因为它是负面的经验，而是因为没有更好的方式来形容涅槃。</p><p>每种语言都有描述身心现象的用语，但没有用语或观念可描述超越身心的东西。</p><p>任何类型、任何比较都无法形容，我们只能用“它不是什么”来形容它。</p><p>事实上，想要去形容涅槃是毫无意义的，任何的形容只会带来混淆，不必去讨论或争辩它是什么，重要的是去体验它。</p><p>佛陀说： 能息灭痛苦的珍贵真理，必须亲自去实践它。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-15</div>
-  <div class="section-img"><img src="img/ch9.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「当一个人已证得涅槃时，涅槃对他而言才是真实的，此时所有对涅槃的争辩都变得不相关了！想要体验解脱的究竟真相，首先必须穿越表面的实相，去经验身心的消融状态。」</div></div>
-  <div class="quote"><p>当一个人已证得涅槃时，涅槃对他而言才是真实的，此时所有对涅槃的争辩都变得不相关了！想要体验解脱的究竟真相，首先必须穿越表面的实相，去经验身心的消融状态。</p><p>越能穿越表面的实相，就越能止息贪嗔和执著，也就越接近究竟的实相。</p><p>一步一步努力去做，自然就能到达涅槃的境界。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述修行的最终目标——涅槃（Nibbāna）。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 涅槃不是虚无，而是贪嗔痴的彻底止息。它是可以在此生亲证的，不需要等到死后。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-16</div>
-  <div class="section-img"><img src="img/ch9-ultimate.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「要达到此目标，我们所能做且必须做的就是持续观察而不起习性反应。」</div></div>
-  <div class="quote"><p>不必去渴求，或怀疑它的出现。</p><p>所有正确修习正法的人都会到达这个境界。</p><p>涅槃何时会出现，没有人知道，一部分依各人所累积的习性反应而定，一部分依各人努力根除的程度而定。</p><p>要达到此目标，我们所能做且必须做的就是持续观察而不起习性反应。</p><p>我们无法决定何时会证得涅槃，但我们可以确定使自己朝向目标不断前进，我们可以控制现在的心。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-17</div>
-  <div class="section-img"><img src="img/ch9-happiness.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「无论内在或外在发生什么事，都保持平等心，此时此刻我们就达到解脱。」</div></div>
-  <div class="quote"><p>无论内在或外在发生什么事，都保持平等心，此时此刻我们就达到解脱。</p><p>已达到这种最终目标的人说： 贪嗔痴的息灭就是涅槃。</p><p>内心灭除贪嗔痴，就体验到解脱。</p><p>我们正确修习内观的每一分钟，都可以体验解脱。</p><p>毕竟，法的定义是不仅在未来，当下也有结果，在过程中的每一步我们都会得到好处，而且每步都直接能通向此目标。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-18</div>
-  <div class="section-img"><img src="img/ch9-goal.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「观察真相而无习性反应的每一时刻，我们就向究竟的实相前进。」</div></div>
-  <div class="quote"><p>此时此刻，心远离了习性反应，就有一颗安详的心，每个这样的时刻使我们更加接近全然的解脱。</p><p>我们不能努力去培养涅槃，因为涅槃是培养不出来的，它原本就存在的。</p><p>但我们可以努力培养通向涅槃的特质——平等心的特质。</p><p>观察真相而无习性反应的每一时刻，我们就向究竟的实相前进。</p><p>心的最佳特质是拥有全然觉知实相的平等心。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述修行的最终目标——涅槃（Nibbāna）。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 涅槃不是虚无，而是贪嗔痴的彻底止息。它是可以在此生亲证的，不需要等到死后。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-19</div>
-  <div class="section-img"><img src="img/ch9-summit.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「真正的快乐 佛陀曾被问及何谓真正的快乐，他举出许多产生快乐的正当行为，这些行为才是真正的幸福。」</div></div>
-  <div class="quote"><p>真正的快乐 佛陀曾被问及何谓真正的快乐，他举出许多产生快乐的正当行为，这些行为才是真正的幸福。</p><p>所有的幸福（喜悦）分成两类：一是实现对家庭与社会的责任而造福他人（众善奉行）；一是自净其意（净化内心）。</p><p>个人的善是无法脱离他人的善，最后佛陀说： 当面对生命的起起落落，保持心境平稳，不受动摇，没有嗔恨，不生不净烦恼，总是觉得安定，这就是最大的快乐。</p><p>在个人身心的小宇宙中或外面世界无论发生什么事，我们能面对它——没有紧张，没有被压抑的贪嗔心——而是用全然的放松，发自内心深处的微笑。</p><p>不论是面对喜欢或不喜欢，想要或不想要的每种状态，都没有焦虑，在了解无常后感到全然的安定，这就是最大的喜悦。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-20</div>
-  <div class="section-img"><img src="img/ch9-nibbana.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「心的真正平衡是基于对问题的全然觉知，能觉知所有层面的实相。」</div></div>
-  <div class="quote"><p>明白你是自己的主人，没有任何事可以击败你，你可以微笑地接纳生活中的一切——这就是心的完全平等，也是真正的解脱。</p><p>透过内观的修习，当下就可以获得这些。</p><p>真正的平等心并不是消极的疏离，不是逃避生活的困境，也不是把头藏在沙堆里的人。</p><p>心的真正平衡是基于对问题的全然觉知，能觉知所有层面的实相。</p><p>没有贪嗔心并不是无感觉地忽视他人的痛苦，而只管享受自己的解脱。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-21</div>
-  <div class="section-img"><img src="img/ch9.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「当一个人能从盲目反应的习惯中解脱出来，它的心开始能采取对自己或他人有创意的、有建设性的、有益的积极行为。」</div></div>
-  <div class="quote"><p>相反的，真正的平等心有很恰当的称呼：“神圣的无分别。</p><p>”它是生动有力的品质，是内心净化的表现。</p><p>当一个人能从盲目反应的习惯中解脱出来，它的心开始能采取对自己或他人有创意的、有建设性的、有益的积极行为。</p><p>有了平等心（舍），纯净心的其他物质会接着产生：帮助别人而不要求回报的善意与爱心（慈）；同情别人的失败与痛苦（悲）；分享别人的成功与好运（喜），这四种特质是修习内观必然的结果。</p><p>原先，我们总是留住自己喜好的，而把不喜欢的推给别人，而现在我们明白自己的快乐并不是建立在他人的牺牲上；给别人快乐才会带给自己快乐。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 9-22</div>
-  <div class="section-img"><img src="img/ch9-ultimate.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「因此我们要与人分享我们的安详，并且脱离痛苦，体验解脱的喜乐，我们体会到这就是最大的善。」</div></div>
-  <div class="quote"><p>因此我们要与人分享我们的安详，并且脱离痛苦，体验解脱的喜乐，我们体会到这就是最大的善。</p><p>因此我们也希望别人能体验这种安详，并发现这个离苦的方法。</p><p>这就是修习内观的总结：mettā bhāvanā（慈心观）——对他人生起善意。</p><p>以前刚开始，可能只有口头上的修慈悲心，内心深处贪嗔仍继续着。</p><p>而现在习性反应的过程有时会停止，自我的恶习消失，从内心深处自然地生起善意、慈悲。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
+<div class="reading-layout">
+  <div class="sidebar-l">
+    <div class="sidebar-l-label">本页目录</div>
+    <a class="toc-item" href="#s-9-1">9-1</a><a class="toc-item" href="#s-9-2">9-2</a><a class="toc-item" href="#s-9-3">9-3</a><a class="toc-item" href="#s-9-4">9-4</a><a class="toc-item" href="#s-9-5">9-5</a><a class="toc-item" href="#s-9-6">9-6</a><a class="toc-item" href="#s-9-7">9-7</a><a class="toc-item" href="#s-9-8">9-8</a><a class="toc-item" href="#s-9-9">9-9</a><a class="toc-item" href="#s-9-10">9-10</a><a class="toc-item" href="#s-9-11">9-11</a><a class="toc-item" href="#s-9-12">9-12</a><a class="toc-item" href="#s-9-13">9-13</a><a class="toc-item" href="#s-9-14">9-14</a><a class="toc-item" href="#s-9-15">9-15</a><a class="toc-item" href="#s-9-16">9-16</a><a class="toc-item" href="#s-9-17">9-17</a><a class="toc-item" href="#s-9-18">9-18</a><a class="toc-item" href="#s-9-19">9-19</a><a class="toc-item" href="#s-9-20">9-20</a><a class="toc-item" href="#s-9-21">9-21</a><a class="toc-item" href="#s-9-22">9-22</a>
+  </div>
+  <div class="main">
+    <div class="reading-section" id="s-9-1">
+  <span class="para-num">&#182; 9-1</span>
+  <div class="section-img"><img src="img/ch9-summit.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_1" onclick="toggleBM('9_1')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「身与心仅是不断生灭的过程，我们对短暂且没有实体的过程产生执著，就会有痛苦。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_1').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_1" src="audio/golden_9_1.mp3" preload="none"></audio>
+  </div>
 </div>
-  <div class="nav"><a class="nb" href="ch8-2.html">← 上一页</a><a class="nb" href="ch9-2.html">下一页 →</a></div>
+  <div class="quote-text-body drop-cap"><p>目标 有生就有灭。</p><p>体验这个实相是佛法的要旨。</p><p>身与心仅是不断生灭的过程，我们对短暂且没有实体的过程产生执著，就会有痛苦。</p><p>如果我们体验到这些过程的无常性，执著就会消失。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-1" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-1',this.value)"></textarea>
+  </div>
 </div>
-<div class="footer"><a href="index.html" style="color:rgba(196,155,91,.3);text-decoration:none;">返回目录</a></div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-2">
+  <span class="para-num">&#182; 9-2</span>
+  <div class="section-img"><img src="img/ch9-nibbana.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_2" onclick="toggleBM('9_2')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「旧习性和执著停止，痛苦也会停止，我们才会获得解脱自在。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_2').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_2" src="audio/golden_9_2.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>这就是内观者的工作：观察自身内在不断变化的感受，以明白无常的性质。</p><p>当感受生起时，不起任何习性反应，只是让它生起又死去，这样的话，旧习性会浮上表面，然后灭去。</p><p>旧习性和执著停止，痛苦也会停止，我们才会获得解脱自在。</p><p>这是一件长期的工作，必须不断用功，每走一步都会获得一步的利益。</p><p>唯有不断努力、耐心、坚持、持续地练习，才可以抵达目标。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-2" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-2',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-3">
+  <span class="para-num">&#182; 9-3</span>
+  <div class="section-img"><img src="img/ch9.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_3" onclick="toggleBM('9_3')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「洞察究竟的实相 练习过程有三个阶段：第一，先学会这个修行方法，知道怎么做和为何而做；第二，实际练习；第三，洞察实相，用这个修行方法去贯穿自身实相的底层，而迈向最后目标。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_3').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_3" src="audio/golden_9_3.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>洞察究竟的实相 练习过程有三个阶段：第一，先学会这个修行方法，知道怎么做和为何而做；第二，实际练习；第三，洞察实相，用这个修行方法去贯穿自身实相的底层，而迈向最后目标。</p><p>佛陀并没有否认人类（包括他自己）的形状、颜色、口味、气息、苦乐、念头和情绪的存在，他只是强调这并非究竟的实相。</p><p>在一般的观察，我们只注意到大范围的构造，而这些构造是由更微细的现象构成的；只注意大范围而忽略内在微细的成分，会让我们只看到它们主要的差异点，然后给以区分加上标签形成偏见，而有了好恶——这过程便发展成贪爱和嗔恨。</p><p>为了脱离贪嗔的习性，我们不仅要全盘观照，且要深观以洞察表相之下的现象，而这正是内观者所要做的。</p><p>刚开始从身体各部分、四肢及器官作自我检验，进一步的检查会发现身体有些部分是坚硬的固体、有些是柔软的流体、有些在动、有些静止不动，或许我们会感觉身体的温度与周围环境不同，所有的观察将有益于培养更强的自我觉知。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-3" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-3',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-4">
+  <span class="para-num">&#182; 9-4</span>
+  <div class="section-img"><img src="img/ch9-ultimate.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_4" onclick="toggleBM('9_4')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「虽然我们此时已经超越外在的层面，但仍只是在观察明显实相的整体构造而已，因此我们还未从贪爱、嗔恨中解脱出来。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_4').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_4" src="audio/golden_9_4.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>但这些仍只是在观察某个组合体的表相，因此依旧会有喜好、偏见及贪爱嗔恨。</p><p>只要内观者继续练习觉知自身的感受，原先被忽略的微细感受会显露出来。</p><p>首先会感觉在身体不同部位有不同形式的感受，这些感受会生起，持续一会儿，最后会灭去。</p><p>虽然我们此时已经超越外在的层面，但仍只是在观察明显实相的整体构造而已，因此我们还未从贪爱、嗔恨中解脱出来。</p><p>如果我们认真地持续练习，迟早能体会到感受变化的本质，此时通体有一致的微细感受，这些感受很快地生起与灭去。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述慧的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-4" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-4',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-5">
+  <span class="para-num">&#182; 9-5</span>
+  <div class="section-img"><img src="img/ch9-happiness.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_5" onclick="toggleBM('9_5')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们已经历身体内在结构的究竟实相，也就是说，不断地变化、生起和灭去。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_5').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_5" src="audio/golden_9_5.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们已经超越整体构造的感受，了解构成的内部现象——它们是由亚原子粒子所构成的！我们直接体验这些粒子的现象本质——不断生起与灭去。</p><p>此时，无论我们观察内在的什么，不管是血液或骨骼，固体、液体或气体，丑陋或美丽，只觉察到一团不能区分的振动。</p><p>我们加以区别及给予标签终于停止下来。</p><p>我们已经历身体内在结构的究竟实相，也就是说，不断地变化、生起和灭去。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述感受（Vedanā）的重要性。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-5" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-5',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-6">
+  <span class="para-num">&#182; 9-6</span>
+  <div class="section-img"><img src="img/ch9-goal.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_6" onclick="toggleBM('9_6')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「同样的，内心过程的明显实相也可以穿透较细微的层面。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_6').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_6" src="audio/golden_9_6.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>同样的，内心过程的明显实相也可以穿透较细微的层面。</p><p>比如说，内心依着过去的习惯，生起喜欢、不喜欢的念头，接着内心重复并加深这种喜恶反应，它就发展成贪爱或嗔恨。</p><p>一般人只能察觉到这强烈的反应，以这种表层的认知，人们开始判别愉快与不愉快、好与坏、要与不要。</p><p>与观察表相物质的方法相同，对待强烈的情绪反应亦可使用相同的方法。</p><p>我们开始以观察自身的感受来观察它，它必定会消融。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-6" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-6',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-7">
+  <span class="para-num">&#182; 9-7</span>
+  <div class="section-img"><img src="img/ch9-summit.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_7" onclick="toggleBM('9_7')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「在观察身体不同部位的不同坚硬感受之后，我们进一步觉知细微一致的感受，在身体内部不断生起与灭去。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_7').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_7" src="audio/golden_9_7.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>正如同物质只是亚原子粒子的细微波动，强烈的情绪也只是对感受的瞬间好恶、瞬间习性反应的整体形态而已。</p><p>一旦强烈情绪消融成细微的形式，情绪就无法控制我们。</p><p>在观察身体不同部位的不同坚硬感受之后，我们进一步觉知细微一致的感受，在身体内部不断生起与灭去。</p><p>由于感受急速的出现与消失，我们可以体验到一阵阵的波动通过身体，无论注意力停留在身体上哪一部位，我们所体验到的无非是生起与灭去。</p><p>无论心中何种念头生起，我们都能察觉到伴随而来的身体感受，生起之后随即灭去。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述感受（Vedanā）的重要性。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-7" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-7',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-8">
+  <span class="para-num">&#182; 9-8</span>
+  <div class="section-img"><img src="img/ch9-nibbana.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_8" onclick="toggleBM('9_8')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们经由身心表面坚实的消融，体验到身体与心理习性的究竟实相：只有振动生起与灭去。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_8').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_8" src="audio/golden_9_8.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们经由身心表面坚实的消融，体验到身体与心理习性的究竟实相：只有振动生起与灭去。</p><p>体验过这种实相的人说： 这世界是火，这世界是烟，这世界正在燃烧，这世界正在振动着。</p><p>要达到消融（bhaṅga）阶段，内观者必须要培养觉知与平等心，如同科学家增加显微镜的倍率，以观察更细微的现象。</p><p>培养觉知与平等心，即有能力观察内在更微细的实相。</p><p>当消融发生时，这种经验非常愉快。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述慧的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 慧不是从书本上学来的知识，而是通过亲身体验获得的智慧。内观就是培养这种智慧的方法。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-8" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-8',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-9">
+  <span class="para-num">&#182; 9-9</span>
+  <div class="section-img"><img src="img/ch9.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_9" onclick="toggleBM('9_9')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「所有的疼痛已经消失，没有感受的部位已经消失，只觉得安详、快乐与喜乐。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_9').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_9" src="audio/golden_9_9.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>所有的疼痛已经消失，没有感受的部位已经消失，只觉得安详、快乐与喜乐。</p><p>佛陀形容它如下： 体证到身心的生灭时，他可享受到喜乐和轻安。</p><p>他将证得和圣者一样的无死。</p><p>当身心表面的坚实感因修行而消融时，喜乐必然生起。</p><p>这样的愉快感，会让我们误认为是最终的目的，但它只是一个中途站。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述感受（Vedanā）的重要性。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 感受是心与物质之间的桥梁，是贪嗔痴生起的直接触媒。观察感受而不起反应，是内观修行的核心操作。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-9" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-9',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-10">
+  <span class="para-num">&#182; 9-10</span>
+  <div class="section-img"><img src="img/ch9-ultimate.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_10" onclick="toggleBM('9_10')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们必须再接再厉，才能体验超越身心的究竟真相而达到完全的解脱自在。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_10').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_10" src="audio/golden_9_10.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们必须再接再厉，才能体验超越身心的究竟真相而达到完全的解脱自在。</p><p>佛陀的这些话在实际修习中变得很清楚易懂。</p><p>从粗糙到微细，我们开始享受通体流畅之感，然后这种电流突然消失，我们再度体验在某些部分有紧张、不愉快的感受，或许有些部分没有感受。</p><p>心里再度经验紧张的情绪时，如果我们开始厌恶这新情况并渴望电流振动再回来，我们就未了解内观，因为我们已经转入趋乐避苦的游戏中，这就和现实生活中我们一直在玩的游戏相同——无止境的拉与推、吸引与排斥的循环中，如此将只有痛苦。</p><p>但当智慧增长，我们知道在消融经验后，粗重感受再度出现时意味着进步而非退步。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-10" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-10',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-11">
+  <span class="para-num">&#182; 9-11</span>
+  <div class="section-img"><img src="img/ch9-happiness.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_11" onclick="toggleBM('9_11')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「我们练习内观并不以体验某种特殊感受为目的，而是要从习性反应中解脱。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_11').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_11" src="audio/golden_9_11.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>我们练习内观并不以体验某种特殊感受为目的，而是要从习性反应中解脱。</p><p>如果我们对感受起习性反应，就增长痛苦。</p><p>反之，如果我们保持平稳，使某些旧习性消失，如此感受变成一种解除痛苦的工具。</p><p>观察不愉快的感受而不起习性反应，我们就能根除嗔恨；观察愉快感受而不起习性反应，我们就能根除贪欲；观察中性的感受而不起习性反应，我们就能根除无知。</p><p>因为感受或经验没有所谓好与坏，对它保持平衡心就是好的，失去平等心就是坏的。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-11" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-11',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-12">
+  <span class="para-num">&#182; 9-12</span>
+  <div class="section-img"><img src="img/ch9-goal.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_12" onclick="toggleBM('9_12')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「这个阶段就是“行舍”（saṅkhāra-upekkhā）——对所有习性反应保持平等心，如此就会一步步走向解脱的究竟实相：涅槃。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_12').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_12" src="audio/golden_9_12.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>有了这样的了解，我们就应用每个感受作为根除习性反应的工具。</p><p>这个阶段就是“行舍”（saṅkhāra-upekkhā）——对所有习性反应保持平等心，如此就会一步步走向解脱的究竟实相：涅槃。</p><p>解脱的经验 解脱是可能的。</p><p>人可以从习性反应、痛苦中获得自由。</p><p>佛陀说： 这种经验超越身心世界，不是此界，不是彼界，不是两者，不是日月，我称它无生无灭、无往也无生死。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-12" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-12',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-13">
+  <span class="para-num">&#182; 9-13</span>
+  <div class="section-img"><img src="img/ch9-summit.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_13" onclick="toggleBM('9_13')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「若非如此，将无法从有生、有成、有为、有条件中解脱出来。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_13').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_13" src="audio/golden_9_13.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>它不需要支持，不需要培养，不需要根基，这是痛苦的终点。</p><p>佛陀也说： 有一个无生、无成、无为、无条件的存在。</p><p>若非如此，将无法从有生、有成、有为、有条件中解脱出来。</p><p>但因为有一个无生、无成、无为、无条件的存在，才能从有生、有成、有为、有条件中解脱出来。</p><p>涅槃并非只是死后的状态，它是此处此刻可经验到的。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-13" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-13',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-14">
+  <span class="para-num">&#182; 9-14</span>
+  <div class="section-img"><img src="img/ch9-nibbana.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_14" onclick="toggleBM('9_14')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「佛陀说： 能息灭痛苦的珍贵真理，必须亲自去实践它。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_14').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_14" src="audio/golden_9_14.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>用否定语措辞形容它并非因为它是负面的经验，而是因为没有更好的方式来形容涅槃。</p><p>每种语言都有描述身心现象的用语，但没有用语或观念可描述超越身心的东西。</p><p>任何类型、任何比较都无法形容，我们只能用“它不是什么”来形容它。</p><p>事实上，想要去形容涅槃是毫无意义的，任何的形容只会带来混淆，不必去讨论或争辩它是什么，重要的是去体验它。</p><p>佛陀说： 能息灭痛苦的珍贵真理，必须亲自去实践它。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-14" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-14',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-15">
+  <span class="para-num">&#182; 9-15</span>
+  <div class="section-img"><img src="img/ch9.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_15" onclick="toggleBM('9_15')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「当一个人已证得涅槃时，涅槃对他而言才是真实的，此时所有对涅槃的争辩都变得不相关了！想要体验解脱的究竟真相，首先必须穿越表面的实相，去经验身心的消融状态。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_15').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_15" src="audio/golden_9_15.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>当一个人已证得涅槃时，涅槃对他而言才是真实的，此时所有对涅槃的争辩都变得不相关了！想要体验解脱的究竟真相，首先必须穿越表面的实相，去经验身心的消融状态。</p><p>越能穿越表面的实相，就越能止息贪嗔和执著，也就越接近究竟的实相。</p><p>一步一步努力去做，自然就能到达涅槃的境界。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述修行的最终目标——涅槃（Nibbāna）。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 涅槃不是虚无，而是贪嗔痴的彻底止息。它是可以在此生亲证的，不需要等到死后。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-15" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-15',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-16">
+  <span class="para-num">&#182; 9-16</span>
+  <div class="section-img"><img src="img/ch9-ultimate.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_16" onclick="toggleBM('9_16')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「要达到此目标，我们所能做且必须做的就是持续观察而不起习性反应。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_16').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_16" src="audio/golden_9_16.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>不必去渴求，或怀疑它的出现。</p><p>所有正确修习正法的人都会到达这个境界。</p><p>涅槃何时会出现，没有人知道，一部分依各人所累积的习性反应而定，一部分依各人努力根除的程度而定。</p><p>要达到此目标，我们所能做且必须做的就是持续观察而不起习性反应。</p><p>我们无法决定何时会证得涅槃，但我们可以确定使自己朝向目标不断前进，我们可以控制现在的心。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-16" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-16',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-17">
+  <span class="para-num">&#182; 9-17</span>
+  <div class="section-img"><img src="img/ch9-happiness.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_17" onclick="toggleBM('9_17')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「无论内在或外在发生什么事，都保持平等心，此时此刻我们就达到解脱。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_17').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_17" src="audio/golden_9_17.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>无论内在或外在发生什么事，都保持平等心，此时此刻我们就达到解脱。</p><p>已达到这种最终目标的人说： 贪嗔痴的息灭就是涅槃。</p><p>内心灭除贪嗔痴，就体验到解脱。</p><p>我们正确修习内观的每一分钟，都可以体验解脱。</p><p>毕竟，法的定义是不仅在未来，当下也有结果，在过程中的每一步我们都会得到好处，而且每步都直接能通向此目标。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-17" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-17',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-18">
+  <span class="para-num">&#182; 9-18</span>
+  <div class="section-img"><img src="img/ch9-goal.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_18" onclick="toggleBM('9_18')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「观察真相而无习性反应的每一时刻，我们就向究竟的实相前进。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_18').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_18" src="audio/golden_9_18.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>此时此刻，心远离了习性反应，就有一颗安详的心，每个这样的时刻使我们更加接近全然的解脱。</p><p>我们不能努力去培养涅槃，因为涅槃是培养不出来的，它原本就存在的。</p><p>但我们可以努力培养通向涅槃的特质——平等心的特质。</p><p>观察真相而无习性反应的每一时刻，我们就向究竟的实相前进。</p><p>心的最佳特质是拥有全然觉知实相的平等心。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述修行的最终目标——涅槃（Nibbāna）。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 涅槃不是虚无，而是贪嗔痴的彻底止息。它是可以在此生亲证的，不需要等到死后。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-18" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-18',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-19">
+  <span class="para-num">&#182; 9-19</span>
+  <div class="section-img"><img src="img/ch9-summit.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_19" onclick="toggleBM('9_19')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「真正的快乐 佛陀曾被问及何谓真正的快乐，他举出许多产生快乐的正当行为，这些行为才是真正的幸福。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_19').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_19" src="audio/golden_9_19.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>真正的快乐 佛陀曾被问及何谓真正的快乐，他举出许多产生快乐的正当行为，这些行为才是真正的幸福。</p><p>所有的幸福（喜悦）分成两类：一是实现对家庭与社会的责任而造福他人（众善奉行）；一是自净其意（净化内心）。</p><p>个人的善是无法脱离他人的善，最后佛陀说： 当面对生命的起起落落，保持心境平稳，不受动摇，没有嗔恨，不生不净烦恼，总是觉得安定，这就是最大的快乐。</p><p>在个人身心的小宇宙中或外面世界无论发生什么事，我们能面对它——没有紧张，没有被压抑的贪嗔心——而是用全然的放松，发自内心深处的微笑。</p><p>不论是面对喜欢或不喜欢，想要或不想要的每种状态，都没有焦虑，在了解无常后感到全然的安定，这就是最大的喜悦。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-19" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-19',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-20">
+  <span class="para-num">&#182; 9-20</span>
+  <div class="section-img"><img src="img/ch9-nibbana.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_20" onclick="toggleBM('9_20')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「心的真正平衡是基于对问题的全然觉知，能觉知所有层面的实相。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_20').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_20" src="audio/golden_9_20.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>明白你是自己的主人，没有任何事可以击败你，你可以微笑地接纳生活中的一切——这就是心的完全平等，也是真正的解脱。</p><p>透过内观的修习，当下就可以获得这些。</p><p>真正的平等心并不是消极的疏离，不是逃避生活的困境，也不是把头藏在沙堆里的人。</p><p>心的真正平衡是基于对问题的全然觉知，能觉知所有层面的实相。</p><p>没有贪嗔心并不是无感觉地忽视他人的痛苦，而只管享受自己的解脱。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-20" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-20',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-21">
+  <span class="para-num">&#182; 9-21</span>
+  <div class="section-img"><img src="img/ch9.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_21" onclick="toggleBM('9_21')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「当一个人能从盲目反应的习惯中解脱出来，它的心开始能采取对自己或他人有创意的、有建设性的、有益的积极行为。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_21').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_21" src="audio/golden_9_21.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>相反的，真正的平等心有很恰当的称呼：“神圣的无分别。</p><p>”它是生动有力的品质，是内心净化的表现。</p><p>当一个人能从盲目反应的习惯中解脱出来，它的心开始能采取对自己或他人有创意的、有建设性的、有益的积极行为。</p><p>有了平等心（舍），纯净心的其他物质会接着产生：帮助别人而不要求回报的善意与爱心（慈）；同情别人的失败与痛苦（悲）；分享别人的成功与好运（喜），这四种特质是修习内观必然的结果。</p><p>原先，我们总是留住自己喜好的，而把不喜欢的推给别人，而现在我们明白自己的快乐并不是建立在他人的牺牲上；给别人快乐才会带给自己快乐。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-21" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-21',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-9-22">
+  <span class="para-num">&#182; 9-22</span>
+  <div class="section-img"><img src="img/ch9-ultimate.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-9_22" onclick="toggleBM('9_22')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「因此我们要与人分享我们的安详，并且脱离痛苦，体验解脱的喜乐，我们体会到这就是最大的善。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-9_22').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-9_22" src="audio/golden_9_22.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>因此我们要与人分享我们的安详，并且脱离痛苦，体验解脱的喜乐，我们体会到这就是最大的善。</p><p>因此我们也希望别人能体验这种安详，并发现这个离苦的方法。</p><p>这就是修习内观的总结：mettā bhāvanā（慈心观）——对他人生起善意。</p><p>以前刚开始，可能只有口头上的修慈悲心，内心深处贪嗔仍继续着。</p><p>而现在习性反应的过程有时会停止，自我的恶习消失，从内心深处自然地生起善意、慈悲。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。探讨修行的目标——涅槃（Nibbāna），即贪嗔痴的彻底止息。这不是死后才能达到的境界，而是在此生就可以亲证的。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-9-22" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_9-22',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+    <div class="nav"><a class="nb" href="ch8-2.html">← 上一页</a><a class="nb" href="ch9-2.html">下一页 →</a></div>
+  </div>
+  <div class="sidebar-r">
+    <div class="sidebar-r-label">名词释义</div>
+    <div class="gloss-item" id="gloss-Vipassanā">
+  <div class="gloss-seal">内观</div>
+  <div class="gloss-pali">Vipassanā</div>
+  <div class="gloss-desc">如实观察身心实相的方法</div>
+  <div class="gloss-goenka">葛印卡解说：葛印卡老师教导的内观法，强调通过观察自然的呼吸和身体感受，了知无常、苦、无我的实相。</div>
+</div><div class="gloss-item" id="gloss-Sankhāra">
+  <div class="gloss-seal">习性反应</div>
+  <div class="gloss-pali">Sankhāra</div>
+  <div class="gloss-desc">心的习性反应模式</div>
+  <div class="gloss-goenka">葛印卡解说：内观的目的就是打破这种无意识的习性反应模式，获得心灵的自由。</div>
+</div><div class="gloss-item" id="gloss-Anicca">
+  <div class="gloss-seal">无常</div>
+  <div class="gloss-pali">Anicca</div>
+  <div class="gloss-desc">一切现象不断生灭变化</div>
+  <div class="gloss-goenka">葛印卡解说：通过亲身体验身心现象的无常，自然放下执着。</div>
+</div><div class="gloss-item" id="gloss-Anattā">
+  <div class="gloss-seal">无我</div>
+  <div class="gloss-pali">Anattā</div>
+  <div class="gloss-desc">没有永恒不变的自我</div>
+  <div class="gloss-goenka">葛印卡解说：通过观察身心的无常变化，直接体验到"无我"的实相，从而破除我执。</div>
+</div><div class="gloss-item" id="gloss-Dhamma">
+  <div class="gloss-seal">法</div>
+  <div class="gloss-pali">Dhamma</div>
+  <div class="gloss-desc">自然法则、佛陀的教导</div>
+  <div class="gloss-goenka">葛印卡解说：Dhamma 是普遍适用的自然法则，无关宗教派别。</div>
+</div><div class="gloss-item" id="gloss-Kamma">
+  <div class="gloss-seal">业</div>
+  <div class="gloss-pali">Kamma</div>
+  <div class="gloss-desc">有意图的行为及其果报</div>
+  <div class="gloss-goenka">葛印卡解说：当下的觉知可以切断旧的习性反应，不再造作新的业。</div>
+</div><div class="gloss-item" id="gloss-Nibbāna">
+  <div class="gloss-seal">涅槃</div>
+  <div class="gloss-pali">Nibbāna</div>
+  <div class="gloss-desc">贪嗔痴的彻底止息</div>
+  <div class="gloss-goenka">葛印卡解说：涅槃不是死后才能达到的境界，而是在此生就可以亲证的。</div>
+</div><div class="gloss-item" id="gloss-Vedanā">
+  <div class="gloss-seal">受/感受</div>
+  <div class="gloss-pali">Vedanā</div>
+  <div class="gloss-desc">身体上的感受</div>
+  <div class="gloss-goenka">葛印卡解说：感受是内观修行的关键。观察感受而不起反应，就能从痛苦中解脱。</div>
+</div><div class="gloss-item" id="gloss-Anapana">
+  <div class="gloss-seal">观呼吸</div>
+  <div class="gloss-pali">Anapana</div>
+  <div class="gloss-desc">观察自然呼吸的方法</div>
+  <div class="gloss-goenka">葛印卡解说：内观课程前三天半练习观呼吸，以培养心的专注力。</div>
+</div><div class="gloss-item" id="gloss-Sīla">
+  <div class="gloss-seal">戒</div>
+  <div class="gloss-pali">Sīla</div>
+  <div class="gloss-desc">道德规范</div>
+  <div class="gloss-goenka">葛印卡解说：戒是修行的基础，包括不杀生、不偷盗、不邪淫、不妄语、不饮酒。</div>
+</div><div class="gloss-item" id="gloss-Samādhi">
+  <div class="gloss-seal">定</div>
+  <div class="gloss-pali">Samādhi</div>
+  <div class="gloss-desc">心的专注集中</div>
+  <div class="gloss-goenka">葛印卡解说：通过观呼吸培养心的专注力，使心成为观察自身实相的有力工具。</div>
+</div><div class="gloss-item" id="gloss-Paññā">
+  <div class="gloss-seal">慧</div>
+  <div class="gloss-pali">Paññā</div>
+  <div class="gloss-desc">智慧、洞见</div>
+  <div class="gloss-goenka">葛印卡解说：通过内观修习，亲身体验无常、苦、无我的实相，这就是智慧。</div>
+</div><div class="gloss-item" id="gloss-Rūpa">
+  <div class="gloss-seal">色/物质</div>
+  <div class="gloss-pali">Rūpa</div>
+  <div class="gloss-desc">物质现象</div>
+  <div class="gloss-goenka">葛印卡解说：色法由四大元素及其衍生物质组成，不断生灭变化。</div>
+</div><div class="gloss-item" id="gloss-Nāma">
+  <div class="gloss-seal">名/心</div>
+  <div class="gloss-pali">Nāma</div>
+  <div class="gloss-desc">心理现象</div>
+  <div class="gloss-goenka">葛印卡解说：心法包括识、想、受、行四种运作过程。</div>
+</div>
+    <div style="padding:12px;font-size:10px;color:rgba(234,227,210,.2);line-height:1.5;font-family:system-ui,sans-serif;">点击正文中带下划线的术语，查看详细释义</div>
+  </div>
+</div>
+<div class="mobile-bar">
+  <div class="mb-item" onclick="document.querySelector('.sidebar-l').classList.toggle('show')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span>目录</span>
+  </div>
+  <div class="mb-item" onclick="document.querySelector('.sidebar-r').classList.toggle('show')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <span>术语</span>
+  </div>
+  <div class="mb-item" onclick="cycleFontSize()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    <span>字号</span>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><span class="lightbox-close">&times;</span><img id="lightbox-img" src=""></div>
+<div class="key-hint" id="key-hint">&#x2190; &#x2192; 键盘翻页</div>
+<div class="footer"><a href="index.html">返回目录</a></div>
+<div class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</div>
+<script>
+var _S=function(){var h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('progress-fill').style.width=(window.scrollY/h)*100+'%';document.getElementById('back-top').classList.toggle('show',window.scrollY>300);var s=document.querySelectorAll('.reading-section'),t=document.querySelectorAll('.toc-item'),c='';s.forEach(function(x){x.classList.toggle('current',x.getBoundingClientRect().top<200&&x.getBoundingClientRect().bottom>0);if(x.getBoundingClientRect().top<200)c=x.id});t.forEach(function(x){x.style.color=x.getAttribute('href')==='#'+c?'#C49B5B':'rgba(234,227,210,.4)'});localStorage.setItem('vipassana_sp_'+window.location.href.split('/').pop(),window.scrollY);};window.addEventListener('scroll',_S);_S();
+(function(){var k='vipassana_sp_'+window.location.href.split('/').pop();var p=localStorage.getItem(k);if(p)setTimeout(function(){window.scrollTo(0,parseInt(p))},100);})();
+document.body.classList.add('page-fade');
+setTimeout(function(){document.getElementById('key-hint').classList.add('show');setTimeout(function(){document.getElementById('key-hint').classList.remove('show')},4000);},1000);
+document.addEventListener('keydown',function(e){var l=document.querySelectorAll('.nb');if(e.key==='ArrowRight'&&l[1]&&l[1].href)window.location.href=l[1].href;if(e.key==='ArrowLeft'&&l[0]&&l[0].href&&!l[0].classList.contains('nb-d'))window.location.href=l[0].href;});
+var _z=['14px','16px','18px','20px'],_i=1;function cycleFontSize(){_i=(_i+1)%_z.length;document.querySelector('.main').style.fontSize=_z[_i];localStorage.setItem('vipassana_fs',_z[_i]);}var _s=localStorage.getItem('vipassana_fs');if(_s){_i=_z.indexOf(_s);if(_i<0)_i=1;document.querySelector('.main').style.fontSize=_s;}
+var _m=document.querySelector('.header-mode');_m&&_m.addEventListener('click',function(){document.body.classList.toggle('reading-mode');localStorage.setItem('vipassana_rm',document.body.classList.contains('reading-mode'));});if(localStorage.getItem('vipassana_rm')==='true')document.body.classList.add('reading-mode');
+localStorage.setItem('vipassana_lp',window.location.href.split('/').pop());
+function showGloss(t){var e=document.getElementById('gloss-'+t);if(e){e.classList.add('highlight');e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){e.classList.remove('highlight')},3000);}}
+function openLightbox(s){document.getElementById('lightbox-img').src=s;document.getElementById('lightbox').classList.add('show');}
+function toggleBM(id){var e=document.getElementById('bm-'+id);e.classList.toggle('active');var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');var i=b.indexOf(id);if(i>=0)b.splice(i,1);else b.push(id);localStorage.setItem('vipassana_bm',JSON.stringify(b));e.innerHTML=e.classList.contains('active')?'\u2605':'\u2606';}
+(function(){var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');b.forEach(function(id){var e=document.getElementById('bm-'+id);if(e){e.classList.add('active');e.innerHTML='\u2605';}});})();
+(function(){var n=document.querySelectorAll('[id^=note-]');n.forEach(function(e){var v=localStorage.getItem('vipassana_note_'+e.id.replace('note-',''));if(v)e.value=v;});})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/vipassana/sw.js');
+var nl=document.querySelectorAll('.nb');if(nl[1]&&nl[1].href){var l=document.createElement('link');l.rel='prefetch';l.href=nl[1].href;document.head.appendChild(l);}
+
+</script>
 </body>
 </html>

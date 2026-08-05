@@ -1,131 +1,610 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>第3章 苦的直接起因（上） — 内观</title><style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>第3章 苦的直接起因（上） — 内观——葛印卡的解脱之道</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-text-size-adjust:100%; }
 body { font-family:'Cormorant Garamond','Noto Serif SC','STSong','Georgia',serif; background:#131B18; color:#E6E1DA; line-height:1.9; font-size:clamp(17px,3.5vw,18px); -webkit-font-smoothing:antialiased; letter-spacing:.03em; }
+.progress { position:fixed; top:0; left:0; width:100%; height:2px; z-index:100; }
+.progress-fill { height:100%; background:linear-gradient(90deg,#C49B5B,#9B4B38); width:0%; transition:width .1s; }
 .header { position:sticky; top:0; z-index:50; background:rgba(19,27,24,.92); backdrop-filter:blur(12px); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(196,155,91,.12); }
 .header a { color:rgba(234,227,210,.5); text-decoration:none; font-size:12px; font-family:system-ui,sans-serif; }
 .header a:hover { color:#C49B5B; }
 .header-title { color:rgba(234,227,210,.3); font-size:11px; font-family:system-ui,sans-serif; }
-.container { max-width:680px; margin:0 auto; padding:16px 14px 40px; }
-.section { margin-bottom:32px; padding:12px; border-radius:6px; }
-.para-num { font-size:10px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; opacity:.6; }
-.section-img { margin-bottom:12px; }
-.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); }
-.section-head { font-size:clamp(15px,2.6vw,18px); font-weight:500; color:#E6E1DA; margin-bottom:10px; }
-.quote { border-left:2px solid rgba(196,155,91,.3); padding:8px 12px; margin-bottom:10px; font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.8); line-height:1.85; }
-.quote p { margin-bottom:6px; }
-.quote p:last-child { margin-bottom:0; }
-.annot { font-size:clamp(13px,2.5vw,15px); color:rgba(234,227,210,.6); line-height:1.8; }
-.annot-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:4px; font-family:system-ui,sans-serif; }
-.golden { background:rgba(13,20,18,.6); border-left:2px solid #C49B5B; padding:10px 14px; margin-bottom:10px; border-radius:0 4px 4px 0; }
-.golden-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:2px; margin-bottom:3px; font-family:system-ui,sans-serif; }
-.golden-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; }
-.nav { display:flex; gap:8px; margin-top:24px; }
-.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:14px; border:1px solid rgba(196,155,91,.12); min-height:48px; font-family:system-ui,sans-serif; }
-.nb:hover { border-color:#C49B5B; color:#C49B5B; }
+.reading-layout { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:220px 1fr 260px; gap:0; min-height:100vh; }
+@media (max-width:960px) { .reading-layout { grid-template-columns:1fr; } .sidebar-l,.sidebar-r { display:none; } }
+.sidebar-l { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-right:1px solid rgba(196,155,91,.12); }
+.sidebar-l-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.toc-item { display:block; padding:6px 10px; font-size:12px; color:rgba(234,227,210,.4); text-decoration:none; border-radius:4px; transition:all .2s; margin-bottom:2px; }
+.toc-item:hover { color:#C49B5B; background:rgba(196,155,91,.06); }
+.sidebar-r { position:sticky; top:53px; height:calc(100vh - 53px); overflow-y:auto; padding:24px 16px; border-left:1px solid rgba(196,155,91,.12); }
+.sidebar-r-label { font-size:9px; color:rgba(196,155,91,.4); letter-spacing:3px; margin-bottom:16px; font-family:system-ui,sans-serif; }
+.gloss-item { background:rgba(255,255,255,.02); border-radius:6px; padding:12px; margin-bottom:8px; border:1px solid rgba(196,155,91,.12); }
+.gloss-item.highlight { background:rgba(196,155,91,.06); border-color:#C49B5B; }
+.gloss-seal { display:inline-block; background:#9B4B38; color:#fff; font-size:9px; padding:2px 8px; border-radius:3px; margin-bottom:4px; font-family:system-ui,sans-serif; }
+.gloss-pali { font-size:13px; color:#C49B5B; margin-bottom:4px; font-style:italic; }
+.gloss-desc { font-size:11px; color:rgba(234,227,210,.6); line-height:1.5; margin-bottom:4px; }
+.gloss-goenka { font-size:10px; color:rgba(196,155,91,.5); line-height:1.4; padding-top:4px; border-top:1px solid rgba(196,155,91,.12); }
+.main { padding:32px 24px 60px; max-width:700px; margin:0 auto; width:100%; }
+@media (max-width:960px) { .main { padding:20px 14px 80px; } }
+.reading-section { margin-bottom:40px; scroll-margin-top:60px; transition:background .3s; padding:12px; border-radius:6px; margin-left:-12px; margin-right:-12px; }
+.reading-section.current { background:rgba(196,155,91,.04); border:1px solid rgba(196,155,91,.08); }
+.para-num { font-size:11px; color:#C49B5B; font-family:system-ui,sans-serif; margin-bottom:4px; display:block; opacity:.6; }
+.section-img { margin-bottom:14px; }
+.section-img img { width:100%; border-radius:6px; display:block; border:1px solid rgba(196,155,91,.12); cursor:pointer; transition:opacity .3s; }
+.section-img img:hover { opacity:.85; }
+.drop-cap p:first-child:first-letter { font-size:3.2em; float:left; line-height:.8; margin-right:8px; color:#C49B5B; font-family:'Cormorant Garamond','Georgia',serif; font-weight:400; }
+.quote-text-body { font-size:clamp(14px,2.6vw,16px); color:rgba(234,227,210,.85); line-height:1.9; }
+.quote-text-body p { margin-bottom:10px; text-indent:2em; }
+.quote-text-body p:first-child { text-indent:0; }
+.gloss-term { border-bottom:1px dashed #C49B5B; cursor:help; position:relative; color:rgba(196,155,91,.8); }
+.gloss-tip { display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#1A2421; border:1px solid #C49B5B; border-radius:4px; padding:4px 8px; font-size:10px; color:#C49B5B; white-space:nowrap; z-index:10; font-family:system-ui,sans-serif; }
+.gloss-term:hover .gloss-tip { display:block; }
+.quote-block { background:#0D1412; border-left:2px solid #C49B5B; padding:16px 18px; margin:16px 0; border-radius:0 6px 6px 0; position:relative; }
+.quote-line { width:30px; height:1px; background:linear-gradient(90deg,#C49B5B,transparent); margin-bottom:10px; }
+.quote-text { font-size:clamp(14px,2.6vw,16px); color:#E6E1DA; font-style:italic; line-height:1.7; margin-bottom:10px; }
+.quote-audio { display:flex; align-items:center; gap:8px; }
+.audio-btn { display:flex; align-items:center; gap:6px; background:rgba(196,155,91,.08); border:1px solid rgba(196,155,91,.2); border-radius:20px; padding:6px 14px; color:#C49B5B; font-size:11px; font-family:system-ui,sans-serif; cursor:pointer; transition:all .3s; }
+.audio-btn:hover { background:rgba(196,155,91,.15); }
+.bookmark-btn { position:absolute; top:12px; right:12px; cursor:pointer; font-size:16px; opacity:.3; transition:all .3s; }
+.bookmark-btn:hover { opacity:1; }
+.bookmark-btn.active { opacity:1; color:#C49B5B; text-shadow:0 0 8px rgba(196,155,91,.4); }
+.annot-section { margin-top:12px; }
+.annot-content { padding:12px 14px; background:rgba(255,255,255,.02); border-radius:6px; border:1px solid rgba(196,155,91,.12); font-size:clamp(12px,2.4vw,14px); color:rgba(234,227,210,.6); line-height:1.7; }
+.note-section { margin-top:8px; }
+.note-toggle { font-size:10px; color:rgba(196,155,91,.4); cursor:pointer; font-family:system-ui,sans-serif; }
+.note-toggle:hover { color:#C49B5B; }
+.note-textarea { display:none; width:100%; margin-top:6px; padding:8px; background:rgba(255,255,255,.03); border:1px solid rgba(196,155,91,.12); border-radius:4px; color:#E6E1DA; font-size:12px; font-family:system-ui,sans-serif; resize:vertical; min-height:40px; outline:none; }
+.note-textarea:focus { border-color:#C49B5B; }
+.lotus-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:24px 0; opacity:.15; }
+.lotus-divider svg { width:20px; height:20px; }
+.lotus-divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,#C49B5B,transparent); }
+.nav { display:flex; gap:8px; margin-top:32px; }
+.nb { display:flex; align-items:center; justify-content:center; flex:1; padding:14px 18px; background:rgba(255,255,255,.03); border-radius:8px; text-decoration:none; color:rgba(234,227,210,.6); font-size:clamp(13px,2.4vw,15px); border:1px solid rgba(196,155,91,.12); transition:all .3s; min-height:48px; font-family:system-ui,sans-serif; }
+.nb:hover { border-color:#C49B5B; color:#C49B5B; background:rgba(196,155,91,.06); }
 .nb-d { visibility:hidden; }
-.footer { text-align:center; padding:20px; color:rgba(234,227,210,.15); font-size:11px; }
-</style></head>
+.header-mode { cursor:pointer; opacity:.4; }
+.header-mode:hover { opacity:.8; }
+.mobile-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(19,27,24,.9); backdrop-filter:blur(12px); padding:8px 16px; border-top:1px solid rgba(196,155,91,.12); justify-content:space-around; }
+@media (max-width:960px) { .mobile-bar { display:flex; } }
+.mb-item { display:flex; flex-direction:column; align-items:center; gap:2px; color:rgba(234,227,210,.4); font-size:9px; font-family:system-ui,sans-serif; cursor:pointer; }
+.mb-item:hover { color:#C49B5B; }
+.footer { text-align:center; padding:24px 16px 40px; color:rgba(234,227,210,.15); font-size:clamp(10px,1.6vw,11px); }
+.footer a { color:rgba(196,155,91,.3); text-decoration:none; }
+.key-hint { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:30; background:rgba(19,27,24,.8); backdrop-filter:blur(8px); border:1px solid rgba(196,155,91,.1); border-radius:20px; padding:6px 16px; font-size:10px; color:rgba(234,227,210,.3); font-family:system-ui,sans-serif; opacity:0; transition:opacity .5s; pointer-events:none; }
+.key-hint.show { opacity:1; }
+.back-top { position:fixed; bottom:80px; right:16px; z-index:40; width:40px; height:40px; border-radius:50%; background:rgba(196,155,91,.12); border:1px solid rgba(196,155,91,.2); color:#C49B5B; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:all .3s; font-size:18px; }
+.back-top.show { opacity:1; }
+.back-top:hover { background:rgba(196,155,91,.2); }
+.lightbox { display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.92); cursor:zoom-out; }
+.lightbox.show { display:flex; align-items:center; justify-content:center; }
+.lightbox img { max-width:90vw; max-height:90vh; border-radius:6px; }
+.lightbox-close { position:absolute; top:16px; right:20px; color:rgba(255,255,255,.5); font-size:28px; cursor:pointer; }
+.reading-mode .sidebar-l, .reading-mode .sidebar-r { display:none; }
+.reading-mode .main { max-width:780px; margin:0 auto; }
+
+</style>
+</head>
 <body>
+<div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
 <div class="header">
-  <a href="index.html">← 目录</a>
-  <span class="header-title">第3章 苦的直接起因（上）</span>
+  <div class="header-left">
+    <a href="index.html">&larr; 目录</a>
+    <span class="header-title">第3章 苦的直接起因（上）</span>
+  </div>
+  <svg class="header-mode" onclick="document.body.classList.toggle('reading-mode')" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(234,227,210,.5)" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 </div>
-<div class="container">
-  <div class="section">
-  <div class="para-num">¶ 3-1</div>
-  <div class="section-img"><img src="img/ch3-karma.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「既然真相是如此，那么当务之急就是要知道痛苦是否有起因。」</div></div>
-  <div class="quote"><p>苦的直接起因 真实世界与童话世界完全是两回事，没有人能够“从此过着幸福快乐的生活”。</p><p>我们无法逃避生命的真相——生命是不完美、不圆满、不尽如人意的——这就是苦的真理（苦谛）。</p><p>既然真相是如此，那么当务之急就是要知道痛苦是否有起因。</p><p>如果有的话，是否能够去除苦因，以止息痛苦。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-2</div>
-  <div class="section-img"><img src="img/ch3-cycle.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「如果痛苦的起因，只是一些毫无脉络可寻的偶发事件，我们完全无法控制或影响它们的发生，那么在无能为力的情况下，我们只好放弃寻找离苦之道。」</div></div>
-  <div class="quote"><p>如果痛苦的起因，只是一些毫无脉络可寻的偶发事件，我们完全无法控制或影响它们的发生，那么在无能为力的情况下，我们只好放弃寻找离苦之道。</p><p>或者，如果痛苦是由独断独行、莫测高深的全能主宰所控制，那么我们该做的，是想办法讨好这位主宰，恳求他不再降苦给我们。</p><p>佛陀体悟到，我们的痛苦并不是偶然形成的。</p><p>就如同所有现象皆是其来有自，痛苦的背后也有原因。</p><p>对所有的存在而言，这因果的法则——业（kamma）——是普遍而基本的。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-3</div>
-  <div class="section-img"><img src="img/ch3.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「而且，痛苦的起因也不是我们所不能控制的。」</div></div>
-  <div class="quote"><p>而且，痛苦的起因也不是我们所不能控制的。</p><p>业 “业”这个字（或是它较为人知的梵文字karma），一般被解释为“命运”。</p><p>不幸的是，“命运”这个字的含义，和佛陀的原意恰恰相反。</p><p>“命运”是指我们所不能控制的东西，是天意，是命中注定的，然而“业”字面上的意思是“行为”。</p><p>我们的行为是因，遭遇则是果： 众生拥有自己的行为，继承自己的行为，由自己的行为衍生，与自己的行为密不可分；自己的行为是自己的皈依处。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-4</div>
-  <div class="section-img"><img src="img/ch3-desire.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「） 我们生命中所经历的每一件事，都是自己的行为所导致的结果。」</div></div>
-  <div class="quote"><p>行为卑劣或高尚，则他们的生命也一样卑劣或高尚。</p><p>（众生拥有其业，继承其业，因业而生，业随其身。</p><p>众生依止其业。</p><p>其业卑劣或高尚，其生命亦复如是。</p><p>） 我们生命中所经历的每一件事，都是自己的行为所导致的结果。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述苦的直接起因的核心教导。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-5</div>
-  <div class="section-img"><img src="img/ch3-actions.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「每个人都应该为造成自己痛苦的行为负责，每个人也可以改变自己的行为以止息痛苦。」</div></div>
-  <div class="quote"><p>因此，只要我们能主宰自己的行为，就可以主宰自己的命运。</p><p>每个人都应该为造成自己痛苦的行为负责，每个人也可以改变自己的行为以止息痛苦。</p><p>佛陀曾说： 你是自己的主人，你创造自己的未来。</p><p>事实上，每个人都像是没有学过开车，却蒙着眼睛，在繁忙的公路上开车行驶，这样想平安抵达目的地也难。</p><p>他以为是自己在开车，但事实上，是车子驾驭了他。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-6</div>
-  <div class="section-img"><img src="img/ch3-seed.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「同样的，我们必须清楚觉知自己的所作所为，并且学会奉行正当的行为，才能够到达我们真正想去的地方。」</div></div>
-  <div class="quote"><p>姑且不论他是否能到达目的地，只要他不想发生意外，就应该先除去眼罩，学会开车，并尽速驶离危险。</p><p>同样的，我们必须清楚觉知自己的所作所为，并且学会奉行正当的行为，才能够到达我们真正想去的地方。</p><p>三种行为 行为（业）有三种：身体的行为（身业）、言语的行为（语业）、意念的行为（意业）。</p><p>通常我们最重视身体的行为，其次是言语的行为，最后是意念的行为。</p><p>出手打人看来要比出言侮辱要严重得多，而这两者比未说出口的恶念，也似乎更严重。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述苦的直接起因的核心教导。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-7</div>
-  <div class="section-img"><img src="img/ch3-freedom.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「当然，这种看法是根据各国人为制定的法律而来。」</div></div>
-  <div class="quote"><p>当然，这种看法是根据各国人为制定的法律而来。</p><p>但是，根据“法”——自然的法则——意念的行为才是最重要的。</p><p>身体和言语的行为，会因为意念的不同，而产生完全不同的果报。</p><p>例如，由一位外科医师用手术刀动紧急手术救人，不幸手术失败，导致病人死亡；另一位凶手是拿刀杀死被害人。</p><p>这两个人的身体行为类似，结果也相同，但是意念则是天差地别。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段讲述定的训练。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-8</div>
-  <div class="section-img"><img src="img/ch3-samsara.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「一个人和同事口角，大声咒骂同事是“笨蛋”，那是因为愤怒而咆哮；而同一个人看到他的孩子在玩泥巴，爱怜地骂孩子“笨蛋”，则是出于对孩子的爱心。」</div></div>
-  <div class="quote"><p>外科医师的行为出于慈悲之心，凶手却是基于怨恨之心。</p><p>由于意念上的差别，两个人的结局也会完全不同。</p><p>同样，在言语上，意念也是最重要的。</p><p>一个人和同事口角，大声咒骂同事是“笨蛋”，那是因为愤怒而咆哮；而同一个人看到他的孩子在玩泥巴，爱怜地骂孩子“笨蛋”，则是出于对孩子的爱心。</p><p>在这两种情况下，他说了相同的话，但所表达的却是两种相反的心念。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述苦的直接起因的核心教导。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-9</div>
-  <div class="section-img"><img src="img/ch3-karma.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「若言谈举止出于不净之心，则痛苦亦步亦趋，如车轮紧随于拖车牲口之足后。」</div></div>
-  <div class="quote"><p>说话时心中所存的意念，决定了我们的果报。</p><p>言语和身体的行为，以及它们表现在外的后果，都是意念行为的结果。</p><p>言行的善恶，要由意念的性质来判断，所以，意念的行为才是真正的“业”，才是会在未来产生果报的原因。</p><p>佛陀了解这个真理，他说： 万事万物，因心而生； 至要为心，万法唯心造。</p><p>若言谈举止出于不净之心，则痛苦亦步亦趋，如车轮紧随于拖车牲口之足后。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-10</div>
-  <div class="section-img"><img src="img/ch3-cycle.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「苦的起因 然而，究竟是何种意念的行为在决定我们的命运？如果心是由识、想、受、行四蕴（四部分）组成，那么是其中哪一部分使苦生起的呢？在痛苦形成的过程中，四蕴或多或少都与痛苦的生起有关，不过前面三者基本上是被动的。」</div></div>
-  <div class="quote"><p>若言谈举止出于纯净之心，则快乐如影随行，须臾不离。</p><p>苦的起因 然而，究竟是何种意念的行为在决定我们的命运？如果心是由识、想、受、行四蕴（四部分）组成，那么是其中哪一部分使苦生起的呢？在痛苦形成的过程中，四蕴或多或少都与痛苦的生起有关，不过前面三者基本上是被动的。</p><p>识蕴（认知）只是接收经验的原始资料，想蕴（辨别）是将资料加以归类，受蕴（感受）展现出前两个步骤的发生，这三者的任务只是将输入的信息加以吸收。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-11</div>
-  <div class="section-img"><img src="img/ch3.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「心的习性反应带动新的连锁效应，连锁效应的开始生起，就是“习性反应”，所以，佛陀才说： 任何痛苦的生起， 都起于习性反应。」</div></div>
-  <div class="quote"><p>但是一旦心开始生起习性反应（行蕴），就由被动转变成喜爱和厌恶了。</p><p>心的习性反应带动新的连锁效应，连锁效应的开始生起，就是“习性反应”，所以，佛陀才说： 任何痛苦的生起， 都起于习性反应。</p><p>如果所有的习性反应止息了， 所有的痛苦也就止息了。</p><p>真正的“业”——也就是痛苦的真正起因——是心的习性反应都一闪即逝的喜欢或不喜欢的反应可能不是非常强烈，也没有显著的果，但是它却会有累积的效应。</p><p>每分每秒，习性反应都重复不断地发生，每重复一次就更加强烈，最后就形成贪爱或是嗔恨。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-12</div>
-  <div class="section-img"><img src="img/ch3-desire.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「贪求和不满越强烈，对我们的想法、言语，以及行为的影响就愈深——也因此制造更多的痛苦。」</div></div>
-  <div class="quote"><p>这就是佛陀在他第一次开示中所称的“渴爱”（tanhā），其字面上的意思是“渴”：是内心对眼前没有的东西，一种永无止境的贪求习性！同时也意味着对于现状，有着同样强烈而难以抚平的不满。</p><p>贪求和不满越强烈，对我们的想法、言语，以及行为的影响就愈深——也因此制造更多的痛苦。</p><p>佛陀曾说，有些习性反应就像在水面划过的痕迹，立即消失；有些习性反应，就像沙滩上留下的线条，早上画的，晚上就已随着浪潮或海风消失无踪。</p><p>另有一些习性反应，则像是用凿子和铁锤，深深刻在岩石上，虽然刻痕也将随着岩石的剥蚀而消失，但是却得花上漫长的岁月。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-13</div>
-  <div class="section-img"><img src="img/ch3-actions.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「同样的道理，如果我们在一个月结束之前试着回想，顶多只能想起当月印象最深刻的一两件。」</div></div>
-  <div class="quote"><p>在我们一生当中，每一天我们的心都不停地产生各种习性反应。</p><p>但是，如果我们在一天结束之前试着回想，顶多只能想起当天印象最深刻的一两件。</p><p>同样的道理，如果我们在一个月结束之前试着回想，顶多只能想起当月印象最深刻的一两件。</p><p>同样的，在年终，我们顶多只记得那年印象最深刻的一两件。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续阐述苦的直接起因的核心教导。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-14</div>
-  <div class="section-img"><img src="img/ch3-seed.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「想要从如此强烈的痛苦中解脱出来，第一步就是接受苦的事实，不要把苦当成是哲学概念或是一种信条，而是接受它存在的事实，它影响我们每一个人的生活。」</div></div>
-  <div class="quote"><p>想要从如此强烈的痛苦中解脱出来，第一步就是接受苦的事实，不要把苦当成是哲学概念或是一种信条，而是接受它存在的事实，它影响我们每一个人的生活。</p><p>如此接受并对苦及苦的起因有所了解，我们就能化被动为主动。</p><p>学会了直接体认自己的本质，我们就可以步上离苦的正道。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
-</div><div class="section">
-  <div class="para-num">¶ 3-15</div>
-  <div class="section-img"><img src="img/ch3-freedom.jpg" alt="" loading="lazy"></div>
-  <div class="golden"><div class="golden-label">金句</div><div class="golden-text">「答：我们一直生活在痛苦中，以至于想从痛苦中脱离，反而显得不自然了。」</div></div>
-  <div class="quote"><p>答：我们一直生活在痛苦中，以至于想从痛苦中脱离，反而显得不自然了。</p><p>但是，一旦你体验到内心的纯净所带来的真正快乐，你就会了解，这才是心的本来面目。</p><p>问：痛苦的经历能否使人更加高尚，并帮助人格的成长？答：可以的。</p><p>事实上，内观的方法就是将痛苦当做工具，使人变得高尚。</p></div>
-  <div class="annot"><div class="annot-label">注释</div>这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div>
+<div class="reading-layout">
+  <div class="sidebar-l">
+    <div class="sidebar-l-label">本页目录</div>
+    <a class="toc-item" href="#s-3-1">3-1</a><a class="toc-item" href="#s-3-2">3-2</a><a class="toc-item" href="#s-3-3">3-3</a><a class="toc-item" href="#s-3-4">3-4</a><a class="toc-item" href="#s-3-5">3-5</a><a class="toc-item" href="#s-3-6">3-6</a><a class="toc-item" href="#s-3-7">3-7</a><a class="toc-item" href="#s-3-8">3-8</a><a class="toc-item" href="#s-3-9">3-9</a><a class="toc-item" href="#s-3-10">3-10</a><a class="toc-item" href="#s-3-11">3-11</a><a class="toc-item" href="#s-3-12">3-12</a><a class="toc-item" href="#s-3-13">3-13</a><a class="toc-item" href="#s-3-14">3-14</a><a class="toc-item" href="#s-3-15">3-15</a>
+  </div>
+  <div class="main">
+    <div class="reading-section" id="s-3-1">
+  <span class="para-num">&#182; 3-1</span>
+  <div class="section-img"><img src="img/ch3-karma.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_1" onclick="toggleBM('3_1')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「既然真相是如此，那么当务之急就是要知道痛苦是否有起因。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_1').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_1" src="audio/golden_3_1.mp3" preload="none"></audio>
+  </div>
 </div>
-  <div class="nav"><a class="nb" href="ch2-2.html">← 上一页</a><a class="nb" href="ch3-2.html">下一页 →</a></div>
+  <div class="quote-text-body drop-cap"><p>苦的直接起因 真实世界与童话世界完全是两回事，没有人能够“从此过着幸福快乐的生活”。</p><p>我们无法逃避生命的真相——生命是不完美、不圆满、不尽如人意的——这就是苦的真理（苦谛）。</p><p>既然真相是如此，那么当务之急就是要知道痛苦是否有起因。</p><p>如果有的话，是否能够去除苦因，以止息痛苦。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-1" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-1',this.value)"></textarea>
+  </div>
 </div>
-<div class="footer"><a href="index.html" style="color:rgba(196,155,91,.3);text-decoration:none;">返回目录</a></div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-2">
+  <span class="para-num">&#182; 3-2</span>
+  <div class="section-img"><img src="img/ch3-cycle.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_2" onclick="toggleBM('3_2')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「如果痛苦的起因，只是一些毫无脉络可寻的偶发事件，我们完全无法控制或影响它们的发生，那么在无能为力的情况下，我们只好放弃寻找离苦之道。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_2').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_2" src="audio/golden_3_2.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>如果痛苦的起因，只是一些毫无脉络可寻的偶发事件，我们完全无法控制或影响它们的发生，那么在无能为力的情况下，我们只好放弃寻找离苦之道。</p><p>或者，如果痛苦是由独断独行、莫测高深的全能主宰所控制，那么我们该做的，是想办法讨好这位主宰，恳求他不再降苦给我们。</p><p>佛陀体悟到，我们的痛苦并不是偶然形成的。</p><p>就如同所有现象皆是其来有自，痛苦的背后也有原因。</p><p>对所有的存在而言，这因果的法则——业（kamma）——是普遍而基本的。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-2" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-2',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-3">
+  <span class="para-num">&#182; 3-3</span>
+  <div class="section-img"><img src="img/ch3.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_3" onclick="toggleBM('3_3')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「而且，痛苦的起因也不是我们所不能控制的。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_3').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_3" src="audio/golden_3_3.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>而且，痛苦的起因也不是我们所不能控制的。</p><p>业 “业”这个字（或是它较为人知的梵文字karma），一般被解释为“命运”。</p><p>不幸的是，“命运”这个字的含义，和佛陀的原意恰恰相反。</p><p>“命运”是指我们所不能控制的东西，是天意，是命中注定的，然而“业”字面上的意思是“行为”。</p><p>我们的行为是因，遭遇则是果： 众生拥有自己的行为，继承自己的行为，由自己的行为衍生，与自己的行为密不可分；自己的行为是自己的皈依处。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-3" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-3',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-4">
+  <span class="para-num">&#182; 3-4</span>
+  <div class="section-img"><img src="img/ch3-desire.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_4" onclick="toggleBM('3_4')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「） 我们生命中所经历的每一件事，都是自己的行为所导致的结果。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_4').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_4" src="audio/golden_3_4.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>行为卑劣或高尚，则他们的生命也一样卑劣或高尚。</p><p>（众生拥有其业，继承其业，因业而生，业随其身。</p><p>众生依止其业。</p><p>其业卑劣或高尚，其生命亦复如是。</p><p>） 我们生命中所经历的每一件事，都是自己的行为所导致的结果。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述苦的直接起因的核心教导。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-4" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-4',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-5">
+  <span class="para-num">&#182; 3-5</span>
+  <div class="section-img"><img src="img/ch3-actions.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_5" onclick="toggleBM('3_5')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「每个人都应该为造成自己痛苦的行为负责，每个人也可以改变自己的行为以止息痛苦。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_5').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_5" src="audio/golden_3_5.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>因此，只要我们能主宰自己的行为，就可以主宰自己的命运。</p><p>每个人都应该为造成自己痛苦的行为负责，每个人也可以改变自己的行为以止息痛苦。</p><p>佛陀曾说： 你是自己的主人，你创造自己的未来。</p><p>事实上，每个人都像是没有学过开车，却蒙着眼睛，在繁忙的公路上开车行驶，这样想平安抵达目的地也难。</p><p>他以为是自己在开车，但事实上，是车子驾驭了他。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-5" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-5',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-6">
+  <span class="para-num">&#182; 3-6</span>
+  <div class="section-img"><img src="img/ch3-seed.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_6" onclick="toggleBM('3_6')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「同样的，我们必须清楚觉知自己的所作所为，并且学会奉行正当的行为，才能够到达我们真正想去的地方。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_6').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_6" src="audio/golden_3_6.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>姑且不论他是否能到达目的地，只要他不想发生意外，就应该先除去眼罩，学会开车，并尽速驶离危险。</p><p>同样的，我们必须清楚觉知自己的所作所为，并且学会奉行正当的行为，才能够到达我们真正想去的地方。</p><p>三种行为 行为（业）有三种：身体的行为（身业）、言语的行为（语业）、意念的行为（意业）。</p><p>通常我们最重视身体的行为，其次是言语的行为，最后是意念的行为。</p><p>出手打人看来要比出言侮辱要严重得多，而这两者比未说出口的恶念，也似乎更严重。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述苦的直接起因的核心教导。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-6" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-6',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-7">
+  <span class="para-num">&#182; 3-7</span>
+  <div class="section-img"><img src="img/ch3-freedom.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_7" onclick="toggleBM('3_7')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「当然，这种看法是根据各国人为制定的法律而来。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_7').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_7" src="audio/golden_3_7.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>当然，这种看法是根据各国人为制定的法律而来。</p><p>但是，根据“法”——自然的法则——意念的行为才是最重要的。</p><p>身体和言语的行为，会因为意念的不同，而产生完全不同的果报。</p><p>例如，由一位外科医师用手术刀动紧急手术救人，不幸手术失败，导致病人死亡；另一位凶手是拿刀杀死被害人。</p><p>这两个人的身体行为类似，结果也相同，但是意念则是天差地别。</p></div>
+  <div class="annot-section"><div class="annot-content">这段讲述定的训练。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 观呼吸（Anapana）是培养专注力的方法，但它本身不是目的——目的是培养够深够稳的专注力，以便观察身心的实相。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-7" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-7',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-8">
+  <span class="para-num">&#182; 3-8</span>
+  <div class="section-img"><img src="img/ch3-samsara.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_8" onclick="toggleBM('3_8')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「一个人和同事口角，大声咒骂同事是“笨蛋”，那是因为愤怒而咆哮；而同一个人看到他的孩子在玩泥巴，爱怜地骂孩子“笨蛋”，则是出于对孩子的爱心。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_8').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_8" src="audio/golden_3_8.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>外科医师的行为出于慈悲之心，凶手却是基于怨恨之心。</p><p>由于意念上的差别，两个人的结局也会完全不同。</p><p>同样，在言语上，意念也是最重要的。</p><p>一个人和同事口角，大声咒骂同事是“笨蛋”，那是因为愤怒而咆哮；而同一个人看到他的孩子在玩泥巴，爱怜地骂孩子“笨蛋”，则是出于对孩子的爱心。</p><p>在这两种情况下，他说了相同的话，但所表达的却是两种相反的心念。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述苦的直接起因的核心教导。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-8" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-8',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-9">
+  <span class="para-num">&#182; 3-9</span>
+  <div class="section-img"><img src="img/ch3-karma.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_9" onclick="toggleBM('3_9')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「若言谈举止出于不净之心，则痛苦亦步亦趋，如车轮紧随于拖车牲口之足后。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_9').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_9" src="audio/golden_3_9.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>说话时心中所存的意念，决定了我们的果报。</p><p>言语和身体的行为，以及它们表现在外的后果，都是意念行为的结果。</p><p>言行的善恶，要由意念的性质来判断，所以，意念的行为才是真正的“业”，才是会在未来产生果报的原因。</p><p>佛陀了解这个真理，他说： 万事万物，因心而生； 至要为心，万法唯心造。</p><p>若言谈举止出于不净之心，则痛苦亦步亦趋，如车轮紧随于拖车牲口之足后。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-9" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-9',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-10">
+  <span class="para-num">&#182; 3-10</span>
+  <div class="section-img"><img src="img/ch3-cycle.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_10" onclick="toggleBM('3_10')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「苦的起因 然而，究竟是何种意念的行为在决定我们的命运？如果心是由识、想、受、行四蕴（四部分）组成，那么是其中哪一部分使苦生起的呢？在痛苦形成的过程中，四蕴或多或少都与痛苦的生起有关，不过前面三者基本上是被动的。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_10').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_10" src="audio/golden_3_10.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>若言谈举止出于纯净之心，则快乐如影随行，须臾不离。</p><p>苦的起因 然而，究竟是何种意念的行为在决定我们的命运？如果心是由识、想、受、行四蕴（四部分）组成，那么是其中哪一部分使苦生起的呢？在痛苦形成的过程中，四蕴或多或少都与痛苦的生起有关，不过前面三者基本上是被动的。</p><p>识蕴（认知）只是接收经验的原始资料，想蕴（辨别）是将资料加以归类，受蕴（感受）展现出前两个步骤的发生，这三者的任务只是将输入的信息加以吸收。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-10" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-10',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-11">
+  <span class="para-num">&#182; 3-11</span>
+  <div class="section-img"><img src="img/ch3.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_11" onclick="toggleBM('3_11')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「心的习性反应带动新的连锁效应，连锁效应的开始生起，就是“习性反应”，所以，佛陀才说： 任何痛苦的生起， 都起于习性反应。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_11').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_11" src="audio/golden_3_11.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>但是一旦心开始生起习性反应（行蕴），就由被动转变成喜爱和厌恶了。</p><p>心的习性反应带动新的连锁效应，连锁效应的开始生起，就是“习性反应”，所以，佛陀才说： 任何痛苦的生起， 都起于习性反应。</p><p>如果所有的习性反应止息了， 所有的痛苦也就止息了。</p><p>真正的“业”——也就是痛苦的真正起因——是心的习性反应都一闪即逝的喜欢或不喜欢的反应可能不是非常强烈，也没有显著的果，但是它却会有累积的效应。</p><p>每分每秒，习性反应都重复不断地发生，每重复一次就更加强烈，最后就形成贪爱或是嗔恨。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-11" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-11',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-12">
+  <span class="para-num">&#182; 3-12</span>
+  <div class="section-img"><img src="img/ch3-desire.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_12" onclick="toggleBM('3_12')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「贪求和不满越强烈，对我们的想法、言语，以及行为的影响就愈深——也因此制造更多的痛苦。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_12').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_12" src="audio/golden_3_12.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>这就是佛陀在他第一次开示中所称的“渴爱”（tanhā），其字面上的意思是“渴”：是内心对眼前没有的东西，一种永无止境的贪求习性！同时也意味着对于现状，有着同样强烈而难以抚平的不满。</p><p>贪求和不满越强烈，对我们的想法、言语，以及行为的影响就愈深——也因此制造更多的痛苦。</p><p>佛陀曾说，有些习性反应就像在水面划过的痕迹，立即消失；有些习性反应，就像沙滩上留下的线条，早上画的，晚上就已随着浪潮或海风消失无踪。</p><p>另有一些习性反应，则像是用凿子和铁锤，深深刻在岩石上，虽然刻痕也将随着岩石的剥蚀而消失，但是却得花上漫长的岁月。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-12" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-12',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-13">
+  <span class="para-num">&#182; 3-13</span>
+  <div class="section-img"><img src="img/ch3-actions.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_13" onclick="toggleBM('3_13')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「同样的道理，如果我们在一个月结束之前试着回想，顶多只能想起当月印象最深刻的一两件。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_13').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_13" src="audio/golden_3_13.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>在我们一生当中，每一天我们的心都不停地产生各种习性反应。</p><p>但是，如果我们在一天结束之前试着回想，顶多只能想起当天印象最深刻的一两件。</p><p>同样的道理，如果我们在一个月结束之前试着回想，顶多只能想起当月印象最深刻的一两件。</p><p>同样的，在年终，我们顶多只记得那年印象最深刻的一两件。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续阐述苦的直接起因的核心教导。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 葛印卡老师强调，内观不是一种哲学或信仰，而是一种实际可行的修行方法。通过观察自己身心的实相，我们能够逐渐从痛苦中解脱出来。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-13" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-13',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-14">
+  <span class="para-num">&#182; 3-14</span>
+  <div class="section-img"><img src="img/ch3-seed.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_14" onclick="toggleBM('3_14')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「想要从如此强烈的痛苦中解脱出来，第一步就是接受苦的事实，不要把苦当成是哲学概念或是一种信条，而是接受它存在的事实，它影响我们每一个人的生活。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_14').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_14" src="audio/golden_3_14.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>想要从如此强烈的痛苦中解脱出来，第一步就是接受苦的事实，不要把苦当成是哲学概念或是一种信条，而是接受它存在的事实，它影响我们每一个人的生活。</p><p>如此接受并对苦及苦的起因有所了解，我们就能化被动为主动。</p><p>学会了直接体认自己的本质，我们就可以步上离苦的正道。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-14" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-14',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div><div class="reading-section" id="s-3-15">
+  <span class="para-num">&#182; 3-15</span>
+  <div class="section-img"><img src="img/ch3-freedom.jpg" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="quote-block">
+  <span class="bookmark-btn" id="bm-3_15" onclick="toggleBM('3_15')">&#9734;</span>
+  <div class="quote-line"></div>
+  <div class="quote-text">「答：我们一直生活在痛苦中，以至于想从痛苦中脱离，反而显得不自然了。」</div>
+  <div class="quote-audio">
+    <button class="audio-btn" onclick="document.getElementById('a-3_15').play()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#C49B5B" stroke="none"/></svg>
+      <span>葛印卡导师开示</span>
+    </button>
+    <audio id="a-3_15" src="audio/golden_3_15.mp3" preload="none"></audio>
+  </div>
+</div>
+  <div class="quote-text-body"><p>答：我们一直生活在痛苦中，以至于想从痛苦中脱离，反而显得不自然了。</p><p>但是，一旦你体验到内心的纯净所带来的真正快乐，你就会了解，这才是心的本来面目。</p><p>问：痛苦的经历能否使人更加高尚，并帮助人格的成长？答：可以的。</p><p>事实上，内观的方法就是将痛苦当做工具，使人变得高尚。</p></div>
+  <div class="annot-section"><div class="annot-content">这段继续探讨「苦」的本质。分析苦的直接起因——业（Kamma）和心的习性反应（Sankhara）。每一个行为都会产生业力，而内观就是切断这种因果链的方法。 佛陀所说的苦（Dukkha），不仅指明显的痛苦，也包括细微的不满足感。内观法不否认苦的存在，而是教导我们如何面对它、了解它、最终超越它。</div></div>
+  <div class="note-section">
+    <div class="note-toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display==='block'?'none':'block';n.focus()">&#9998; 添加笔记</div>
+    <textarea class="note-textarea" id="note-3-15" placeholder="在此写下你的想法…" oninput="localStorage.setItem('vipassana_note_3-15',this.value)"></textarea>
+  </div>
+</div>
+<div class="lotus-divider">
+  <span class="lotus-divider-line"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C49B5B" stroke-width=".8"><path d="M12 2C12 2 8 8 8 12C8 15.3137 9.79086 18 12 18C14.2091 18 16 15.3137 16 12C16 8 12 2 12 2Z"/><path d="M12 22C12 22 10 18 10 16C10 14.3431 10.8954 13 12 13C13.1046 13 14 14.3431 14 16C14 18 12 22 12 22Z" opacity=".5"/></svg>
+  <span class="lotus-divider-line"></span>
+</div>
+    <div class="nav"><a class="nb" href="ch2-2.html">← 上一页</a><a class="nb" href="ch3-2.html">下一页 →</a></div>
+  </div>
+  <div class="sidebar-r">
+    <div class="sidebar-r-label">名词释义</div>
+    <div class="gloss-item" id="gloss-Vipassanā">
+  <div class="gloss-seal">内观</div>
+  <div class="gloss-pali">Vipassanā</div>
+  <div class="gloss-desc">如实观察身心实相的方法</div>
+  <div class="gloss-goenka">葛印卡解说：葛印卡老师教导的内观法，强调通过观察自然的呼吸和身体感受，了知无常、苦、无我的实相。</div>
+</div><div class="gloss-item" id="gloss-Sankhāra">
+  <div class="gloss-seal">习性反应</div>
+  <div class="gloss-pali">Sankhāra</div>
+  <div class="gloss-desc">心的习性反应模式</div>
+  <div class="gloss-goenka">葛印卡解说：内观的目的就是打破这种无意识的习性反应模式，获得心灵的自由。</div>
+</div><div class="gloss-item" id="gloss-Anicca">
+  <div class="gloss-seal">无常</div>
+  <div class="gloss-pali">Anicca</div>
+  <div class="gloss-desc">一切现象不断生灭变化</div>
+  <div class="gloss-goenka">葛印卡解说：通过亲身体验身心现象的无常，自然放下执着。</div>
+</div><div class="gloss-item" id="gloss-Anattā">
+  <div class="gloss-seal">无我</div>
+  <div class="gloss-pali">Anattā</div>
+  <div class="gloss-desc">没有永恒不变的自我</div>
+  <div class="gloss-goenka">葛印卡解说：通过观察身心的无常变化，直接体验到"无我"的实相，从而破除我执。</div>
+</div><div class="gloss-item" id="gloss-Dhamma">
+  <div class="gloss-seal">法</div>
+  <div class="gloss-pali">Dhamma</div>
+  <div class="gloss-desc">自然法则、佛陀的教导</div>
+  <div class="gloss-goenka">葛印卡解说：Dhamma 是普遍适用的自然法则，无关宗教派别。</div>
+</div><div class="gloss-item" id="gloss-Kamma">
+  <div class="gloss-seal">业</div>
+  <div class="gloss-pali">Kamma</div>
+  <div class="gloss-desc">有意图的行为及其果报</div>
+  <div class="gloss-goenka">葛印卡解说：当下的觉知可以切断旧的习性反应，不再造作新的业。</div>
+</div><div class="gloss-item" id="gloss-Nibbāna">
+  <div class="gloss-seal">涅槃</div>
+  <div class="gloss-pali">Nibbāna</div>
+  <div class="gloss-desc">贪嗔痴的彻底止息</div>
+  <div class="gloss-goenka">葛印卡解说：涅槃不是死后才能达到的境界，而是在此生就可以亲证的。</div>
+</div><div class="gloss-item" id="gloss-Vedanā">
+  <div class="gloss-seal">受/感受</div>
+  <div class="gloss-pali">Vedanā</div>
+  <div class="gloss-desc">身体上的感受</div>
+  <div class="gloss-goenka">葛印卡解说：感受是内观修行的关键。观察感受而不起反应，就能从痛苦中解脱。</div>
+</div><div class="gloss-item" id="gloss-Anapana">
+  <div class="gloss-seal">观呼吸</div>
+  <div class="gloss-pali">Anapana</div>
+  <div class="gloss-desc">观察自然呼吸的方法</div>
+  <div class="gloss-goenka">葛印卡解说：内观课程前三天半练习观呼吸，以培养心的专注力。</div>
+</div><div class="gloss-item" id="gloss-Sīla">
+  <div class="gloss-seal">戒</div>
+  <div class="gloss-pali">Sīla</div>
+  <div class="gloss-desc">道德规范</div>
+  <div class="gloss-goenka">葛印卡解说：戒是修行的基础，包括不杀生、不偷盗、不邪淫、不妄语、不饮酒。</div>
+</div><div class="gloss-item" id="gloss-Samādhi">
+  <div class="gloss-seal">定</div>
+  <div class="gloss-pali">Samādhi</div>
+  <div class="gloss-desc">心的专注集中</div>
+  <div class="gloss-goenka">葛印卡解说：通过观呼吸培养心的专注力，使心成为观察自身实相的有力工具。</div>
+</div><div class="gloss-item" id="gloss-Paññā">
+  <div class="gloss-seal">慧</div>
+  <div class="gloss-pali">Paññā</div>
+  <div class="gloss-desc">智慧、洞见</div>
+  <div class="gloss-goenka">葛印卡解说：通过内观修习，亲身体验无常、苦、无我的实相，这就是智慧。</div>
+</div><div class="gloss-item" id="gloss-Rūpa">
+  <div class="gloss-seal">色/物质</div>
+  <div class="gloss-pali">Rūpa</div>
+  <div class="gloss-desc">物质现象</div>
+  <div class="gloss-goenka">葛印卡解说：色法由四大元素及其衍生物质组成，不断生灭变化。</div>
+</div><div class="gloss-item" id="gloss-Nāma">
+  <div class="gloss-seal">名/心</div>
+  <div class="gloss-pali">Nāma</div>
+  <div class="gloss-desc">心理现象</div>
+  <div class="gloss-goenka">葛印卡解说：心法包括识、想、受、行四种运作过程。</div>
+</div>
+    <div style="padding:12px;font-size:10px;color:rgba(234,227,210,.2);line-height:1.5;font-family:system-ui,sans-serif;">点击正文中带下划线的术语，查看详细释义</div>
+  </div>
+</div>
+<div class="mobile-bar">
+  <div class="mb-item" onclick="document.querySelector('.sidebar-l').classList.toggle('show')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span>目录</span>
+  </div>
+  <div class="mb-item" onclick="document.querySelector('.sidebar-r').classList.toggle('show')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <span>术语</span>
+  </div>
+  <div class="mb-item" onclick="cycleFontSize()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    <span>字号</span>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><span class="lightbox-close">&times;</span><img id="lightbox-img" src=""></div>
+<div class="key-hint" id="key-hint">&#x2190; &#x2192; 键盘翻页</div>
+<div class="footer"><a href="index.html">返回目录</a></div>
+<div class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</div>
+<script>
+var _S=function(){var h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('progress-fill').style.width=(window.scrollY/h)*100+'%';document.getElementById('back-top').classList.toggle('show',window.scrollY>300);var s=document.querySelectorAll('.reading-section'),t=document.querySelectorAll('.toc-item'),c='';s.forEach(function(x){x.classList.toggle('current',x.getBoundingClientRect().top<200&&x.getBoundingClientRect().bottom>0);if(x.getBoundingClientRect().top<200)c=x.id});t.forEach(function(x){x.style.color=x.getAttribute('href')==='#'+c?'#C49B5B':'rgba(234,227,210,.4)'});localStorage.setItem('vipassana_sp_'+window.location.href.split('/').pop(),window.scrollY);};window.addEventListener('scroll',_S);_S();
+(function(){var k='vipassana_sp_'+window.location.href.split('/').pop();var p=localStorage.getItem(k);if(p)setTimeout(function(){window.scrollTo(0,parseInt(p))},100);})();
+document.body.classList.add('page-fade');
+setTimeout(function(){document.getElementById('key-hint').classList.add('show');setTimeout(function(){document.getElementById('key-hint').classList.remove('show')},4000);},1000);
+document.addEventListener('keydown',function(e){var l=document.querySelectorAll('.nb');if(e.key==='ArrowRight'&&l[1]&&l[1].href)window.location.href=l[1].href;if(e.key==='ArrowLeft'&&l[0]&&l[0].href&&!l[0].classList.contains('nb-d'))window.location.href=l[0].href;});
+var _z=['14px','16px','18px','20px'],_i=1;function cycleFontSize(){_i=(_i+1)%_z.length;document.querySelector('.main').style.fontSize=_z[_i];localStorage.setItem('vipassana_fs',_z[_i]);}var _s=localStorage.getItem('vipassana_fs');if(_s){_i=_z.indexOf(_s);if(_i<0)_i=1;document.querySelector('.main').style.fontSize=_s;}
+var _m=document.querySelector('.header-mode');_m&&_m.addEventListener('click',function(){document.body.classList.toggle('reading-mode');localStorage.setItem('vipassana_rm',document.body.classList.contains('reading-mode'));});if(localStorage.getItem('vipassana_rm')==='true')document.body.classList.add('reading-mode');
+localStorage.setItem('vipassana_lp',window.location.href.split('/').pop());
+function showGloss(t){var e=document.getElementById('gloss-'+t);if(e){e.classList.add('highlight');e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){e.classList.remove('highlight')},3000);}}
+function openLightbox(s){document.getElementById('lightbox-img').src=s;document.getElementById('lightbox').classList.add('show');}
+function toggleBM(id){var e=document.getElementById('bm-'+id);e.classList.toggle('active');var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');var i=b.indexOf(id);if(i>=0)b.splice(i,1);else b.push(id);localStorage.setItem('vipassana_bm',JSON.stringify(b));e.innerHTML=e.classList.contains('active')?'\u2605':'\u2606';}
+(function(){var b=JSON.parse(localStorage.getItem('vipassana_bm')||'[]');b.forEach(function(id){var e=document.getElementById('bm-'+id);if(e){e.classList.add('active');e.innerHTML='\u2605';}});})();
+(function(){var n=document.querySelectorAll('[id^=note-]');n.forEach(function(e){var v=localStorage.getItem('vipassana_note_'+e.id.replace('note-',''));if(v)e.value=v;});})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/vipassana/sw.js');
+var nl=document.querySelectorAll('.nb');if(nl[1]&&nl[1].href){var l=document.createElement('link');l.rel='prefetch';l.href=nl[1].href;document.head.appendChild(l);}
+
+</script>
 </body>
 </html>
