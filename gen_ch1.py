@@ -213,9 +213,14 @@ for fn, title, sections in PAGES:
         
         drop = ' drop-cap' if is_first else ''
         
+        # Use section-specific image if available
+        section_img = f'ch1-{safe_id}.jpg'
+        if not os.path.exists(f'{PROJ}/img/{section_img}'):
+            section_img = img
+        
         cards.append(f'''<div class="reading-section" id="s-{sid}">
   <span class="para-num">&#182; {sid}</span>
-  <div class="section-img"><img src="img/{img}" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-img"><img src="img/{section_img}" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
   {g_html}
   <div class="quote-text-body{drop}">{q}</div>
   {a_html}

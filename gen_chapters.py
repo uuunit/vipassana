@@ -46,15 +46,15 @@ GLOSSARY = {
 
 # Image mapping
 img_map = {
-    2: ['ch2-start.jpg','ch2-breath.jpg','ch2.jpg','ch2-inner.jpg','ch2-body.jpg','ch2-elements.jpg','ch2-mind.jpg','ch2-awareness.jpg','ch2-aggregates.jpg'],
-    3: ['ch3-karma.jpg','ch3-cycle.jpg','ch3.jpg','ch3-desire.jpg','ch3-actions.jpg','ch3-seed.jpg','ch3-freedom.jpg','ch3-samsara.jpg'],
-    4: ['ch4-mirror.jpg','ch4-roots.jpg','ch4-mind.jpg','ch4.jpg','ch4-root.jpg','ch4-attachment.jpg','ch4-ego.jpg','ch4-dependent.jpg','ch4-three.jpg','ch4-flow.jpg','ch4-liberation.jpg'],
-    5: ['ch5-discipline.jpg','ch5-precepts.jpg','ch5.jpg','ch5-sila.jpg','ch5-speech.jpg','ch5-action.jpg','ch5-livelihood.jpg','ch5-mindful.jpg'],
-    6: ['ch6-concentration.jpg','ch6-calm.jpg','ch6.jpg','ch6-effort.jpg','ch6-mindfulness.jpg','ch6-stillness.jpg','ch6-breath.jpg'],
-    7: ['ch7-wisdom.jpg','ch7-insight.jpg','ch7-anicca.jpg','ch7.jpg','ch7-thought.jpg','ch7-view.jpg','ch7-practice.jpg','ch7-anatta.jpg','ch7-equanimity.jpg','ch7-liberation.jpg'],
-    8: ['ch8-equanimity.jpg','ch8-awareness.jpg','ch8.jpg','ch8-two.jpg','ch8-rooting.jpg','ch8-eradicate.jpg','ch8-observe.jpg','ch8-accumulation.jpg'],
-    9: ['ch9-summit.jpg','ch9-nibbana.jpg','ch9.jpg','ch9-ultimate.jpg','ch9-happiness.jpg','ch9-goal.jpg'],
-    10: ['ch10-mindful.jpg','ch10-compassion.jpg','ch10.jpg','ch10-art.jpg','ch10-dhamma.jpg','ch10-sharing.jpg','ch10-cycle.jpg','ch10-peace.jpg'],
+    2: ['ch2-start.jpg','ch2-breath.jpg','ch2.jpg','ch2-inner.jpg','ch2-body.jpg','ch2-elements.jpg','ch2-mind.jpg','ch2-awareness.jpg','ch2-aggregates.jpg','ch2-presence.jpg','ch2-change.jpg','ch2-observation.jpg','ch2-five.jpg'],
+    3: ['ch3-karma.jpg','ch3-cycle.jpg','ch3.jpg','ch3-desire.jpg','ch3-actions.jpg','ch3-seed.jpg','ch3-freedom.jpg','ch3-samsara.jpg','ch3-craving.jpg','ch3-aversion.jpg','ch3-reaction.jpg','ch3-mind-body.jpg','ch3-karma2.jpg'],
+    4: ['ch4-mirror.jpg','ch4-roots.jpg','ch4-mind.jpg','ch4.jpg','ch4-root.jpg','ch4-attachment.jpg','ch4-ego.jpg','ch4-dependent.jpg','ch4-three.jpg','ch4-flow.jpg','ch4-liberation.jpg','ch4-ignorance.jpg','ch4-clinging.jpg','ch4-self.jpg','ch4-release.jpg'],
+    5: ['ch5-discipline.jpg','ch5-precepts.jpg','ch5.jpg','ch5-sila.jpg','ch5-speech.jpg','ch5-action.jpg','ch5-livelihood.jpg','ch5-mindful.jpg','ch5-speech2.jpg','ch5-action2.jpg','ch5-livelihood2.jpg','ch5-morality.jpg','ch5-purity.jpg'],
+    6: ['ch6-concentration.jpg','ch6-calm.jpg','ch6.jpg','ch6-effort.jpg','ch6-mindfulness.jpg','ch6-stillness.jpg','ch6-breath.jpg','ch6-focus.jpg','ch6-calm2.jpg','ch6-breath2.jpg','ch6-mindfulness2.jpg','ch6-balance.jpg'],
+    7: ['ch7-wisdom.jpg','ch7-insight.jpg','ch7-anicca.jpg','ch7.jpg','ch7-thought.jpg','ch7-view.jpg','ch7-practice.jpg','ch7-anatta.jpg','ch7-equanimity.jpg','ch7-liberation.jpg','ch7-seeing.jpg','ch7-wisdom2.jpg','ch7-truth2.jpg','ch7-non-self.jpg'],
+    8: ['ch8-equanimity.jpg','ch8-awareness.jpg','ch8.jpg','ch8-two.jpg','ch8-rooting.jpg','ch8-eradicate.jpg','ch8-observe.jpg','ch8-accumulation.jpg','ch8-equanimity2.jpg','ch8-rooting2.jpg','ch8-freedom.jpg','ch8-watching.jpg','ch8-dissolution.jpg'],
+    9: ['ch9-summit.jpg','ch9-nibbana.jpg','ch9.jpg','ch9-ultimate.jpg','ch9-happiness.jpg','ch9-goal.jpg','ch9-nibbana2.jpg','ch9-freedom2.jpg','ch9-joy.jpg','ch9-realization.jpg'],
+    10: ['ch10-mindful.jpg','ch10-compassion.jpg','ch10.jpg','ch10-art.jpg','ch10-dhamma.jpg','ch10-sharing.jpg','ch10-cycle.jpg','ch10-peace.jpg','ch10-daily.jpg','ch10-compassion2.jpg','ch10-sharing2.jpg','ch10-harmony.jpg','ch10-art2.jpg'],
 }
 
 # Build pages
@@ -239,9 +239,16 @@ for fn, title, sections, ch in PAGES:
         
         drop = ' drop-cap' if is_first else ''
         
+        # Use section-specific image if available, fall back to chapter image
+        section_img = f'ch{ch}-{safe_id}.jpg'
+        if not os.path.exists(f'{PROJ}/img/{section_img}'):
+            section_img = img
+        else:
+            section_img = f'ch{ch}-{safe_id}.jpg'
+        
         cards.append(f'''<div class="reading-section" id="s-{sid}">
   <span class="para-num">&#182; {sid}</span>
-  <div class="section-img"><img src="img/{img}" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
+  <div class="section-img"><img src="img/{section_img}" alt="" loading="lazy" onclick="openLightbox(this.src)"></div>
   {g_html}
   <div class="quote-text-body{drop}">{q}</div>
   {a_html}
